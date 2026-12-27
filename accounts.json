@@ -1,5 +1,5 @@
 {
-  "updated": 1798389455400,
+  "updated": 1798389476134,
   "v": 1,
   "accounts": [
     {
@@ -9,8 +9,8 @@
       "iter": 120000,
       "hash": "e8f25e7cb9989d89298f48dd4a764aa6f8fbab2ca5d25752e72386544a210b57",
       "createdAt": 1798389440046,
-      "lastLogin": null,
-      "loginCount": 0
+      "lastLogin": 1798389476134,
+      "loginCount": 1
     }
   ]
 }
