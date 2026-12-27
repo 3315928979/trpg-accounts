@@ -1,13 +1,13 @@
 {
-  "updated": 1798389476134,
+  "updated": 1798389599437,
   "v": 1,
   "accounts": [
     {
       "name": "冥空信",
       "role": "主神",
-      "salt": "789bd9e36eb368bd78a5db819ac969b2",
+      "salt": "0c8d6be89df6093d60b490edd09ff8bd",
       "iter": 120000,
-      "hash": "e8f25e7cb9989d89298f48dd4a764aa6f8fbab2ca5d25752e72386544a210b57",
+      "hash": "5890531715950cc31242a1afc906848c6c8ddd665ee66932de86c5f49fe43040",
       "createdAt": 1798389440046,
       "lastLogin": 1798389476134,
       "loginCount": 1
