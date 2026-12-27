@@ -1,1 +1,16 @@
-{"updated":0,"v":1,"accounts":[]}
+{
+  "updated": 1798389440046,
+  "v": 1,
+  "accounts": [
+    {
+      "name": "冥空信",
+      "role": null,
+      "salt": "789bd9e36eb368bd78a5db819ac969b2",
+      "iter": 120000,
+      "hash": "e8f25e7cb9989d89298f48dd4a764aa6f8fbab2ca5d25752e72386544a210b57",
+      "createdAt": 1798389440046,
+      "lastLogin": null,
+      "loginCount": 0
+    }
+  ]
+}
