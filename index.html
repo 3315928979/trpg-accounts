@@ -788,7 +788,8 @@ const EMB_PARTS = ['ghp_jvCu5mk','19bvYhQa6tGFjQWx6','cG2OAk0qUOI6'];
 const EMB_TOKEN = EMB_PARTS.join('');
 
 const Gh = {
-  cfg(){ return Store.get(GH_KEY, { owner:'', repo:'', path:'accounts.json', branch:'main', token:'' }); },
+  /* 默认就指向这只仓库：任何新设备/新浏览器打开都直接是「云端模式」，不用先手动填账户连接端 */
+  cfg(){ return Store.get(GH_KEY, { owner:'3315928979', repo:'trpg-accounts', path:'accounts.json', branch:'main', token:'' }); },
   save(o){
     Store.set(GH_KEY, {
       owner:  (o.owner  || '').trim(),
