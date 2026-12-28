@@ -5880,7 +5880,7 @@ function lk_modelFromCard(ch){
 function lk_defaultLook(ch, seed){
   const {id, fem, bodyTxt} = lk_modelFromCard(ch);
   const h = lk_hash((ch && ch.name || 'x') + '|' + (seed || ''));
-  const pick = (arr, k) => arr[(h >> k) % arr.length].id;
+  const pick = (arr, k) => arr[((h >>> k) % arr.length + arr.length) % arr.length].id;
   let body = 'std';
   if (/魁|壮|虎背|厚实/.test(bodyTxt)) body = 'stout';
   else if (/瘦|纤细|单薄/.test(bodyTxt)) body = 'slim';
@@ -5893,20 +5893,20 @@ function lk_defaultLook(ch, seed){
     model: id,
     body,
     face: fem ? 'oval' : 'long',
-    skin: pick(LK_SKIN, 3),
+    skin: pick(LK_SKIN.filter(s => /^(fair|rose|natural|wheat|bronze|deep|pale)$/.test(s.id)), 3),
     hair: fem ? (h % 3 === 0 ? 'long_straight' : (h % 3 === 1 ? 'pony' : 'twin')) : (h % 2 ? 'short_mess' : 'short_split'),
-    hairColor: pick(LK_HAIRC, 5),
+    hairColor: pick(LK_HAIRC.filter(s => /^(black|blueblk|brown|chest|flax|gold|silver|red|wine)$/.test(s.id)), 5),
     eye: pick(LK_EYES, 7),
     eyeColor: pick(LK_EYEC, 9),
     brow: fem ? 'willow' : 'sword',
     mouth: fem ? 'smile' : 'line',
     top: fem ? 'dress' : 'shirt',
-    topColor: pick(LK_CLOTHC, 11),
-    topColor2: pick(LK_CLOTHC, 13),
+    topColor: pick(LK_CLOTHC.filter(s => /^(black|char|grey|white|cream|red|navy|blue|darkg|brown|olive|wine)$/.test(s.id)), 11),
+    topColor2: pick(LK_CLOTHC.filter(s => /^(black|char|grey|white|cream|navy|brown)$/.test(s.id)), 13),
     bottom: fem ? 'skirt' : 'jeans',
-    bottomColor: pick(LK_CLOTHC, 15),
+    bottomColor: pick(LK_CLOTHC.filter(s => /^(black|char|grey|navy|brown|olive|cream|blue)$/.test(s.id)), 15),
     shoe: 'boots',
-    shoeColor: pick(LK_CLOTHC, 17),
+    shoeColor: pick(LK_CLOTHC.filter(s => /^(black|char|brown|cream|grey)$/.test(s.id)), 17),
     prop: 'none',
     propColor: pick(LK_METAL, 4),
     idle: 'idle_stand'
@@ -6384,7 +6384,7 @@ const LK_TABS = [
   {id:'act', n:'动作', groups:[]}
 ];
 
-let LK_DRAFT = null, LK_SHOP_TAB = 'model', LK_SHOP_ACC = null, LK_SHOP_CARD = null, LK_SHOP_ACT = 'idle_stand';
+let LK_DRAFT = null, LK_SHOP_TAB = 'model', LK_SHOP_ACC = null, LK_SHOP_CARD = null, LK_SHOP_ACT = 'idle_stand', LK_SHOP_IDLE = 'idle_stand';
 
 function lk_shopBodyHtml(){
   const d = LK_DRAFT;
@@ -6495,6 +6495,8 @@ function lk_shopPaint(){
   });
 }
 
+const lk_isIdleAct = id => { const a = LK_ACT[id]; return !a || a.g === '待机'; };
+
 function lk_shopOpen(acc, cardId){
   const ch = getChars(acc.name).find(c => c.id === cardId);
   if (!ch) return toast('先选一个角色');
@@ -6503,6 +6505,7 @@ function lk_shopOpen(acc, cardId){
   LK_DRAFT = JSON.parse(JSON.stringify(lk_lookOf(ch)));
   LK_SHOP_TAB = 'model';
   LK_SHOP_ACT = LK_DRAFT.idle || 'idle_stand';
+  LK_SHOP_IDLE = LK_DRAFT.idle || 'idle_stand';
   LK_OPTS.paused = false;
 
   const wrap = document.createElement('div');
@@ -6544,7 +6547,7 @@ function lk_shopOpen(acc, cardId){
 
     if (a === 'close'){ lk_shopClose(); return; }
     if (a === 'save'){
-      LK_DRAFT.idle = LK_DRAFT.idle || 'idle_stand';
+      if (!lk_isIdleAct(LK_DRAFT.idle)) LK_DRAFT.idle = LK_SHOP_IDLE || 'idle_stand';
       if (lk_saveToCard(acc, cardId, LK_DRAFT)){
         toast('形象已存到这张卡上，云端也跟着更新');
         lk_shopClose();
@@ -6555,7 +6558,7 @@ function lk_shopOpen(acc, cardId){
     }
     if (a === 'randAll'){
       LK_DRAFT = lk_randomLook(LK_DRAFT, 'all');
-      LK_DRAFT.idle = LK_SHOP_ACT;
+      if (lk_isIdleAct(LK_SHOP_ACT)) LK_DRAFT.idle = LK_SHOP_ACT;
       wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
       lk_shopPaint();
       return;
@@ -6572,7 +6575,7 @@ function lk_shopOpen(acc, cardId){
       const txt = wrap.querySelector('#lkText').value;
       if (!txt.trim()) return toast('先写两句描述');
       const r = lk_parseText(txt, LK_DRAFT);
-      LK_DRAFT = r.look; LK_DRAFT.idle = LK_SHOP_ACT;
+      LK_DRAFT = r.look; if (lk_isIdleAct(LK_SHOP_ACT)) LK_DRAFT.idle = LK_SHOP_ACT;
       wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
       lk_shopPaint();
       lk_showMissing(wrap, r.missing, txt);
@@ -6604,6 +6607,7 @@ function lk_shopOpen(acc, cardId){
 
   wrap.querySelector('#lkActSel').addEventListener('change', ev => {
     LK_SHOP_ACT = ev.target.value;
+    if (lk_isIdleAct(LK_SHOP_ACT)) LK_SHOP_IDLE = LK_SHOP_ACT;
     lk_shopPaint();
   });
   wrap.querySelector('#lkSpeed').addEventListener('input', ev => {
