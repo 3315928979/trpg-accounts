@@ -193,7 +193,7 @@ input,textarea{font-family:inherit}
 .info-card{
   position:absolute;left:20px;top:20px;width:min(410px,46vw);max-height:calc(100% - 40px);
   overflow-y:auto;overscroll-behavior:contain;
-  background:rgba(10,13,18,.86);backdrop-filter:blur(6px);
+  background:rgba(10,13,18,.93);
   border:1px solid var(--line);border-left:2px solid var(--red);border-radius:8px;
   padding:14px 16px;
 }
@@ -241,7 +241,7 @@ input,textarea{font-family:inherit}
 
 /* ---------- 弹层 ---------- */
 .mask{
-  position:fixed;inset:0;background:rgba(4,6,9,.78);backdrop-filter:blur(3px);
+  position:fixed;inset:0;background:rgba(4,6,9,.9);
   display:flex;align-items:center;justify-content:center;z-index:80;
 }
 .modal{
@@ -469,7 +469,7 @@ td.ops{white-space:nowrap}
 /* ---------- 形象工坊 ---------- */
 .lk-host{position:fixed;inset:0;z-index:70}
 .lk-mask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:16px;background:rgba(5,6,9,.88);backdrop-filter:blur(4px)}
+  padding:16px;background:rgba(5,6,9,.95)}
 .lk-shop{width:min(1200px,100%);height:min(780px,100%);display:flex;flex-direction:column;
   background:linear-gradient(180deg,#141720,#0d1014);border:1px solid #2a303b;border-radius:16px;
   overflow:hidden;color:#e6eaf2;box-shadow:0 30px 90px rgba(0,0,0,.7)}
@@ -3972,6 +3972,7 @@ function wipeConfirm(){
 /* =====================================================================
 /* =====================================================================
 /* =====================================================================
+/* =====================================================================
 /* ===== fg_a.js ===== */
 /* =====================================================================
    fg_a.js — 二维皮影数据层（模型 / 预设 / 调色板）
@@ -6308,7 +6309,10 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
   let RAF = 0, LAST = 0;
 
   function sizeCanvas(cv){
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    /* DPR 上限 1.5：高分屏下画布像素数直接砍掉一半以上，视觉几乎无差别 */
+    const base = Math.min(1.5, window.devicePixelRatio || 1);
+    const cw0 = cv.clientWidth || 0;
+    const dpr = cw0 && cw0 < 200 ? 1 : base;   /* 88~120px 的迷你视图按 1 倍画就够 */
     let w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h){
       const cs = getComputedStyle(cv);
@@ -6342,7 +6346,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
   }
   /* 播放循环：限 30fps + 后台标签页暂停 + 视口外的画布只走时间不重绘。
      大厅/工坊同时挂 5~9 张画布时，这一步能把 CPU 占用砍掉一半以上。 */
-  let ACC = 0;
+  let ACC = 0, TICK = 0;
   function inView(cv){
     const r = cv.getBoundingClientRect();
     const vh = window.innerHeight || 800, vw = window.innerWidth || 1200;
@@ -6353,13 +6357,21 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     LAST = ts;
     if (!document.hidden){
       ACC += dt;
-      if (ACC >= 0.033){
+      /* 窗口没在前台（切去别的程序）时压到 10fps，只保证状态在走 */
+      const GAP = document.hasFocus() ? 0.033 : 0.1;
+      if (ACC >= GAP){
         const step = Math.min(0.12, ACC);
         ACC = 0;
+        TICK++;
         LIVE.forEach((rec, cv)=>{
           if (!cv.isConnected){ LIVE.delete(cv); return; }
           if (rec.player) rec.t = rec.player.t, rec.action = rec.player.id;
-          if (inView(cv)) renderOne(cv, rec, step);
+          const small = (cv.clientWidth || 0) < 200;       /* 大厅左上那 4 张迷你四视图 */
+          if (small && (TICK & 1)){                        /* 迷你视图降到 15fps */
+            if (rec.player) rec.t += step * (rec.speed || 1);
+            return;
+          }
+          if (inView(cv)) renderOne(cv, rec, small ? step * 2 : step);
           else if (rec.player) rec.t += step * (rec.speed || 1);   /* 看不见也把时间推进，滚回来不跳帧 */
           if (rec.player) rec.player.t = rec.t;
         });
@@ -6929,5 +6941,26 @@ window.addEventListener('hashchange', route);
 if (!location.hash) location.hash = '#/boot';
 route();
 </script>
-</body>
+<script>
+/* __PERF_HUD__ 只有网址带 ?stat=1 才生效：左上角显示实时帧率，用来判断"卡"是掉帧还是别的 */
+if (/[?&]stat=1/.test(location.search)){
+  const hud = document.createElement('div');
+  hud.style.cssText = 'position:fixed;left:8px;top:8px;z-index:2147483000;font:12px/1.5 ui-monospace,monospace;color:#8ef;background:rgba(0,0,0,.78);padding:6px 9px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.documentElement.appendChild(hud);
+  let frames = 0, t0 = performance.now(), long = 0, worst = 0, last = t0;
+  try { new PerformanceObserver(l => { long += l.getEntries().length; }).observe({entryTypes:['longtask']}); } catch(e){}
+  (function tick(t){
+    frames++;
+    const d = t - last; last = t;
+    if (d > worst) worst = d;
+    if (t - t0 >= 1000){
+      const fps = Math.round(frames * 1000 / (t - t0));
+      const cvs = document.querySelectorAll('canvas').length;
+      hud.textContent = 'FPS ' + fps + '\n最慢一帧 ' + worst.toFixed(1) + 'ms\n卡顿任务 ' + long + ' 次\n画布 ' + cvs + ' · DPR ' + (window.devicePixelRatio||1);
+      frames = 0; t0 = t; worst = 0;
+    }
+    requestAnimationFrame(tick);
+  })(t0);
+}
+</script></body>
 </html>
