@@ -1,5 +1,5 @@
 {
-  "updated": 1798425612365,
+  "updated": 1798427770844,
   "v": 1,
   "accounts": [
     {
@@ -12,6 +12,18 @@
       "lastLogin": 1798421998883,
       "loginCount": 5,
       "admin": true
+    },
+    {
+      "name": "连通性试验",
+      "role": null,
+      "salt": "58a38d4983af9a6354986f272dbbfa99",
+      "iter": 120000,
+      "hash": "ce559ddbe19add0f862e7188e3f231557e6d9e593a8cbdbb8534cc6c26b59298",
+      "createdAt": 1798427770844,
+      "lastLogin": null,
+      "loginCount": 0,
+      "admin": false,
+      "src": "self"
     }
   ]
 }
