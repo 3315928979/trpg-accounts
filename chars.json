@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798436268662,
+  "updated": 1798436456752,
   "cards": {
     "冥空信": [
       {
@@ -14,7 +14,7 @@
         ],
         "ex": "",
         "src": "",
-        "at": 1798436267977,
+        "at": 1798436455483,
         "data": {
           "attrs": [
             {
@@ -66,7 +66,7 @@
           "shoeColor": "char",
           "prop": "axe",
           "propColor": "iron",
-          "idle": "idle_stand"
+          "idle": "idle_sway"
         }
       }
     ],
