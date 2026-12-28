@@ -3960,6 +3960,15 @@ function wipeConfirm(){
 })();
 
 
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
+/* =====================================================================
 /* ===== fg_a.js ===== */
 /* =====================================================================
    fg_a.js — 二维皮影数据层（模型 / 预设 / 调色板）
@@ -4210,11 +4219,11 @@ const FG_SHOES = [
 /* 道具：kind = none/blade/pole/axe/hammer/bow/gun/staff/book/shield/chain/grenade */
 const FG_PROPS = [
   {id:'none',      n:'空手',    kind:'none'},
-  {id:'katana',    n:'武士刀',  kind:'blade', len:.62, grip:.13, curve:.05, guard:1},
-  {id:'tachi',     n:'太刀',    kind:'blade', len:.72, grip:.15, curve:.09, guard:1},
-  {id:'shortsword',n:'短剑',    kind:'blade', len:.40, grip:.10, curve:.02, guard:1},
+  {id:'katana',    n:'武士刀',  kind:'blade', len:.44, grip:.12, curve:.05, guard:1},
+  {id:'tachi',     n:'太刀',    kind:'blade', len:.52, grip:.13, curve:.09, guard:1},
+  {id:'shortsword',n:'短剑',    kind:'blade', len:.33, grip:.09, curve:.02, guard:1},
   {id:'dagger',    n:'匕首',    kind:'blade', len:.24, grip:.08, curve:0,   guard:0},
-  {id:'greatsword',n:'大剑',    kind:'blade', len:.80, grip:.18, curve:0,   guard:1, w:.070},
+  {id:'greatsword',n:'大剑',    kind:'blade', len:.64, grip:.16, curve:0,   guard:1, w:.070},
   {id:'spear',     n:'长枪',    kind:'pole',  len:.95, grip:.20, tip:.10},
   {id:'halberd',   n:'戟',      kind:'pole',  len:1.05,grip:.22, tip:.13, hook:1},
   {id:'staff',     n:'长棍',    kind:'pole',  len:1.00,grip:.20},
@@ -4263,7 +4272,6 @@ const fg_topC2  = l => fg_pick(FG_IDX.cloth, l && l.topColor2, 'cream');
 const fg_botC   = l => fg_pick(FG_IDX.cloth, l && l.bottomColor, 'navy');
 const fg_shoeC  = l => fg_pick(FG_IDX.cloth, l && l.shoeColor, 'white');
 const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
-
 /* ===== fg_b.js ===== */
 /* =====================================================================
    fg_b.js — 二维零件库（皮影贴片）v2
@@ -4301,7 +4309,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     const fx = turn*hs*0.52;              /* 五官/头骨的侧转偏移 */
 
     /* ---- 脖子（从下巴连到躯干，不再断开）---- */
-    const nw = hw*0.205, nlen = (G.neck || h*0.22) + h*0.02;
+    const nw = hw*0.137, nlen = (G.neck || h*0.22) + h*0.02;
     ctx.beginPath();
     ctx.moveTo(-nw*1.0 + fx*0.3, -h*0.06);
     ctx.lineTo(-nw*1.20 + fx*0.3, nlen);
@@ -4319,14 +4327,14 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
 
     /* ---- 头骨 + 下颌 ---- */
     const cw = hs*ch;          /* 太阳穴/颧骨宽 */
-    const jwd = hs*jw;         /* 下颌宽 */
-    const chinY = -h*0.02*0 + h*cn*0.35;   /* 下巴略下移，形成尖下巴 */
+    const jwd = hs*jw*0.86;    /* 下颌宽：收进去才有二次元的尖下巴 */
+    const chinY = h*cn*0.26;   /* 下巴略下移，形成尖下巴 */
     ctx.beginPath();
     ctx.moveTo(-cw + fx*0.55, -h*0.62);
     ctx.bezierCurveTo(-cw*0.98 + fx*0.6, -h*0.90, -hs*0.60 + fx*0.3, -h*1.00, fx*0.2, -h*1.00);
     ctx.bezierCurveTo( hs*0.62 + fx*0.2, -h*1.00, cw*1.02 + fx*0.4, -h*0.90, cw + fx*0.5, -h*0.62);
-    ctx.bezierCurveTo( cw*0.99 + fx*0.4, -h*0.40, jwd*1.02 + fx*0.3, -h*0.18, fx*0.9, chinY);
-    ctx.bezierCurveTo(-jwd*1.02 + fx*0.2, -h*0.18, -cw*0.99 + fx*0.4, -h*0.40, -cw + fx*0.55, -h*0.62);
+    ctx.bezierCurveTo( cw*0.96 + fx*0.4, -h*0.40, jwd*1.16 + fx*0.3, -h*0.16, fx*0.9, chinY);
+    ctx.bezierCurveTo(-jwd*1.16 + fx*0.2, -h*0.16, -cw*0.96 + fx*0.4, -h*0.40, -cw + fx*0.55, -h*0.62);
     ctx.closePath();
     both(ctx, C.skin, k, 2.0);
 
@@ -4335,12 +4343,22 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     ctx.globalAlpha = .5;
     ctx.beginPath();
     ctx.moveTo(cw*0.82 + fx*0.4, -h*0.62);
-    ctx.bezierCurveTo(cw*0.86 + fx*0.4, -h*0.40, jwd*0.86 + fx*0.3, -h*0.18, fx*0.9, chinY);
+    ctx.bezierCurveTo(cw*0.84 + fx*0.4, -h*0.40, jwd*0.96 + fx*0.3, -h*0.16, fx*0.9, chinY);
     ctx.bezierCurveTo(jwd*0.42 + fx*0.2, -h*0.20, cw*0.34 + fx*0.3, -h*0.44, cw*0.36 + fx*0.3, -h*0.62);
     ctx.closePath(); fill(ctx, C.skinS);
     ctx.restore();
 
     if (back) return;
+
+    /* ---- 下颌投影（把下巴从脖子上分出来，二次元必备）---- */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-hs*0.52 + fx*0.4, -h*0.14);
+    ctx.quadraticCurveTo(0 + fx*0.6, -h*0.02, hs*0.52 + fx*0.4, -h*0.14);
+    ctx.quadraticCurveTo(0 + fx*0.6, h*0.06, -hs*0.52 + fx*0.4, -h*0.14);
+    ctx.closePath();
+    ctx.fillStyle = C.skinS; ctx.globalAlpha = .55; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.restore();
 
     /* ---- 耳朵 ---- */
     const earY = -h*0.46, ew = hs*0.12, eh = h*0.11;
@@ -4355,9 +4373,9 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
 
     /* ---- 眼睛 ---- */
     const eye = L.eye, ec = C.eye;
-    const eyeY = -h*0.445;
-    const gap = hw*0.225;
-    const eW = hw*0.340*(eye.w||1), eH = hw*0.255*(eye.open===0?1:(eye.open||1));
+    const eyeY = -h*0.470;
+    const gap = hw*0.238;
+    const eW = hw*0.395*(eye.w||1), eH = hw*0.315*(eye.open===0?1:(eye.open||1));
     const sideView = (V.sideOf === 'left' || V.sideOf === 'right');
 
     function drawEye(cx, isFar, inward){
@@ -4503,7 +4521,9 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     const top = -h*1.10, side = hs*1.10;
 
     ctx.save();
-    ctx.translate(turn*hs*0.10, 0);
+    /* 半侧面时整团头发跟着头一起转：横向位移 + 轻微压窄，否则就是"头转头发不转" */
+    ctx.translate(turn*hs*0.40, 0);
+    ctx.scale(1 - turn*0.13, 1);
 
     /* 头顶发量（所有发型共用）：包住颅顶并压到太阳穴 */
     ctx.beginPath();
@@ -4545,12 +4565,14 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
       line(ctx, hs*0.55, h*0.06, hs*0.50, h*0.14, k, 1.4, sc);
     } else if (kind === 'long' || kind === 'wave'){
       const L2 = h*len, endY = h*0.02 + L2, wav = kind === 'wave';
+      /* 长发要宽过肩膀，否则整片都被躯干挡掉、正面看跟短发一样 */
+      const wide = Math.max(side*1.10, (G.sw || 0)*1.04);
       ctx.beginPath();
       ctx.moveTo(-side*1.06, -h*0.56);
-      ctx.bezierCurveTo(-side*1.24, -h*0.10, -side*1.34, endY*0.58, -side*1.06, endY);
-      ctx.quadraticCurveTo(-side*0.45, endY + h*0.05, 0, endY - h*0.02);
-      ctx.quadraticCurveTo(side*0.45, endY + h*0.05, side*1.06, endY);
-      ctx.bezierCurveTo(side*1.34, endY*0.58, side*1.24, -h*0.10, side*1.06, -h*0.56);
+      ctx.bezierCurveTo(-wide*1.06, -h*0.10, -wide*1.16, endY*0.58, -wide*0.92, endY);
+      ctx.quadraticCurveTo(-wide*0.40, endY + h*0.05, 0, endY - h*0.02);
+      ctx.quadraticCurveTo(wide*0.40, endY + h*0.05, wide*0.92, endY);
+      ctx.bezierCurveTo(wide*1.16, endY*0.58, wide*1.06, -h*0.10, side*1.06, -h*0.56);
       ctx.closePath(); both(ctx, c, k, 2.1);
       ctx.strokeStyle = sc; ctx.lineWidth = 1.6/k;
       for (let s=-1;s<=1;s+=2){
@@ -4654,7 +4676,9 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     const top = -h*1.08, side = hs*1.06;
 
     ctx.save();
-    ctx.translate(turn*hs*0.12, 0);
+    /* 刘海同样跟着头转：位移量与脸的五官偏移(fx=turn*hs*0.52)对齐，再压窄一点 */
+    ctx.translate(turn*hs*0.40, 0);
+    ctx.scale(1 - turn*0.13, 1);
 
     /* 一条基底刘海：整片盖住额头，下缘按款式给点位（绝不低于 -0.52h） */
     let edge;
@@ -4682,13 +4706,29 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
               [0.02,-h*0.60],[-0.26,-h*0.60],[-0.54,-h*0.575],[-0.80,-h*0.545],[-0.98,-h*0.52]];
     }
 
+    /* 整片刘海往上提：下缘停在眉毛上方，眼睛和眉毛都要露出来 */
+    edge = edge.map(([x,y])=>[x, y - h*0.128]);
+
     ctx.beginPath();
-    ctx.moveTo(-side, -h*0.52);
+    ctx.moveTo(-side, -h*0.645);
     ctx.bezierCurveTo(-side, top+h*0.06, -hs*0.68, top-h*0.02, 0, top-h*0.02);
-    ctx.bezierCurveTo(hs*0.68, top-h*0.02, side, top+h*0.06, side, -h*0.52);
+    ctx.bezierCurveTo(hs*0.68, top-h*0.02, side, top+h*0.06, side, -h*0.645);
     edge.forEach(([x,y])=>ctx.lineTo(x*hs, y));
     ctx.closePath();
     both(ctx, c, k, 2.2);
+
+    /* 刘海底下的额头投影：二次元里这一步最提质感 */
+    ctx.save();
+    ctx.globalAlpha = .13;
+    ctx.beginPath();
+    ctx.moveTo(-side*0.94, -h*0.66);
+    ctx.lineTo(-side*0.98, -h*0.58);
+    ctx.bezierCurveTo(-hs*0.40, -h*0.555, hs*0.40, -h*0.555, side*0.94, -h*0.58);
+    ctx.lineTo(side*0.98, -h*0.66);
+    ctx.quadraticCurveTo(0, -h*0.58, -side*0.98, -h*0.66);
+    ctx.closePath();
+    ctx.fillStyle = C.skinS; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.restore();
 
     /* 发根暗部 + 一缕缕高光，做出二次元的"发片"感 */
     ctx.save(); ctx.globalAlpha = .55;
@@ -4713,18 +4753,39 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     ctx.quadraticCurveTo(-hs*0.10, top+h*0.26, hs*0.30, top+h*0.12);
     ctx.stroke(); ctx.restore();
 
-    /* 长鬓发：只在长发/中长发上，垂到下颌附近 */
-    if (L.hair.len >= 0.3 || kind === 'curtain' || kind === 'split'){
+    /* 侧帘 / 长发：从太阳穴一路垂到胸口，并且要画在上衣之前，
+       不然长发全被躯干挡住，正面看上去像短发（这是最容易露馅的地方） */
+    if (L.hair.len >= 0.28){
+      const endY = h*(0.06 + L.hair.len*1.02);
       [-1,1].forEach(s=>{
+        const w0 = hs*0.30;
         ctx.beginPath();
-        ctx.moveTo(s*hs*1.04, -h*0.52);
-        ctx.bezierCurveTo(s*hs*1.16, -h*0.24, s*hs*1.08, -h*0.02, s*hs*0.96, h*0.14);
-        ctx.lineTo(s*hs*0.80, h*0.06);
-        ctx.bezierCurveTo(s*hs*0.86, -h*0.10, s*hs*0.88, -h*0.30, s*hs*0.90, -h*0.48);
+        ctx.moveTo(s*hs*0.98, -h*0.56);                       /* 太阳穴起点 */
+        ctx.bezierCurveTo(s*hs*1.42, -h*0.20, s*hs*1.52, endY*0.55, s*hs*1.30, endY);
+        ctx.bezierCurveTo(s*hs*1.10, endY + h*0.04, s*hs*0.86, endY - h*0.02, s*hs*0.80, endY - h*0.16);
+        ctx.bezierCurveTo(s*hs*0.92, endY*0.50, s*hs*0.94, -h*0.18, s*hs*0.86, -h*0.50);
         ctx.closePath();
         both(ctx, c, k, 1.9);
-        ctx.strokeStyle = sc; ctx.lineWidth = 1.2/k;
-        ctx.beginPath(); ctx.moveTo(s*hs*0.99, -h*0.42); ctx.lineTo(s*hs*0.92, h*0.08); ctx.stroke();
+        /* 两缕发丝 + 一缕高光 */
+        ctx.strokeStyle = sc; ctx.lineWidth = 1.3/k;
+        ctx.beginPath();
+        ctx.moveTo(s*hs*1.10, -h*0.30);
+        ctx.bezierCurveTo(s*hs*1.28, endY*0.40, s*hs*1.20, endY*0.72, s*hs*1.10, endY - h*0.06);
+        ctx.stroke();
+        ctx.strokeStyle = FG.shade(c,.45); ctx.lineWidth = 1.6/k;
+        ctx.beginPath();
+        ctx.moveTo(s*hs*1.02, -h*0.34);
+        ctx.bezierCurveTo(s*hs*1.18, endY*0.38, s*hs*1.12, endY*0.68, s*hs*1.04, endY - h*0.10);
+        ctx.stroke();
+      });
+    } else if (kind === 'curtain' || kind === 'split'){
+      [-1,1].forEach(s=>{
+        ctx.beginPath();
+        ctx.moveTo(s*hs*1.02, -h*0.54);
+        ctx.bezierCurveTo(s*hs*1.14, -h*0.26, s*hs*1.06, -h*0.02, s*hs*0.94, h*0.10);
+        ctx.lineTo(s*hs*0.78, h*0.02);
+        ctx.bezierCurveTo(s*hs*0.86, -h*0.12, s*hs*0.88, -h*0.32, s*hs*0.90, -h*0.50);
+        ctx.closePath(); both(ctx, c, k, 1.8);
       });
     }
     ctx.restore();
@@ -4967,7 +5028,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
       ctx.strokeStyle = C.skinS; ctx.lineWidth = 1.2/k; ctx.stroke();
       return;
     }
-    const r0 = w0*1.08, r1 = wide ? w0*1.62 : w1*1.0;
+    const r0 = w0*0.96, r1 = wide ? w0*1.58 : w1*1.0;
     ctx.beginPath();
     ctx.arc(0, 0, r0, Math.PI, Math.PI*2);
     ctx.bezierCurveTo(r1*0.99, cut*0.55, r1*1.02, cut*0.92, r1*0.97, cut);
@@ -5033,19 +5094,36 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     }
   };
 
+  /* 手：掌 + 拇指 + 三指（二次元里只要三条指缝就够，不能是一块圆饼） */
   FG.hand = function(ctx, G, S, grip){
     const {k,C} = G, s = S.handW;
+    const palmW = s*0.78, palmH = s*1.05;
+    /* 拇指（先画，压在掌后） */
     ctx.beginPath();
-    ctx.moveTo(-s*0.86, -s*0.30);
-    ctx.bezierCurveTo(-s*1.10, s*0.62, -s*0.86, s*1.48, s*0.06, s*1.52);
-    ctx.bezierCurveTo(s*0.98, s*1.48, s*1.06, s*0.58, s*0.84, -s*0.30);
-    ctx.closePath(); both(ctx, C.skin, k, 1.7);
+    ctx.moveTo(-palmW*0.86, palmH*0.06);
+    ctx.bezierCurveTo(-palmW*1.60, palmH*0.10, -palmW*1.62, palmH*0.62, -palmW*0.92, palmH*0.66);
+    ctx.lineTo(-palmW*0.86, palmH*0.30);
+    ctx.closePath(); both(ctx, C.skin, k, 1.5);
+    /* 掌 */
+    ctx.beginPath();
+    ctx.moveTo(-palmW, -palmH*0.10);
+    ctx.bezierCurveTo(-palmW*1.04, palmH*0.62, -palmW*0.82, palmH*1.34, 0, palmH*1.40);
+    ctx.bezierCurveTo(palmW*0.86, palmH*1.36, palmW*1.02, palmH*0.58, palmW, -palmH*0.10);
+    ctx.quadraticCurveTo(0, -palmH*0.26, -palmW, -palmH*0.10);
+    ctx.closePath(); both(ctx, C.skin, k, 1.6);
     if (grip){
-      line(ctx, -s*0.62, s*0.44, s*0.66, s*0.44, k, 1.2, C.skinS);
-      line(ctx, -s*0.50, s*0.86, s*0.56, s*0.86, k, 1.1, C.skinS);
+      /* 握拳：三条指节线 */
+      for (let i=0;i<3;i++){
+        const y = palmH*(0.44 + i*0.30);
+        line(ctx, -palmW*0.80, y, palmW*0.78, y - palmH*0.04, k, 1.1, C.skinS);
+      }
     } else {
-      line(ctx, -s*0.16, s*1.16, -s*0.20, s*0.36, k, 1.1, C.skinS);
-      line(ctx,  s*0.26, s*1.10,  s*0.24, s*0.42, k, 1.0, C.skinS);
+      /* 松手：指缝 */
+      for (let i=0;i<3;i++){
+        const x = (-1 + i*2/3)*palmW*0.62;
+        line(ctx, x, palmH*(0.86 + i*0.06), x + palmW*0.06, palmH*1.32, k, 1.0, C.skinS);
+      }
+      line(ctx, -palmW*0.42, palmH*0.62, palmW*0.46, palmH*0.58, k, 1.0, C.skinS);
     }
   };
 
@@ -5099,47 +5177,62 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     }
   };
 
+  /* 脚：二次元侧视鞋型（鞋筒 + 鞋面弧 + 鞋头翘 + 鞋底条），不再是一块圆饼 */
   FG.foot = function(ctx, G, S){
     const {k,L,C,V} = G, dir = V.dir || 1, sh = L.shoe;
-    const len = S.foot, w = S.legW*0.72;
+    const len = S.foot, w = S.legW*0.60;
+    const toe = dir*w*2.30, heel = -w*1.05;
+    const topY = -len*0.95;
+
     if (sh.kind === 'bare'){
       ctx.beginPath();
-      ctx.moveTo(-w, -len*0.20);
-      ctx.lineTo(-w*0.92, len*0.52);
-      ctx.quadraticCurveTo(-w*0.60, len*1.02, dir*w*2.0, len*0.98);
-      ctx.quadraticCurveTo(dir*w*2.35, len*0.62, dir*w*1.30, len*0.30);
-      ctx.lineTo(w*0.92, 0);
-      ctx.closePath(); both(ctx, C.skin, k, 1.7);
-      line(ctx, dir*w*0.30, len*0.40, dir*w*1.7, len*0.40, k, 1.0, C.skinS);
+      ctx.moveTo(heel, topY*0.4);
+      ctx.bezierCurveTo(heel*1.05, len*0.44, heel*0.92, len*0.86, 0, len*0.92);
+      ctx.bezierCurveTo(dir*w*1.30, len*0.96, toe*0.92, len*0.76, toe, len*0.30);
+      ctx.bezierCurveTo(toe*0.92, len*0.02, dir*w*0.70, topY*0.5, 0, topY*0.42);
+      ctx.closePath(); both(ctx, C.skin, k, 1.6);
+      for (let i=1;i<=3;i++){
+        line(ctx, dir*w*(0.30+i*0.42), len*0.90, dir*w*(0.34+i*0.42), len*0.62, k, 0.9, C.skinS);
+      }
       return;
     }
-    const boot = sh.kind === 'boot', heel = sh.kind === 'heel', sandal = sh.kind === 'sandal';
-    const topY = boot ? -len*2.0 : heel ? -len*0.55 : -len*0.30;
+
+    const boot = sh.kind === 'boot', heelType = sh.kind === 'heel';
+    const shaft = boot ? -len*2.30 : (heelType ? -len*0.85 : topY);
+    /* 鞋体 */
     ctx.beginPath();
-    ctx.moveTo(-w*1.02, topY);
-    ctx.bezierCurveTo(-w*1.10, len*0.20, -w*1.00, len*0.72, -w*0.70, len*0.86);
-    ctx.quadraticCurveTo(-w*0.10, len*1.16, dir*w*1.10, len*0.94);
-    ctx.quadraticCurveTo(dir*w*2.45, len*0.80, dir*w*2.52, len*0.36);
-    ctx.quadraticCurveTo(dir*w*2.20, len*0.02, dir*w*1.05, topY*0.60);
-    ctx.lineTo(w*0.92, topY);
-    ctx.closePath(); both(ctx, C.shoe, k, 2.0);
-    /* 鞋底 */
+    ctx.moveTo(heel*1.02, shaft);
+    ctx.bezierCurveTo(heel*1.05, len*0.10, heel*0.98, len*0.62, heel*0.60, len*0.80);   /* 后跟 */
+    ctx.bezierCurveTo(dir*w*0.30, len*1.02, toe*0.86, len*0.86, toe, len*0.36);          /* 鞋底前段 */
+    ctx.bezierCurveTo(toe*0.98, len*0.02, dir*w*1.10, -len*0.34, dir*w*0.72, shaft*0.72);/* 鞋头背 */
+    ctx.bezierCurveTo(dir*w*0.30, shaft*0.96, -w*0.40, shaft*1.02, heel*1.02, shaft);    /* 鞋口前缘 */
+    ctx.closePath(); both(ctx, C.shoe, k, 1.9);
+    /* 鞋底条 */
     ctx.beginPath();
-    ctx.moveTo(-w*0.98, len*0.60);
-    ctx.quadraticCurveTo(0, len*1.20, dir*w*2.42, len*0.42);
-    ctx.quadraticCurveTo(dir*w*2.30, len*0.86, dir*w*1.05, len*0.98);
-    ctx.quadraticCurveTo(-w*0.94, len*1.04, -w*1.00, len*0.54);
-    ctx.closePath(); both(ctx, C.shoeS, k, 1.6);
+    ctx.moveTo(heel*0.94, len*0.56);
+    ctx.quadraticCurveTo(dir*w*0.40, len*1.14, toe*0.94, len*0.34);
+    ctx.quadraticCurveTo(dir*w*0.40, len*1.30, heel*0.94, len*0.86);
+    ctx.closePath(); both(ctx, C.shoeS, k, 1.4);
+    /* 鞋头护片 */
+    ctx.beginPath();
+    ctx.moveTo(toe*0.98, len*0.34);
+    ctx.bezierCurveTo(toe*0.94, len*0.02, dir*w*1.06, -len*0.30, dir*w*0.66, shaft*0.70);
+    ctx.lineTo(dir*w*0.86, shaft*0.86);
+    ctx.bezierCurveTo(dir*w*1.16, -len*0.24, toe*0.88, len*0.06, toe*0.98, len*0.34);
+    ctx.closePath();
+    ctx.fillStyle = C.shoeS; ctx.globalAlpha = .55; ctx.fill(); ctx.globalAlpha = 1;
+    /* 鞋口 / 系带 */
     if (boot){
-      line(ctx, -w*0.62, -len*1.30, w*0.58, -len*1.30, k, 1.5, C.shoeS);
-      line(ctx, 0, topY, 0, len*0.28, k, 1.1, C.shoeS);
-    } else if (sandal){
-      line(ctx, -w*0.80, len*0.22, w*0.85, len*0.14, k, 2.4, C.shoeS);
-      line(ctx, 0, topY*0.5, dir*w*0.55, len*0.18, k, 2.0, C.shoeS);
+      line(ctx, heel*0.98, shaft*1.02, dir*w*0.96, shaft*0.98, k, 1.5, C.shoeS);
+      line(ctx, 0, shaft*0.9, dir*w*0.30, len*0.10, k, 1.0, C.shoeS);
     } else {
-      line(ctx, -w*0.10, topY*0.45, w*0.40, topY*0.30, k, 1.6, C.shoeS);
-      if (sh.dress){
-        line(ctx, -w*0.62, len*0.20, w*0.55, len*0.10, k, 1.3, C.shoeS);
+      line(ctx, heel*0.55, shaft + len*0.10, dir*w*0.86, shaft*0.92 + len*0.06, k, 1.5, C.shoeS);
+      if (heelType){
+        line(ctx, heel*0.92, len*0.52, heel*0.72, len*1.06, k, 3.0, C.shoeS);
+      } else {
+        for (let i=0;i<2;i++){
+          line(ctx, dir*w*(0.18+i*0.30), shaft*0.62 + len*0.10*i, dir*w*(0.40+i*0.30), shaft*0.52 + len*0.10*i, k, 1.1, C.shoeS);
+        }
       }
     }
   };
@@ -5164,7 +5257,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
         both(ctx, '#c9a24c', k, 1.8);
       }
       /* 刃：够宽的刀身，不然远看只剩一条线 */
-      const bw = gw*0.40;
+      const bw = gw*0.60;
       ctx.beginPath();
       ctx.moveTo(-bw*0.34, 0);
       ctx.quadraticCurveTo(-bw*0.62, -len*0.55, cv*len - bw*0.50, -len + bw*0.10);
@@ -5369,7 +5462,6 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     ctx.restore();
   };
 })();
-
 /* ===== fg_c.js ===== */
 /* =====================================================================
    fg_c.js — 二维关节树 / 尺寸解析 / 渲染
@@ -5527,7 +5619,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     const S = FG.sizes(R);
     const V = view || FG.views.front;
     const C = R.C;
-    const G = {k, h:S.h, hw:S.hw, neck:S.neck + S.torso*0.04, L:R.L, V:{dir:1, turn:V.turn, sideOf:V.id}, C, M:R.model};
+    const G = {k, h:S.h, hw:S.hw, sw:S.sw, hipW:S.hipW, neck:S.neck + S.torso*0.04, L:R.L, V:{dir:1, turn:V.turn, sideOf:V.id}, C, M:R.model};
     const back = (V.id === 'back');
     const side = (V.id === 'left' || V.id === 'right');
     const dir = V.mirror ? -1 : 1;
@@ -5598,7 +5690,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
       const shA = s < 0 ? pose.shL : pose.shR;
       const elA = s < 0 ? pose.elL : pose.elR;
       ctx.save();
-      ctx.translate(s*S.sw*0.72, -S.torso*0.92);
+      ctx.translate(s*S.sw*0.62, -S.torso*0.965);
       ctx.rotate(rad(shA));
       FG.upperArm(ctx, G, S, s);
       ctx.translate(0, S.upper);
@@ -5729,7 +5821,6 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     return out;
   };
 })();
-
 /* ===== fg_d.js ===== */
 /* =====================================================================
    fg_d.js — 二维动作库（关键帧）
@@ -6164,7 +6255,6 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     dur(){ return (FG.ACT[this.id]||FG.ACT.stand).dur; }
   };
 })();
-
 /* ===== fg_e.js ===== */
 /* =====================================================================
    fg_e.js — 形象工坊（二维皮影版）对外入口
@@ -6819,7 +6909,6 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
   window.lk_shopOpen = lk_shopOpen;
   window.FG_LIVE = LIVE;
 })();
-
 /* ---------- 形象模块对外入口 ---------- */
 function openLookShop(acc, cardId){
   const list = getChars(acc.name);
