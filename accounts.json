@@ -1,5 +1,5 @@
 {
-  "updated": 1798427805397,
+  "updated": 1798427822,
   "v": 1,
   "accounts": [
     {
@@ -12,18 +12,6 @@
       "lastLogin": 1798421998883,
       "loginCount": 5,
       "admin": true
-    },
-    {
-      "name": "连通性试验",
-      "role": "轮回者",
-      "iter": 120000,
-      "createdAt": 1798427770844,
-      "lastLogin": null,
-      "loginCount": 0,
-      "admin": false,
-      "src": "self",
-      "gone": true,
-      "goneAt": 1798427805397
     }
   ]
 }
