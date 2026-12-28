@@ -1,5 +1,5 @@
 {
-  "updated": 1798421998883,
+  "updated": 1798425576551,
   "v": 1,
   "accounts": [
     {
@@ -11,6 +11,18 @@
       "createdAt": 1798389440046,
       "lastLogin": 1798421998883,
       "loginCount": 5
+    },
+    {
+      "name": "测试丙",
+      "role": "轮回者",
+      "salt": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "iter": 120000,
+      "hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "createdAt": 1798425569228,
+      "lastLogin": null,
+      "loginCount": 0,
+      "src": "self",
+      "approvedAt": 1798425576551
     }
   ]
 }
