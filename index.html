@@ -5241,11 +5241,14 @@ function lk_drawTop(ctx, P, rig, J, SC, lw, top, topC, topS, skinC, viewId){
     /* 水手服：海军方领（后领片）+ 前 V + 领口白线 */
     const vy = nS[1] + (cS[1]-nS[1])*.46;
     const cc = topS;
-    const flap = [[cS[0]-halfW*.54, nS[1]+SC*.010], [cS[0]-halfW*.34, vy], [cS[0]-halfW*.10, vy+SC*.014],
-                  [cS[0]+halfW*.10, vy+SC*.014], [cS[0]+halfW*.34, vy], [cS[0]+halfW*.54, nS[1]+SC*.010]];
+    /* 领片宽度按该高度真实剪影算，3/4 视角不会撑到身体外面 */
+    const sTop0 = lk_spanAt(outerPts, nS[1]+SC*.012), sMid0 = lk_spanAt(outerPts, vy);
+    const wT0 = Math.abs(sTop0[1]-sTop0[0])*.5, wM0 = Math.abs(sMid0[1]-sMid0[0])*.5, cxT0 = (sTop0[0]+sTop0[1])*.5;
+    const flap = [[cxT0-wT0*.96, nS[1]+SC*.010], [cxT0-wM0*.70, vy], [cS[0]-wM0*.18, vy+SC*.016],
+                  [cS[0]+wM0*.18, vy+SC*.016], [cxT0+wM0*.70, vy], [cxT0+wT0*.96, nS[1]+SC*.010]];
     lk_cel(ctx, flap, cc, LK_sh(cc, .24), SC*.014, SC*.006, lw*.9);
-    lk_line(ctx, [[cS[0]-halfW*.44, nS[1]+SC*.016], [cS[0]-halfW*.28, vy+SC*.002]], 'rgba(255,255,255,.75)', lw*.8, 'butt');
-    lk_line(ctx, [[cS[0]+halfW*.44, nS[1]+SC*.016], [cS[0]+halfW*.28, vy+SC*.002]], 'rgba(255,255,255,.75)', lw*.8, 'butt');
+    lk_line(ctx, [[cxT0-wT0*.80, nS[1]+SC*.016], [cxT0-wM0*.50, vy+SC*.002]], 'rgba(255,255,255,.72)', lw*.8, 'butt');
+    lk_line(ctx, [[cxT0+wT0*.80, nS[1]+SC*.016], [cxT0+wM0*.50, vy+SC*.002]], 'rgba(255,255,255,.72)', lw*.8, 'butt');
     /* 领巾 */
     const ny = vy + SC*.012;
     lk_cel(ctx, [[cS[0]-SC*.012, ny], [cS[0]+SC*.012, ny], [cS[0]+SC*.008, ny+SC*.034], [cS[0]-SC*.008, ny+SC*.034]],
