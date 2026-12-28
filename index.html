@@ -2261,7 +2261,7 @@ function bind(view){
     let n = 0, last = 0;
     bt.addEventListener('click', ()=>{
       const t = now();
-      n = (t - last < 700) ? n + 1 : 1; last = t;
+      n = (t - last < 1500) ? n + 1 : 1; last = t;
       if (n >= 5){ n = 0; openAdminEntry(); }
     });
   }
