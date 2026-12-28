@@ -154,6 +154,12 @@ input,textarea{font-family:inherit}
 .who{font-size:12px;color:var(--dim);margin-right:4px;white-space:nowrap}
 .who b{color:#fff;font-size:13px}
 
+/* ---------- 管理员模式：整页管理台 ---------- */
+.adm-root{height:100%;display:grid;grid-template-rows:56px 1fr;min-height:0}
+.adm-root .topbar{background:linear-gradient(180deg,rgba(28,20,26,.96),rgba(10,12,17,.96));border-bottom-color:rgba(200,16,46,.35)}
+.adm-wrap{min-height:0;overflow:auto;padding:16px 18px 28px}
+.adm-host{max-width:1080px;margin:0 auto}
+
 .lobby{display:grid;grid-template-columns:1fr 372px;min-height:0}
 .stage-pane{
   position:relative;min-height:0;overflow:hidden;
@@ -533,7 +539,8 @@ const Sess = {
       cloud: !!s.cloud,
       local: !!local,
       isAdmin: !!s.isAdmin,
-      admin: !!s.admin
+      admin: !!s.admin,
+      adminMode: !!s.adminMode
     };
   }
 };
@@ -1413,9 +1420,11 @@ function route(){
     return;
   }
 
+  if (h === 'admin' && (!acc || !acc.adminMode)) { go('#/boot'); return; }
   if (!acc && !['boot','auth'].includes(h)) { go('#/boot'); return; }
-  if (acc && h === 'boot') { go(acc.role ? '#/lobby' : '#/role'); return; }
+  if (acc && h === 'boot') { go(acc.adminMode ? '#/admin' : (acc.role ? '#/lobby' : '#/role')); return; }
   render(h, acc, arg);
+  if (h === 'admin') adminGhPanel(document.getElementById('admHost'));
   if (h === 'lobby' && acc) autoPullChars(acc);
   if (h === 'room' && acc) startRoomTick(arg); else stopRoomTick();
 }
@@ -1466,6 +1475,7 @@ function render(view, acc, arg){
     view === 'auth'  ? viewAuth() :
     view === 'role'  ? viewRole() :
     view === 'lobby' ? viewLobby(acc) :
+    view === 'admin' ? viewAdminPage(acc) :
     view === 'room'  ? viewRoom(acc, arg) :
     viewBoot();
   bind(view);
@@ -1497,6 +1507,20 @@ function viewBoot(){
     <div class="boot-sub">主 神 / 轮 回 者 · 分 端 演 出</div>
     <button class="btn primary lg" data-go="#/auth">进 入</button>
     <div class="boot-foot">${Auth.mode() === 'local' ? '本机运行 · 断网也能开 · 账号只存这台电脑' : '本机运行 · 账号存云端 · 断网也能开'}</div>
+  </div>`;
+}
+
+/* 管理员模式：整页只有管理台，没有主神 / 轮回者那一套 */
+function viewAdminPage(acc){
+  return `<div class="adm-root">
+    <header class="topbar">
+      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge" style="margin-left:8px">管 理 员 模 式</i><i class="badge ${Gh.writable() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
+      <div class="topright">
+        <span class="who">管理员 <b>${esc(acc.name)}</b></span>
+        <button class="danger" data-act="adminout">退出管理员</button>
+      </div>
+    </header>
+    <div class="adm-wrap"><div class="adm-host" id="admHost"><div class="empty">正在读仓库…</div></div></div>
   </div>`;
 }
 
@@ -2222,7 +2246,7 @@ function bind(view){
     bt.addEventListener('click', ()=>{
       const t = now();
       n = (t - last < 700) ? n + 1 : 1; last = t;
-      if (n >= 5){ n = 0; openAdmin(); }
+      if (n >= 5){ n = 0; openAdminEntry(); }
     });
   }
 
@@ -2349,7 +2373,20 @@ document.addEventListener('click', async ev=>{
   if (act === 'quit'){
     Sess.clear(); go('#/boot'); return;
   }
-  if (act === 'manage'){ openAdmin(); return; }
+  if (act === 'adminout'){
+    ADMIN_HOST = null;
+    Sess.clear(); go('#/boot'); return;
+  }
+  if (act === 'manage'){
+    if (Gh.on() && acc.admin){
+      /* 管理员账号点管理台：直接进纯管理员模式，不再弹窗 */
+      Sess.patch({ adminMode: true });
+      go('#/admin');
+      return;
+    }
+    openAdmin();
+    return;
+  }
   if (act === 'cancel'){ openCancelAccount(acc); return; }
   if (act === 'gen'){ openCardImport(acc); return; }
   if (act === 'cardmenu'){
@@ -3047,11 +3084,71 @@ function mountIssue(){
   renderIssueList();
 }
 
+/* 管理员模式整页时，管理台内容渲染到这个宿主里；空着就退回弹窗 */
+let ADMIN_HOST = null;
+
+/* 启动页连点 5 下进来的入口：云端走「只认管理员账号」的登录，本机模式仍用口令那套 */
+function openAdminEntry(){
+  if (!Gh.on()) return openAdmin();
+  openAdminLogin();
+}
+
+/* 管理员专用登录：只认 accounts.json 里 admin:true 的账号，进来就是纯管理员模式 */
+function openAdminLogin(){
+  openModal({
+    title: '管 理 员 登 录',
+    body: `
+      <div class="warnbox">这里只认管理员账号。管理员是独立身份，进来只有管理台，没有主神 / 轮回者那一套。</div>
+      <div class="field"><label>管理员账号</label><input id="an" maxlength="16" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label>密码</label><input id="ap" type="password" maxlength="24"></div>
+      <div class="auth-msg" id="admMsg"></div>`,
+    footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="admGo">登 录</button>`,
+    onMount(){
+      const msg = m => {
+        const el = document.getElementById('admMsg');
+        if (el) el.textContent = m || '';
+      };
+      const nIn = document.getElementById('an'), pIn = document.getElementById('ap');
+      const btn = document.getElementById('admGo');
+      if (nIn) nIn.focus();
+      const submit = async ()=>{
+        const n = (nIn.value || '').trim();
+        const p = pIn.value || '';
+        if (!n) return msg('先填管理员账号');
+        if (!p) return msg('先填密码');
+        msg(''); btn.disabled = true; btn.textContent = '验 证 中…';
+        try {
+          const r = await Gh.read();
+          const row = ((r.table && r.table.accounts) || []).find(x => x && x.name === n && !x.gone);
+          if (!row) throw new Error('云端没有这个账号');
+          if (!row.admin) throw new Error('「' + n + '」不是管理员账号');
+          if (!row.hash || !row.salt) throw new Error('这个管理员账号还没有密码，先去正常注册一次');
+          const h = await Hash.derive(p, row.salt, row.iter || 120000);
+          if (h !== row.hash) throw new Error('密码不对');
+          Sess.set({ name:n, role:null, cloud:true, gh:true, admin:true, adminMode:true });
+          AccCache.touch(n, null);
+          closeModal();
+          toast('已进入管理员模式');
+          if (String(location.hash || '').includes('/admin')) render('admin', Sess.current());
+          else go('#/admin');
+        } catch(e){
+          msg(e.message);
+          btn.disabled = false; btn.textContent = '登 录';
+        }
+      };
+      btn.addEventListener('click', submit);
+      pIn.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      nIn.addEventListener('keydown', e => { if (e.key === 'Enter') pIn.focus(); });
+    }
+  });
+}
+
 function openAdmin(){
   if (Gh.on()){
     const s = Sess.current();
-    if (!s || !(s.admin || s.isAdmin || Gh.canWrite())) return toast('管理台只有管理员能进');
-    return adminGhPanel();
+    if (!s || !(s.admin || s.isAdmin)) return toast('管理台只有管理员能进，管理员账号在启动页连点标题 5 下登录');
+    if (!s.adminMode){ Sess.patch({ adminMode: true }); return go('#/admin'); }
+    return adminGhPanel(ADMIN_HOST || undefined);
   }
 
   if (Cloud.on()){
@@ -3192,23 +3289,35 @@ async function adminCloudPanel(){
 }
 
 /* ---------- GitHub 云端管理台 ---------- */
-async function adminGhPanel(){
+async function adminGhPanel(host){
   const can = Gh.writable();
-  openModal({
-    title: '管 理 台 · 云 端 账 号 表',
-    body: `<div class="empty">正在读仓库…</div>`,
-    footer: `<button class="btn" data-close>关 闭</button>`
-  });
+  /* 页面模式（管理员模式整页）优先；没有宿主才退回到弹窗 */
+  if (host){
+    ADMIN_HOST = host;
+    host.innerHTML = '<div class="empty">正在读仓库…</div>';
+  } else if (!ADMIN_HOST || !document.body.contains(ADMIN_HOST)){
+    ADMIN_HOST = null;
+    openModal({
+      title: '管 理 台 · 云 端 账 号 表',
+      body: `<div class="empty">正在读仓库…</div>`,
+      footer: `<button class="btn" data-close>关 闭</button>`
+    });
+  }
   let r, chTable = null, regTable = null;
   try { r = await Gh.read(); }
-  catch(e){ closeModal(); return toast('读不到仓库：' + e.message); }
+  catch(e){
+    if (ADMIN_HOST) ADMIN_HOST.innerHTML = '<div class="empty">读不到仓库：' + esc(e.message) + '</div>';
+    else closeModal();
+    return toast('读不到仓库：' + e.message);
+  }
   if (!r.table.accounts) r.table.accounts = [];
   Reg.useTable(r.table);
   try { regTable = (await Reg.read()).table; } catch(e){ regTable = null; }
   try { const cr = await GhC.read(); chTable = GhC.norm(cr.table); } catch(e){ chTable = null; }
 
-  const mask = document.querySelector('.mask'); if (!mask) return;
-  const body = mask.querySelector('.modal-b');
+  const mask = document.querySelector('.mask');
+  const body = ADMIN_HOST || (mask && mask.querySelector('.modal-b'));
+  if (!body) return;
   const list = Reg.merge(r.table, regTable).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
   const c = Gh.cfg();
 
@@ -3301,7 +3410,7 @@ async function adminGhPanel(){
       try {
         const cfg = await Reg.setup(tk);
         toast('自助注册通道已开通');
-        adminGhPanel();
+        adminGhPanel(ADMIN_HOST || undefined);
       } catch(e){
         toast(e.message);
         rcSetup.disabled = false; rcSetup.textContent = '开 通 通 道';
@@ -3313,7 +3422,7 @@ async function adminGhPanel(){
       try {
         const rr = await Reg.pushIntoRepo();
         toast(rr.n ? `已把 ${rr.n} 个账号并进仓库表` : '没有要并的账号');
-        adminGhPanel();
+        adminGhPanel(ADMIN_HOST || undefined);
       } catch(e){
         toast(e.message);
         rcMerge.disabled = false; rcMerge.textContent = '把自助账号并进仓库表';
@@ -3336,7 +3445,7 @@ async function adminGhPanel(){
           return t;
         }, 'open account: ' + n);
         toast('已开号：' + n);
-        adminGhPanel();
+        adminGhPanel(ADMIN_HOST || undefined);
       } catch(e){ toast(e.message); }
     });
 
@@ -3361,7 +3470,7 @@ async function adminGhPanel(){
               });
             }
             toast('已删除 ' + name);
-            adminGhPanel();
+            adminGhPanel(ADMIN_HOST || undefined);
           } catch(e){ toast(e.message); }
           return;
         }
@@ -3378,7 +3487,7 @@ async function adminGhPanel(){
                 return t;
               });
             }
-            adminGhPanel();
+            adminGhPanel(ADMIN_HOST || undefined);
           } catch(e){ toast(e.message); }
         }
       });
@@ -3443,7 +3552,7 @@ async function openClaimApprove(input, fromAdmin){
           }, 'approve: ' + p.n);
           closeModal();
           toast('已入库：' + p.n + '（对方现在任何设备都能登）');
-          if (fromAdmin) adminGhPanel();
+          if (fromAdmin) adminGhPanel(ADMIN_HOST || undefined);
         } catch(e){ toast(e.message); }
       });
     }
@@ -3470,7 +3579,7 @@ function ghResetPass(name){
             x.salt = salt; x.hash = hash; x.iter = 120000;
             return t;
           }, 'reset pass: ' + name);
-          closeModal(); toast('密码已重置'); adminGhPanel();
+          closeModal(); toast('密码已重置'); adminGhPanel(ADMIN_HOST || undefined);
         } catch(e){ toast(e.message); }
       });
     }
