@@ -5129,7 +5129,9 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
      武器 / 道具：原点 = 握把，刃身沿 -y
      ================================================================== */
   FG.prop = function(ctx, G, S){
-    const {k,L,C} = G, p = L.prop, M = C.metal, MS = C.metalS, gw = S.armW*0.44;
+    const {k,L,C} = G, M = C.metal, MS = C.metalS, gw = S.armW*0.92;
+    /* L.prop 是 id 字符串，这里换成真的道具对象，否则武器画不出来 */
+    const p = (L.prop && typeof L.prop === 'object') ? L.prop : fg_pick(FG_IDX.prop, L.prop, 'katana');
     if (!p || p.kind === 'none') return;
     ctx.save();
     if (p.kind === 'blade'){
@@ -5139,14 +5141,16 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
       ctx.beginPath(); ctx.rect(-gw*0.34, p.grip*0.16, gw*0.68, p.grip*0.14);
       stroke(ctx, k, 1.2, '#c9a24c');
       if (p.guard){
-        ctx.beginPath(); ctx.ellipse(0, 0, gw*1.10, p.grip*0.28, 0, 0, Math.PI*2);
+        ctx.beginPath(); ctx.ellipse(0, 0, gw*0.58, p.grip*0.26, 0, 0, Math.PI*2);
         both(ctx, '#c9a24c', k, 1.8);
       }
+      /* 刃：够宽的刀身，不然远看只剩一条线 */
+      const bw = gw*0.40;
       ctx.beginPath();
-      ctx.moveTo(-gw*0.10, 0);
-      ctx.bezierCurveTo(-gw*0.50, -len*0.40, cv*len*0.5 - gw*0.34, -len*0.86, cv*len, -len);
-      ctx.lineTo(cv*len + gw*0.40, -len + gw*0.55);
-      ctx.bezierCurveTo(cv*len*0.5 + gw*0.30, -len*0.80, gw*0.30, -len*0.35, gw*0.24, 0);
+      ctx.moveTo(-bw*0.34, 0);
+      ctx.quadraticCurveTo(-bw*0.62, -len*0.55, cv*len - bw*0.50, -len + bw*0.10);
+      ctx.lineTo(cv*len + bw*0.36, -len + bw*1.10);
+      ctx.quadraticCurveTo(cv*len*0.5 + bw*0.34, -len*0.52, bw*0.62, 0);
       ctx.closePath();
       both(ctx, M, k, 2.0);
       ctx.beginPath();
@@ -5584,7 +5588,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
       ctx.translate(0, S.fore);
       const grip = R.prop.kind !== 'none' && R.prop.kind !== 'shield';
       FG.hand(ctx, G, S, grip && side);
-      if (R.prop.kind !== 'none'){
+      if (R.prop.kind !== 'none' && s === 1){   /* 只让主手（右手）握武器，避免两只手各一把 */
         ctx.save();
         ctx.translate(0, S.handW*0.55);
         ctx.rotate(rad(pose.propRot));
