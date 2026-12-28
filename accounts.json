@@ -1,5 +1,5 @@
 {
-  "updated": 1798427788558,
+  "updated": 1798427805397,
   "v": 1,
   "accounts": [
     {
@@ -16,14 +16,14 @@
     {
       "name": "连通性试验",
       "role": "轮回者",
-      "salt": "58a38d4983af9a6354986f272dbbfa99",
       "iter": 120000,
-      "hash": "ce559ddbe19add0f862e7188e3f231557e6d9e593a8cbdbb8534cc6c26b59298",
       "createdAt": 1798427770844,
       "lastLogin": null,
       "loginCount": 0,
       "admin": false,
-      "src": "self"
+      "src": "self",
+      "gone": true,
+      "goneAt": 1798427805397
     }
   ]
 }
