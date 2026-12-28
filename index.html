@@ -442,6 +442,90 @@ td.ops{white-space:nowrap}
   .room-foot .rf-hint{width:100%;margin-bottom:8px}
   .room-foot .btn.lg{width:100%}
 }
+
+/* ---------- F5-b 形象：舞台上的人 ---------- */
+.stage-fig{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:10px 14px 8px min(410px,42vw);gap:8px;pointer-events:none;
+}
+.stage-fig>*{pointer-events:auto}
+.stage-vpick{display:flex;gap:5px;align-self:flex-end}
+.stage-vpick button{
+  background:rgba(16,20,27,.8);color:#98a1b1;border:1px solid #2b313c;border-radius:999px;
+  padding:4px 10px;font-size:11px;cursor:pointer;letter-spacing:.06em;
+}
+.stage-vpick button.on{background:#c0202a;border-color:#d8434a;color:#fff}
+.stage-cv{flex:1 1 auto;min-height:0;width:100%;max-width:430px;display:block}
+.stage-tag{font-size:12px;color:#828b9b;letter-spacing:.1em}
+.stage-ops .btn{padding:6px 14px;font-size:12px}
+
+/* 信息条里的四视图 */
+.lk-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lk-mini-v{position:relative;border:1px solid #262b35;border-radius:8px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 26%,#1c212e,#111419 72%)}
+.lk-mini-v canvas{display:block;width:100%;height:104px}
+.lk-mini-v b{position:absolute;left:5px;top:3px;font-size:9px;color:#7c8494;letter-spacing:.1em;font-weight:500}
+
+/* ---------- 形象工坊 ---------- */
+.lk-host{position:fixed;inset:0;z-index:70}
+.lk-mask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:16px;background:rgba(5,6,9,.88);backdrop-filter:blur(4px)}
+.lk-shop{width:min(1200px,100%);height:min(780px,100%);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#141720,#0d1014);border:1px solid #2a303b;border-radius:16px;
+  overflow:hidden;color:#e6eaf2;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.lk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;background:#101318;border-bottom:1px solid #232830}
+.lk-title{font-size:15px;font-weight:700;letter-spacing:.16em}
+.lk-title i{font-style:normal;font-size:11px;color:#78818f;letter-spacing:.06em;margin-left:8px;font-weight:400}
+.lk-head-btns{display:flex;gap:8px}
+.lk-body{flex:1;display:flex;min-height:0}
+.lk-left{width:53%;min-width:360px;display:flex;flex-direction:column;gap:9px;padding:11px;
+  border-right:1px solid #232830;min-height:0}
+.lk-views{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;min-height:210px}
+.lk-vbox{position:relative;border:1px solid #262b35;border-radius:10px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 26%,#1d2230,#101319 74%)}
+.lk-vbox canvas{display:block;width:100%;height:100%}
+.lk-vbox b{position:absolute;left:8px;top:5px;font-size:10px;color:#858ea0;letter-spacing:.12em;font-weight:500}
+.lk-play{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lk-play select{background:#151922;color:#dfe4ee;border:1px solid #2b313c;border-radius:8px;
+  padding:6px 8px;font-size:12px;max-width:230px}
+.lk-play .btn{padding:5px 11px;font-size:12px}
+.lk-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:#8b93a3}
+.lk-speed b{font-weight:400;color:#c9d1de}
+.lk-speed input{width:84px}
+.lk-desc{border:1px solid #262b35;border-radius:10px;padding:9px 10px;background:#111419}
+.lk-desc-h{font-size:12px;color:#cfd5e2;margin-bottom:6px}
+.lk-desc-h span{color:#79818f;font-size:11px}
+.lk-desc textarea{width:100%;height:58px;resize:vertical;background:#0b0e13;color:#e2e7f0;
+  border:1px solid #2b313c;border-radius:8px;padding:7px 8px;font-size:12px;line-height:1.6;
+  font-family:inherit;outline:none}
+.lk-desc textarea:focus{border-color:#4a5361}
+.lk-desc-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.lk-desc-row .btn{padding:5px 11px;font-size:12px}
+.lk-miss{margin-top:7px;font-size:12px;color:#d4a85f;line-height:1.6}
+.lk-miss .ok{color:#69c48d}
+.lk-miss .hi{color:#e2b45c}
+.lk-miss-t{margin-bottom:5px}
+.lk-right{flex:1;display:flex;flex-direction:column;min-height:0}
+.lk-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.lk-tabs button{background:#151922;color:#9aa3b3;border:1px solid #262b35;border-radius:999px;
+  padding:5px 13px;font-size:12px;cursor:pointer}
+.lk-tabs button.on{background:#c0202a;border-color:#d8434a;color:#fff}
+.lk-panel{flex:1;overflow:auto;padding:10px 12px 18px}
+.lk-panel::-webkit-scrollbar{width:6px}
+.lk-panel::-webkit-scrollbar-thumb{background:#2c3341;border-radius:3px}
+.lk-group{margin-bottom:13px}
+.lk-group h4{margin:0 0 6px;font-size:12px;font-weight:600;color:#cfd6e3}
+.lk-group h4 i{font-style:normal;font-size:10px;color:#6f7787;margin-left:6px;font-weight:400}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.lk-sw{display:flex;flex-direction:column;gap:3px;align-items:flex-start;line-height:1.25;
+  background:#141821;border:1px solid #262b35;border-radius:8px;padding:6px 7px;
+  color:#cfd5e2;font-size:11px;cursor:pointer;text-align:left}
+.lk-sw:hover{border-color:#3b4453;background:#171c26}
+.lk-sw.on{border-color:#d8434a;background:#26151a;box-shadow:inset 0 0 0 1px rgba(216,67,74,.3)}
+.lk-sw em{font-style:normal;color:#727a89;font-size:10px}
+.lk-dot{display:block;width:15px;height:15px;border-radius:4px;border:1px solid rgba(255,255,255,.2)}
+
 </style>
 </head>
 <body>
@@ -1661,16 +1745,28 @@ function viewLobby(acc){
 
 /* 卡面版块：大厅与房间共用同一套排版，改这里两边一起变 */
 function stagePaneHtml(acc, ch){
-  return `<section class="stage-pane">
-    ${ch ? `
-      <div class="stage-holder">
-        <div class="sil"></div>
-        <div class="hint">${esc(ch.name)}　·　立绘待接入</div>
-      </div>` : `
+  if (!ch){
+    return `<section class="stage-pane">
       <div class="stage-holder">
         <div class="ph"></div>
-        <div class="hint">还没有角色　·　立绘位空着</div>
-      </div>`}
+        <div class="hint">还没有角色　·　先导入一张人物卡</div>
+      </div>
+      ${infoCardHtml(null, acc)}
+    </section>`;
+  }
+  const look = lk_lookOf(ch);
+  const idleId = look.idle || 'idle_stand';
+  const sv = look.stageView || 'front';
+  return `<section class="stage-pane">
+    <div class="stage-fig">
+      <div class="stage-vpick">
+        ${LK_VIEWS.map(v => `<button data-stgv="${v.id}" class="${sv === v.id ? 'on' : ''}">${v.n}</button>`).join('')}
+      </div>
+      <canvas class="stage-cv" data-lkv="${esc(sv)}" data-lkch="${esc(ch.id)}"
+        data-lkact="${esc(idleId)}"></canvas>
+      <div class="stage-tag">${esc(ch.name)}　·　${esc(LK_ACT[idleId] ? LK_ACT[idleId].n : '站立')}</div>
+      <div class="stage-ops"><button class="btn" data-act="lookedit">改形象 / 换待机</button></div>
+    </div>
     ${infoCardHtml(ch, acc)}
   </section>`;
 }
@@ -2013,7 +2109,13 @@ const Xlsx = {
       return map;
     }
 
-    return { sheetNames: Object.keys(sheetPath), files: Object.keys(entries), grid };
+    return {
+      sheetNames: Object.keys(sheetPath),
+      files: Object.keys(entries),
+      media: Object.keys(entries).filter(n => /^xl\/media\//i.test(n)).sort(),
+      readRaw,
+      grid
+    };
   }
 };
 
@@ -2121,6 +2223,12 @@ async function parseCardFile(file){
   const reg = {};
   KEYS.forEach(k => { reg[k] = nz(get(({ S:'I', A:'J', B:'K', C:'L', D:'M' })[k] + 28)); });
 
+  /* 卡面图：把 xl/media 里第一张图抽出来，缩成 dataURL 存进卡里 */
+  let img = '';
+  if (book.media && book.media.length){
+    try { img = await lk_toDataUrl(await book.readRaw(book.media[0]), book.media[0]); } catch(e){ img = ''; }
+  }
+
   const data = {
     player:     nz(get('C4')),
     age:        nz(get('C5')),
@@ -2133,7 +2241,8 @@ async function parseCardFile(file){
     points:     nz(get('D27')) || '0',
     branches: { gain, spend, left, reg },
     skills, equips, warLog,
-    hasImage: book.files.some(n => /^xl\/media\//i.test(n))
+    hasImage: !!img,
+    img
   };
 
   const name = nz(get('C3'));
@@ -2220,7 +2329,7 @@ function infoCardHtml(ch, acc){
     </div>
     <div class="ic-body">
     <div class="ic-name">${esc(ch.name)}</div>
-    <div class="ic-camp">${esc(ch.camp || acc.role)}　·　立绘待接入　·　<span class="dim">${cloudBadge()}</span></div>
+    <div class="ic-camp">${esc(ch.camp || acc.role)}　·　形象：四视图 · 骨骼动作　·　<span class="dim">${cloudBadge()}</span></div>
     ${meta ? `<div class="ic-meta">${meta}</div>` : ''}
     ${d.identity ? `<div class="ic-meta dim">${esc(String(d.identity).slice(0, 30))}</div>` : ''}
 
@@ -2246,9 +2355,20 @@ function infoCardHtml(ch, acc){
       ? d.warLog.slice(0, 6).map(w => `<div>${esc(w.dir)} · ${esc(w.turn || '—')} · ${esc((w.src || '').slice(0, 18))} ${w.pt ? '· ' + esc(w.pt) : ''}</div>`).join('')
       : '<span class="dim">卡里没填</span>'}</div>
 
-    <div class="sec-title">形 象</div>
-    <div class="kv"><div class="k">卡内图</div><div class="v">${d.hasImage ? '有，待接入' : '无'}</div>
-      <div class="k">操作者</div><div class="v">${esc(acc.name)}</div></div>
+    <div class="sec-title">形 象（四视图 · 骨骼动作）</div>
+    <div class="lk-mini">
+      ${LK_VIEWS.map((v, i) => `<div class="lk-mini-v">
+        <canvas data-lkv="${v.id}" data-lkch="${esc(ch.id)}" data-lkact="${esc(lk_lookOf(ch).idle || 'idle_stand')}"
+          data-lkoff="${(i * 0.7).toFixed(2)}"></canvas><b>${v.n}</b></div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn primary" data-act="lookedit">形象工坊</button>
+      <button class="btn" data-act="lookidle">换待机动作</button>
+    </div>
+    <div class="note" style="margin-top:7px;font-size:11px">
+      正在播：${esc((LK_ACT[lk_lookOf(ch).idle || 'idle_stand'] || LK_ACT.idle_stand).n)}　·　
+      ${d.img ? '卡内图已取出，可在工坊里一键取设定' : '卡里没图，直接上传角色图或在工坊里按描述拼'}
+    </div>
     </div>
   </div>`;
 }
@@ -2381,6 +2501,21 @@ document.addEventListener('click', async ev=>{
   const rlink = ev.target.closest('[data-room]');
   if (rlink){ go('#/room/' + rlink.dataset.room); return; }
 
+  const sv = ev.target.closest('[data-stgv]');
+  if (sv){
+    const box = sv.closest('.stage-fig');
+    if (box){
+      box.querySelectorAll('[data-stgv]').forEach(b => b.classList.toggle('on', b === sv));
+      const cv = box.querySelector('canvas[data-lkv]');
+      if (cv){
+        cv.dataset.lkv = sv.dataset.stgv;
+        const rec = LK_LIVE.get(cv);
+        if (rec) rec.view = sv.dataset.stgv;
+      }
+    }
+    return;
+  }
+
   const a = ev.target.closest('[data-act]');
   if (!a) return;
   const act = a.dataset.act;
@@ -2445,6 +2580,15 @@ document.addEventListener('click', async ev=>{
     if (!a.dataset.sw) return;
     setActiveId(acc.name, a.dataset.sw);
     rerenderHere();
+    return;
+  }
+  if (act === 'lookedit'){
+    openLookShop(acc, a.dataset.id || activeId(acc.name));
+    return;
+  }
+  if (act === 'lookidle'){
+    const ch = getChars(acc.name).find(c => c.id === (a.dataset.id || activeId(acc.name)));
+    if (ch) lk_cycleIdle(acc, ch); else toast('先选一个角色');
     return;
   }
   if (act === 'create'){
@@ -2542,7 +2686,8 @@ function commitCard(acc, res){
     ex: [...(d.skills || []).map(s => s.name), ...(d.equips || []).map(e => e.name)],
     data: d,
     src: 'xlsx',
-    at: now()
+    at: now(),
+    look: (idx >= 0 && list[idx].look) ? list[idx].look : lk_defaultLook({ name, data: d })
   };
   if (idx >= 0) list[idx] = obj; else list.push(obj);
   setChars(acc.name, list);
@@ -3794,6 +3939,2760 @@ function wipeConfirm(){
   else sweep();
 })();
 
+
+/* ===== look_a.js ===== */
+
+/* =====================================================================
+   F5-b 形象管线
+   ---------------------------------------------------------------------
+   单位：身高 = 1。所有尺寸都是"身高比例"，渲染时乘像素高度。
+   骨骼：pelvis → chest → neck → head；肩/肘/腕、胯/膝/踝左右各一套。
+   姿态：每个关节只存两个角（f=前后摆、a=左右展）+ 根位移。
+         四个视图共用同一套姿态，投影时换屏幕轴，所以不用为每套模型重做动作。
+   层级：通用模型(12) → 肤色(12) / 发(28) / 眼(12) / 眉(7) / 嘴(9) / 脸型(8)
+         / 身形(8) / 上衣(30) / 下装(15) / 鞋(7) / 道具(34)
+   ===================================================================== */
+
+const LK_VER = 1;
+
+/* ---------- 调色 ---------- */
+const LK_SKIN = [
+  {id:'fair',   n:'白皙', c:'#f8ddc8', s:'#e5bda6'},
+  {id:'rose',   n:'粉白', c:'#fbe6d7', s:'#eecbba'},
+  {id:'natural',n:'自然', c:'#efc4a2', s:'#d9a37d'},
+  {id:'wheat',  n:'小麦', c:'#ddab77', s:'#c08453'},
+  {id:'bronze', n:'古铜', c:'#bb7f4e', s:'#9a6237'},
+  {id:'deep',   n:'深褐', c:'#8d5a33', s:'#6f4426'},
+  {id:'pale',   n:'苍白', c:'#f2e3dd', s:'#dcc5c0'},
+  {id:'corpse', n:'尸灰', c:'#c9d2cd', s:'#a9b3ad'},
+  {id:'ash',    n:'灰青', c:'#b4b6b2', s:'#94968f'},
+  {id:'jade',   n:'青绿', c:'#a8c3a4', s:'#88a684'},
+  {id:'crimson',n:'赤鬼', c:'#c76a63', s:'#9f4a45'},
+  {id:'gold',   n:'金肤', c:'#e8c98c', s:'#c9a468'}
+];
+
+const LK_HAIRC = [
+  {id:'black',  n:'乌黑', c:'#1e2027', s:'#0f1014'},
+  {id:'blueblk',n:'墨蓝黑', c:'#232c3d', s:'#151b26'},
+  {id:'brown',  n:'深棕', c:'#3c2a20', s:'#271b14'},
+  {id:'chest',  n:'栗棕', c:'#5c3a26', s:'#422719'},
+  {id:'flax',  n:'亚麻', c:'#a9784f', s:'#875d3a'},
+  {id:'gold',   n:'金', c:'#e7c268', s:'#c39f45'},
+  {id:'silver', n:'银白', c:'#e9ecf2', s:'#c3c8d2'},
+  {id:'grey',   n:'灰', c:'#9aa0a8', s:'#7c8289'},
+  {id:'red',    n:'赤', c:'#b23434', s:'#8b2323'},
+  {id:'wine',   n:'酒红', c:'#7b1f26', s:'#5a141a'},
+  {id:'orange', n:'橙', c:'#d8762f', s:'#b15a1e'},
+  {id:'purple', n:'紫', c:'#6d4f8f', s:'#523a6d'},
+  {id:'blue',   n:'蓝', c:'#2f5f9e', s:'#224676'},
+  {id:'green',  n:'绿', c:'#3a6b4a', s:'#2a5036'},
+  {id:'pink',   n:'粉', c:'#e08fa8', s:'#bf7089'},
+  {id:'teal',   n:'青', c:'#4b8f96', s:'#376c72'}
+];
+
+const LK_EYEC = [
+  {id:'black', n:'黑', c:'#2a2320'},
+  {id:'brown', n:'褐', c:'#5a3a24'},
+  {id:'amber', n:'琥珀', c:'#a8742c'},
+  {id:'gold',  n:'金', c:'#d9b23f'},
+  {id:'red',   n:'赤', c:'#b3242c'},
+  {id:'wine',  n:'酒红', c:'#7d1a2b'},
+  {id:'blue',  n:'蓝', c:'#2f6fb5'},
+  {id:'ice',   n:'冰蓝', c:'#8fc6df'},
+  {id:'teal',  n:'青', c:'#3f8f8b'},
+  {id:'green', n:'绿', c:'#3f7a45'},
+  {id:'purple',n:'紫', c:'#6a4a9c'},
+  {id:'grey',  n:'灰', c:'#7d8590'},
+  {id:'white', n:'无光白', c:'#d8d8d8'}
+];
+
+const LK_CLOTHC = [
+  {id:'black', n:'黑', c:'#2a2d34', s:'#1b1d22'},
+  {id:'char',  n:'炭灰', c:'#4a4f57', s:'#34383e'},
+  {id:'grey',  n:'灰', c:'#8b929b', s:'#6c727a'},
+  {id:'white', n:'白', c:'#eef0f2', s:'#cfd3d8'},
+  {id:'cream', n:'米', c:'#ded3bd', s:'#bfb39c'},
+  {id:'red',   n:'正红', c:'#c8383a', s:'#a22628'},
+  {id:'wine',  n:'暗红', c:'#7d2b2f', s:'#5c1c20'},
+  {id:'orange',n:'橙', c:'#e07b39', s:'#bb5f22'},
+  {id:'yellow',n:'黄', c:'#e8c14a', s:'#c39f2c'},
+  {id:'olive', n:'橄榄', c:'#6b6a3a', s:'#51502a'},
+  {id:'green', n:'绿', c:'#4e8b52', s:'#376a3b'},
+  {id:'darkg', n:'墨绿', c:'#2f5a3a', s:'#204028'},
+  {id:'teal',  n:'青', c:'#3aa7a0', s:'#28837d'},
+  {id:'sky',   n:'天青', c:'#8fc3d9', s:'#6da2b8'},
+  {id:'blue',  n:'蓝', c:'#2f6fb5', s:'#224f83'},
+  {id:'navy',  n:'深蓝', c:'#23396b', s:'#182848'},
+  {id:'purple',n:'紫', c:'#6d4aa3', s:'#513578'},
+  {id:'pink',  n:'粉', c:'#e893a9', s:'#c4748b'},
+  {id:'rose',  n:'玫红', c:'#c04a72', s:'#9c3459'},
+  {id:'brown', n:'棕', c:'#7a5236', s:'#5c3c26'},
+  {id:'gold',  n:'金', c:'#d3ab53', s:'#b28b39'},
+  {id:'silver',n:'银', c:'#b9c0c7', s:'#98a0a8'}
+];
+
+const LK_METAL = [
+  {id:'steel', n:'钢', c:'#b8c0c9', s:'#8d959e'},
+  {id:'iron',  n:'铁', c:'#7a8088', s:'#5a5f66'},
+  {id:'dark',  n:'黑铁', c:'#454a52', s:'#2f333a'},
+  {id:'bronze',n:'古铜', c:'#b08048', s:'#8a5f30'},
+  {id:'gold',  n:'金', c:'#d4b155', s:'#a98a34'},
+  {id:'blood', n:'血刃', c:'#a83a3a', s:'#7d2222'},
+  {id:'jade',  n:'碧玉', c:'#5fa87f', s:'#44805e'},
+  {id:'ice',   n:'冰晶', c:'#a8d8e8', s:'#7fb2c4'},
+  {id:'wood',  n:'木', c:'#8a6034', s:'#674522'},
+  {id:'bone',  n:'骨', c:'#e4dcc4', s:'#c1b8a0'}
+];
+
+/* ---------- 通用模型（12 套骨架比例，每列加起来 = 1.0） ---------- */
+const LK_MODELS = [
+  {id:'boy',    n:'小男孩',   headH:.26,  headW:.86, neck:.030, torso:.250, thigh:.205, shin:.205, foot:.050, shW:.155, hipW:.145, waistW:.135, thick:.95},
+  {id:'girl',   n:'小女孩',   headH:.26,  headW:.84, neck:.032, torso:.245, thigh:.205, shin:.205, foot:.053, shW:.142, hipW:.148, waistW:.130, thick:.92},
+  {id:'teen_m', n:'少年',     headH:.185, headW:.78, neck:.035, torso:.280, thigh:.230, shin:.225, foot:.045, shW:.190, hipW:.160, waistW:.150, thick:1.00},
+  {id:'teen_f', n:'少女',     headH:.185, headW:.76, neck:.040, torso:.275, thigh:.225, shin:.230, foot:.045, shW:.170, hipW:.175, waistW:.135, thick:.95},
+  {id:'youth_m',n:'青年男性', headH:.152, headW:.76, neck:.038, torso:.300, thigh:.235, shin:.225, foot:.050, shW:.215, hipW:.165, waistW:.160, thick:1.05},
+  {id:'youth_f',n:'青年女性', headH:.152, headW:.74, neck:.042, torso:.285, thigh:.235, shin:.235, foot:.051, shW:.175, hipW:.190, waistW:.135, thick:.97},
+  {id:'mid_m',  n:'中年男性', headH:.155, headW:.78, neck:.040, torso:.305, thigh:.230, shin:.220, foot:.050, shW:.230, hipW:.175, waistW:.175, thick:1.10},
+  {id:'mid_f',  n:'中年女性', headH:.158, headW:.76, neck:.042, torso:.288, thigh:.228, shin:.234, foot:.050, shW:.185, hipW:.200, waistW:.150, thick:1.02},
+  {id:'old_m',  n:'老年男性', headH:.162, headW:.78, neck:.045, torso:.290, thigh:.225, shin:.228, foot:.050, shW:.215, hipW:.170, waistW:.165, thick:.98},
+  {id:'old_f',  n:'老年女性', headH:.165, headW:.76, neck:.045, torso:.280, thigh:.225, shin:.230, foot:.055, shW:.175, hipW:.195, waistW:.150, thick:.95},
+  {id:'toddler',n:'幼童',     headH:.310, headW:.90, neck:.025, torso:.215, thigh:.175, shin:.175, foot:.100, shW:.150, hipW:.150, waistW:.140, thick:1.00},
+  {id:'giant',  n:'魁梧男性', headH:.135, headW:.80, neck:.030, torso:.310, thigh:.245, shin:.230, foot:.050, shW:.270, hipW:.190, waistW:.190, thick:1.25}
+];
+
+/* ---------- 身形 ---------- */
+const LK_BODIES = [
+  {id:'std',   n:'标准', w:1.00, t:1.00},
+  {id:'slim',  n:'瘦削', w:.86,  t:.78},
+  {id:'fit',   n:'健壮', w:1.10, t:1.14},
+  {id:'stout', n:'魁梧', w:1.24, t:1.30},
+  {id:'plump', n:'丰腴', w:1.16, t:1.28},
+  {id:'petite',n:'娇小', w:.90,  t:.92},
+  {id:'tall',  n:'长身', w:.98,  t:.94},
+  {id:'short', n:'矮壮', w:1.18, t:1.20}
+];
+
+/* ---------- 脸型 ---------- */
+const LK_FACES = [
+  {id:'round', n:'圆脸',   w:1.06, jaw:.88, chin:'round'},
+  {id:'oval',  n:'鹅蛋脸', w:1.00, jaw:.72, chin:'soft'},
+  {id:'melon', n:'瓜子脸', w:.98,  jaw:.56, chin:'point'},
+  {id:'long',  n:'长方脸', w:.96,  jaw:.82, chin:'flat'},
+  {id:'square',n:'方脸',   w:1.04, jaw:.96, chin:'flat'},
+  {id:'heart', n:'心形脸', w:1.02, jaw:.60, chin:'point'},
+  {id:'thin',  n:'削瘦',   w:.90,  jaw:.68, chin:'sharp'},
+  {id:'baby',  n:'婴儿肥', w:1.10, jaw:.95, chin:'round'}
+];
+
+/* ---------- 眼睛 ---------- */
+const LK_EYES = [
+  {id:'big',    n:'大圆眼',  shape:'round',  s:1.10},
+  {id:'narrow', n:'细长眼',  shape:'narrow', s:1.00},
+  {id:'phoenix',n:'丹凤眼',  shape:'phoenix',s:1.02},
+  {id:'up',     n:'吊眼',    shape:'up',     s:1.00},
+  {id:'down',   n:'垂眼',    shape:'down',   s:1.00},
+  {id:'sanpaku',n:'三白眼',  shape:'sanpaku',s:1.06},
+  {id:'star',   n:'星瞳',    shape:'star',   s:1.10},
+  {id:'closed', n:'闭眼',    shape:'closed', s:1.00},
+  {id:'squint', n:'眯眯眼',  shape:'squint', s:1.00},
+  {id:'cat',    n:'猫眼',    shape:'cat',    s:1.05},
+  {id:'sharp',  n:'锐利眼',  shape:'sharp',  s:1.02},
+  {id:'hollow', n:'空洞眼',  shape:'hollow', s:1.00}
+];
+
+/* ---------- 眉毛 ---------- */
+const LK_BROWS = [
+  {id:'flat',   n:'平眉', kind:'flat'},
+  {id:'willow', n:'柳眉', kind:'willow'},
+  {id:'sword',  n:'剑眉', kind:'sword'},
+  {id:'sad',    n:'八字眉',kind:'sad'},
+  {id:'thick',  n:'粗眉', kind:'thick'},
+  {id:'short',  n:'短眉', kind:'short'},
+  {id:'none',   n:'无眉', kind:'none'}
+];
+
+/* ---------- 嘴型 ---------- */
+const LK_MOUTHS = [
+  {id:'dot',   n:'一点',  kind:'dot'},
+  {id:'line',  n:'一字',  kind:'line'},
+  {id:'smile', n:'微笑',  kind:'smile'},
+  {id:'grin',  n:'大笑',  kind:'grin'},
+  {id:'smirk', n:'咧嘴',  kind:'smirk'},
+  {id:'cat',   n:'猫嘴',  kind:'cat'},
+  {id:'tight', n:'抿嘴',  kind:'tight'},
+  {id:'open',  n:'张嘴喊',kind:'open'},
+  {id:'fang',  n:'獠牙',  kind:'fang'},
+  {id:'none',  n:'无口',  kind:'none'}
+];
+
+/* ---------- 头发：参数组合出 28 种，共用一套绘制程序 ---------- */
+const LK_HAIRS = [
+  {id:'bald',       n:'光头',        len:'none'},
+  {id:'buzz',       n:'寸头',        len:'short', bang:'fringe', volume:.78},
+  {id:'short_mess', n:'凌乱短发',    len:'short', bang:'spiky', volume:1.05},
+  {id:'short_spike',n:'刺猬头',      len:'short', bang:'spike', volume:1.22},
+  {id:'short_split',n:'中分短发',    len:'short', bang:'split'},
+  {id:'short_side', n:'侧分短发',    len:'short', bang:'sweep', side:'short'},
+  {id:'bowl',       n:'齐刘海短发',  len:'short', bang:'straight'},
+  {id:'hime',       n:'姬发式',      len:'long',  bang:'straight', side:'long', back:'long', volume:1.1},
+  {id:'pony',       n:'马尾',        len:'mid',   bang:'sweep', tail:'pony', back:'short'},
+  {id:'high_pony',  n:'高马尾',      len:'mid',   bang:'spike', tail:'pony_high', back:'short'},
+  {id:'twin',       n:'双马尾',      len:'mid',   bang:'straight', tail:'twin', side:'short'},
+  {id:'twin_low',   n:'低双马尾',    len:'mid',   bang:'split', tail:'twin_low'},
+  {id:'braid2',     n:'双麻花辫',    len:'mid',   bang:'split', tail:'braid2'},
+  {id:'braid1',     n:'单麻花辫',    len:'mid',   bang:'split', tail:'braid1'},
+  {id:'bun',        n:'丸子头',      len:'short', bang:'split', tail:'bun'},
+  {id:'long_straight',n:'长直发',    len:'long',  bang:'curtain', side:'long', back:'long'},
+  {id:'long_wave',  n:'大波浪',      len:'long',  bang:'sweep', side:'long', back:'long', wave:1},
+  {id:'curl',       n:'短卷发',      len:'short', bang:'curl', volume:1.15},
+  {id:'afro',       n:'爆炸头',      len:'short', bang:'afro', afro:1},
+  {id:'dread',      n:'脏辫',        len:'mid',   bang:'flat', dread:1, side:'short'},
+  {id:'undercut',   n:'飞机头',      len:'short', bang:'spike_high', volume:1.25},
+  {id:'pompadour',  n:'背头',        len:'short', bang:'back', side:'short'},
+  {id:'regent',     n:'大背头',      len:'short', bang:'back', volume:1.15},
+  {id:'wolf',       n:'狼尾',        len:'mid',   bang:'spiky', back:'mid', tail:'wolf'},
+  {id:'ahoge',      n:'呆毛短发',    len:'short', bang:'spiky', ahoge:1},
+  {id:'curtain_long',n:'遮眼长发',   len:'long',  bang:'curtain_long', side:'long', back:'long'},
+  {id:'mohawk',     n:'莫西干',      len:'short', bang:'mohawk'},
+  {id:'short_wave', n:'短波浪',      len:'short', bang:'flat', wave:1}
+];
+
+/* ---------- 上衣 ---------- */
+const LK_TOPS = [
+  {id:'tee',    n:'短袖T恤',   kind:'tee',     sleeve:'short'},
+  {id:'longtee',n:'长袖衫',    kind:'tee',     sleeve:'long'},
+  {id:'shirt',  n:'衬衫',      kind:'shirt',   sleeve:'long', collar:'lapel'},
+  {id:'school', n:'校服外套',  kind:'jacket',  sleeve:'long', collar:'lapel', trim:1},
+  {id:'hoodie', n:'连帽衫',    kind:'hoodie',  sleeve:'long', hood:1},
+  {id:'jacket', n:'夹克',      kind:'jacket',  sleeve:'long', collar:'stand'},
+  {id:'coat',   n:'长风衣',    kind:'coat',    sleeve:'long', collar:'lapel', len:'knee', belt:1},
+  {id:'trench', n:'大衣',      kind:'coat',    sleeve:'long', collar:'lapel', len:'knee'},
+  {id:'suit',   n:'西装',      kind:'suit',    sleeve:'long', collar:'lapel'},
+  {id:'vest',   n:'背心',      kind:'vest',    sleeve:'none'},
+  {id:'tank',   n:'无袖紧身衣',kind:'vest',    sleeve:'none', tight:1},
+  {id:'kimono', n:'和服',      kind:'kimono',  sleeve:'wide', sash:1},
+  {id:'yukata', n:'浴衣',      kind:'kimono',  sleeve:'wide', len:'knee'},
+  {id:'qipao',  n:'旗袍',      kind:'qipao',   sleeve:'short', len:'knee'},
+  {id:'hanfu',  n:'汉服衫',    kind:'robe',    sleeve:'wide', sash:1},
+  {id:'robe',   n:'道袍',      kind:'robe',    sleeve:'wide', len:'knee'},
+  {id:'monk',   n:'僧衣',      kind:'robe',    sleeve:'wide', len:'knee'},
+  {id:'armor',  n:'轻甲',      kind:'armor',   sleeve:'long', pad:1},
+  {id:'plate',  n:'重甲',      kind:'plate',   sleeve:'long', pad:1},
+  {id:'mech',   n:'机装',      kind:'mech',    sleeve:'long', pad:1},
+  {id:'ninja',  n:'忍者服',    kind:'ninja',   sleeve:'long', mask:1},
+  {id:'cloak',  n:'斗篷',      kind:'cloak',   sleeve:'long', hood:1, len:'knee'},
+  {id:'cape',   n:'披风',      kind:'cape',    sleeve:'long', len:'knee'},
+  {id:'dress',  n:'连衣裙',    kind:'dress',   sleeve:'short', len:'knee'},
+  {id:'gown',   n:'长礼裙',    kind:'gown',    sleeve:'wide', len:'ankle'},
+  {id:'nurse',  n:'白大衣',    kind:'coat',    sleeve:'long', collar:'lapel', len:'knee'},
+  {id:'sweater',n:'毛衣',      kind:'tee',     sleeve:'long', knit:1},
+  {id:'bandage',n:'绷带装',    kind:'bandage', sleeve:'none'},
+  {id:'naked',  n:'赤膊',      kind:'naked',   sleeve:'none'},
+  {id:'regal',  n:'华服',      kind:'robe',    sleeve:'wide', sash:1, trim:1, len:'knee'}
+];
+
+/* ---------- 下装 ---------- */
+const LK_BOTTOMS = [
+  {id:'jeans',    n:'长裤',      kind:'pants'},
+  {id:'slim',     n:'紧身裤',    kind:'pants', tight:1},
+  {id:'cargo',    n:'工装裤',    kind:'pants', pocket:1},
+  {id:'loose',    n:'宽松长裤',  kind:'pants', loose:1},
+  {id:'shorts',   n:'短裤',      kind:'shorts'},
+  {id:'skirt',    n:'短裙',      kind:'skirt'},
+  {id:'pleat',    n:'百褶裙',    kind:'skirt', pleat:1},
+  {id:'longskirt',n:'长裙',      kind:'skirt', len:1},
+  {id:'hakama',   n:'袴',        kind:'hakama'},
+  {id:'harem',    n:'灯笼裤',    kind:'harem'},
+  {id:'armorleg', n:'护腿甲',    kind:'armor'},
+  {id:'tights',   n:'打底裤',    kind:'tights'},
+  {id:'robeleg',  n:'长袍下摆',  kind:'robe'},
+  {id:'none',     n:'无（随上衣）',kind:'none'}
+];
+
+/* ---------- 鞋 ---------- */
+const LK_SHOES = [
+  {id:'boots',   n:'长靴',   kind:'boots'},
+  {id:'ankle',   n:'短靴',   kind:'ankle'},
+  {id:'shoes',   n:'布鞋',   kind:'shoes'},
+  {id:'sandals', n:'凉鞋',   kind:'sandals'},
+  {id:'bare',    n:'赤足',   kind:'bare'},
+  {id:'heels',   n:'高跟鞋', kind:'heels'},
+  {id:'sabaton', n:'战靴',   kind:'sabaton'}
+];
+
+/* ---------- 手部道具 / 武器 ---------- */
+const LK_PROPS = [
+  {id:'none',      n:'空手',     kind:'none'},
+  {id:'katana',    n:'武士刀',   kind:'blade', len:.62, curve:.10, grip:.14, guard:1},
+  {id:'tachi',     n:'太刀',     kind:'blade', len:.70, curve:.16, grip:.16, guard:1},
+  {id:'shortsword',n:'短剑',     kind:'blade', len:.36, curve:.03, grip:.10, guard:1},
+  {id:'rapier',    n:'细剑',     kind:'blade', len:.60, curve:0,   grip:.10, guard:'cup', thin:1},
+  {id:'dagger',    n:'匕首',     kind:'blade', len:.22, curve:.02, grip:.08, guard:0, thin:1},
+  {id:'greatsword',n:'大剑',     kind:'blade', len:.80, w:.075, curve:0, grip:.18, guard:1, two:1},
+  {id:'zweihander',n:'巨剑',     kind:'blade', len:.95, w:.085, curve:0, grip:.22, guard:1, two:1},
+  {id:'axe',       n:'战斧',     kind:'axe',   len:.60, head:.16},
+  {id:'greataxe',  n:'巨斧',     kind:'axe',   len:.85, head:.22, two:1},
+  {id:'hammer',    n:'战锤',     kind:'hammer',len:.62, head:.14},
+  {id:'spear',     n:'长枪',     kind:'pole',  len:1.05, tip:.16, two:1},
+  {id:'halberd',   n:'戟',       kind:'pole',  len:1.10, tip:.20, hook:1, two:1},
+  {id:'trident',   n:'三叉戟',   kind:'pole',  len:1.05, tip:.18, tines:3, two:1},
+  {id:'staff',     n:'长棍',     kind:'pole',  len:1.05, tip:0, two:1},
+  {id:'scythe',    n:'镰刀',     kind:'scythe',len:.85, head:.26},
+  {id:'greatscythe',n:'巨镰',    kind:'scythe',len:1.05, head:.34, two:1},
+  {id:'whip',      n:'长鞭',     kind:'whip',  len:.75},
+  {id:'chain',     n:'锁链',     kind:'chain', len:.70},
+  {id:'claws',     n:'利爪',     kind:'claws'},
+  {id:'knuckle',   n:'拳套',     kind:'knuckle'},
+  {id:'shield',    n:'盾牌',     kind:'shield', size:.34},
+  {id:'bow',       n:'长弓',     kind:'bow',   len:.55, two:1},
+  {id:'crossbow',  n:'弩',       kind:'crossbow'},
+  {id:'pistol',    n:'手枪',     kind:'gun',   len:.20, style:'pistol'},
+  {id:'rifle',     n:'步枪',     kind:'gun',   len:.55, style:'rifle'},
+  {id:'smg',       n:'冲锋枪',   kind:'gun',   len:.38, style:'smg'},
+  {id:'staff_magic',n:'法杖',    kind:'staff', len:.85, gem:1},
+  {id:'wand',      n:'短杖',     kind:'staff', len:.38, gem:1},
+  {id:'orb',       n:'宝珠',     kind:'orb'},
+  {id:'talisman',  n:'符纸',     kind:'talisman'},
+  {id:'fan',       n:'折扇',     kind:'fan'},
+  {id:'umbrella',  n:'伞',       kind:'umbrella'},
+  {id:'grimoire',  n:'书',       kind:'book'},
+  {id:'grenade',   n:'手雷',     kind:'grenade'},
+  {id:'kunai',     n:'苦无',     kind:'blade', len:.16, curve:0, grip:.05, guard:0, thin:1}
+];
+
+/* ---------- 预设索引 ---------- */
+const LK_IDX = {
+  model:  Object.fromEntries(LK_MODELS.map(o => [o.id, o])),
+  body:   Object.fromEntries(LK_BODIES.map(o => [o.id, o])),
+  face:   Object.fromEntries(LK_FACES.map(o => [o.id, o])),
+  eye:    Object.fromEntries(LK_EYES.map(o => [o.id, o])),
+  brow:   Object.fromEntries(LK_BROWS.map(o => [o.id, o])),
+  mouth:  Object.fromEntries(LK_MOUTHS.map(o => [o.id, o])),
+  hair:   Object.fromEntries(LK_HAIRS.map(o => [o.id, o])),
+  top:    Object.fromEntries(LK_TOPS.map(o => [o.id, o])),
+  bottom: Object.fromEntries(LK_BOTTOMS.map(o => [o.id, o])),
+  shoe:   Object.fromEntries(LK_SHOES.map(o => [o.id, o])),
+  prop:   Object.fromEntries(LK_PROPS.map(o => [o.id, o])),
+  skin:   Object.fromEntries(LK_SKIN.map(o => [o.id, o])),
+  hairc:  Object.fromEntries(LK_HAIRC.map(o => [o.id, o])),
+  eyec:   Object.fromEntries(LK_EYEC.map(o => [o.id, o])),
+  cloth:  Object.fromEntries(LK_CLOTHC.map(o => [o.id, o])),
+  metal:  Object.fromEntries(LK_METAL.map(o => [o.id, o]))
+};
+
+const LK_PICK  = (o, id) => (o && o[id]) || Object.values(o)[0];
+const LK_sk     = look => LK_PICK(LK_IDX.skin,  look.skin);
+const LK_hair   = look => LK_PICK(LK_IDX.hair,  look.hair);
+const LK_hairC  = look => LK_PICK(LK_IDX.hairc, look.hairColor);
+const LK_eyeC   = look => LK_PICK(LK_IDX.eyec,  look.eyeColor);
+const LK_top    = look => LK_PICK(LK_IDX.top,   look.top);
+const LK_bot    = look => LK_PICK(LK_IDX.bottom,look.bottom);
+const LK_shoe   = look => LK_PICK(LK_IDX.shoe,  look.shoe);
+const LK_prop   = look => LK_PICK(LK_IDX.prop,  look.prop);
+const LK_topC   = look => LK_PICK(LK_IDX.cloth, look.topColor);
+const LK_topC2  = look => LK_PICK(LK_IDX.cloth, look.topColor2);
+const LK_botC   = look => LK_PICK(LK_IDX.cloth, look.bottomColor);
+const LK_shoeC  = look => LK_PICK(LK_IDX.cloth, look.shoeColor);
+const LK_propC  = look => LK_PICK(LK_IDX.metal, look.propColor);
+/* ===== look_b.js ===== */
+
+/* ---------- 颜色工具 ---------- */
+function lk_rgb(h){
+  let s = String(h || '#888888').replace('#','');
+  if (s.length === 3) s = s.split('').map(c => c + c).join('');
+  return [parseInt(s.slice(0,2),16)||0, parseInt(s.slice(2,4),16)||0, parseInt(s.slice(4,6),16)||0];
+}
+function lk_mix(a, b, k){
+  const A = lk_rgb(a), B = lk_rgb(b);
+  return 'rgb(' + Math.round(A[0] + (B[0]-A[0])*k) + ',' + Math.round(A[1] + (B[1]-A[1])*k) + ',' + Math.round(A[2] + (B[2]-A[2])*k) + ')';
+}
+const LK_dark = (c, k) => lk_mix(c, '#000000', k == null ? .22 : k);
+const LK_lite = (c, k) => lk_mix(c, '#ffffff', k == null ? .22 : k);
+
+/* ---------- 向量 ---------- */
+const lk_vadd = (a,b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+function lk_down(len, f, a){
+  const cf = Math.cos(f), sf = Math.sin(f), ca = Math.cos(a), sa = Math.sin(a);
+  const y0 = -len*cf, z0 = len*sf;
+  return [-y0*sa, y0*ca, z0];
+}
+function lk_up(len, f, a){
+  const cf = Math.cos(f), sf = Math.sin(f), ca = Math.cos(a), sa = Math.sin(a);
+  const y0 = len*cf, z0 = len*sf;
+  return [-y0*sa, y0*ca, z0];
+}
+
+/* ---------- 四视图投影：屏幕轴 + 深度轴（深度大＝靠观众） ---------- */
+const LK_VIEWS = [
+  {id:'front', n:'正面',     axis:p => [ p[0], -p[1],  p[2]]},
+  {id:'back',  n:'背面',     axis:p => [-p[0], -p[1], -p[2]]},
+  {id:'left',  n:'左半侧面', axis:p => [-p[2], -p[1], -p[0]]},
+  {id:'right', n:'右半侧面', axis:p => [ p[2], -p[1],  p[0]]}
+];
+const LK_VIEW = Object.fromEntries(LK_VIEWS.map(v => [v.id, v]));
+
+/* ---------- 骨架比例 ---------- */
+function lk_rig(modelId, bodyId){
+  const m = LK_PICK(LK_IDX.model, modelId);
+  const b = LK_PICK(LK_IDX.body, bodyId);
+  return {
+    m, b,
+    headH: m.headH, headW: m.headH * m.headW,
+    neckLen: m.neck, torso: m.torso,
+    thigh: m.thigh, shin: m.shin, foot: m.foot,
+    shW: m.shW * b.w, hipW: m.hipW * b.w, waistW: m.waistW * b.w,
+    depthT: m.torso * 0.44 * b.w, depthH: m.hipW * 0.62 * b.w, depthHead: m.headH * 1.04,
+    upper: 0.152, fore: 0.142, hand: 0.040,
+    thick: m.thick * b.t
+  };
+}
+
+const LK_POSE0 = {
+  'spine.f':0, 'spine.a':0, 'head.f':0, 'head.a':0,
+  'shL.f':0.02, 'shL.a':0.16, 'elL':0.14,
+  'shR.f':0.02, 'shR.a':-0.16, 'elR':0.14,
+  'hipL.f':0, 'hipL.a':0.045, 'knL':0.03,
+  'hipR.f':0, 'hipR.a':-0.045, 'knR':0.03,
+  'rootY':0, 'rootX':0, 'rootZ':0
+};
+
+function lk_num(p, k, d){
+  const v = p[k];
+  return typeof v === 'number' ? v : (LK_POSE0[k] != null ? LK_POSE0[k] : d || 0);
+}
+
+/* 姿态合并 / 插值（两端都是扁平角度表） */
+function lk_poseAdd(base, delta){
+  const o = Object.assign({}, base);
+  for (const k in delta){ o[k] = lk_num(base, k, 0) + delta[k]; }
+  return o;
+}
+function lk_poseLerp(a, b, t){
+  const o = {};
+  const ks = new Set([...Object.keys(a), ...Object.keys(b)]);
+  ks.forEach(k => { o[k] = lk_num(a, k, 0) + (lk_num(b, k, 0) - lk_num(a, k, 0)) * t; });
+  return o;
+}
+
+/* ---------- 正向运动学：给定姿态算全身关节点 ---------- */
+function lk_solve(rig, pose){
+  const spineF = lk_num(pose,'spine.f'), spineA = lk_num(pose,'spine.a');
+  const headF  = lk_num(pose,'head.f'),  headA  = lk_num(pose,'head.a');
+  const pelvisY = rig.foot + rig.shin + rig.thigh + lk_num(pose,'rootY');
+  const pelvis = [lk_num(pose,'rootX'), pelvisY, lk_num(pose,'rootZ')];
+  const chest  = lk_vadd(pelvis, lk_up(rig.torso, spineF, spineA));
+  const neckT  = lk_vadd(chest,  lk_up(rig.neckLen, spineF + headF*.5, spineA + headA*.5));
+  const headC  = lk_vadd(neckT,  lk_up(rig.headH*.46, spineF + headF, spineA + headA));
+
+  const shY = chest[1] - rig.torso * 0.13;
+  const shZ = chest[2] + rig.torso * 0.02;
+  const shL = [chest[0] + rig.shW*.5, shY, shZ];
+  const shR = [chest[0] - rig.shW*.5, shY, shZ];
+
+  const aL = lk_num(pose,'shL.a') + spineA, aR = lk_num(pose,'shR.a') + spineA;
+  const fL = lk_num(pose,'shL.f') + spineF, fR = lk_num(pose,'shR.f') + spineF;
+  const eL = lk_num(pose,'elL'), eR = lk_num(pose,'elR');
+  const elL = lk_vadd(shL, lk_down(rig.upper, fL, aL));
+  const elR = lk_vadd(shR, lk_down(rig.upper, fR, aR));
+  const wrL = lk_vadd(elL, lk_down(rig.fore, fL + eL, aL));
+  const wrR = lk_vadd(elR, lk_down(rig.fore, fR + eR, aR));
+  const hdL = lk_vadd(wrL, lk_down(rig.hand, fL + eL, aL));
+  const hdR = lk_vadd(wrR, lk_down(rig.hand, fR + eR, aR));
+
+  const hipL = [pelvis[0] + rig.hipW*.5, pelvis[1], pelvis[2]];
+  const hipR = [pelvis[0] - rig.hipW*.5, pelvis[1], pelvis[2]];
+  const lf = lk_num(pose,'hipL.f'), rf = lk_num(pose,'hipR.f');
+  const la = lk_num(pose,'hipL.a'), ra = lk_num(pose,'hipR.a');
+  const kl = lk_num(pose,'knL'), kr = lk_num(pose,'knR');
+  const knL = lk_vadd(hipL, lk_down(rig.thigh, lf, la));
+  const knR = lk_vadd(hipR, lk_down(rig.thigh, rf, ra));
+  const anL = lk_vadd(knL, lk_down(rig.shin, lf - kl, la));
+  const anR = lk_vadd(knR, lk_down(rig.shin, rf - kr, ra));
+  const toL = lk_vadd(anL, [0, -rig.foot*.25, rig.foot*.85]);
+  const toR = lk_vadd(anR, [0, -rig.foot*.25, rig.foot*.85]);
+
+  return {pelvis, chest, neckT, headC, shL, shR, elL, elR, wrL, wrR, hdL, hdR,
+          hipL, hipR, knL, knR, anL, anR, toL, toR};
+}
+
+/* ---------- 通用画法 ---------- */
+function lk_bone(ctx, a, b, w, fill, edge, lw){
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (edge){
+    ctx.strokeStyle = edge; ctx.lineWidth = w*2 + lw*1.7;
+    ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+  }
+  ctx.strokeStyle = fill; ctx.lineWidth = w*2;
+  ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+}
+function lk_poly(ctx, pts, fill, edge, lw){
+  ctx.beginPath();
+  pts.forEach((p,i) => i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]));
+  ctx.closePath();
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (edge){ ctx.strokeStyle = edge; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function lk_ell(ctx, c, rx, ry, fill, edge, lw){
+  ctx.beginPath();
+  ctx.ellipse(c[0], c[1], Math.max(.4,rx), Math.max(.4,ry), 0, 0, Math.PI*2);
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (edge){ ctx.strokeStyle = edge; ctx.lineWidth = lw; ctx.stroke(); }
+}
+
+/* ---------- 头 ---------- */
+function lk_headPath(ctx, c, r, face, dir){
+  const w = r * face.w * .94;
+  ctx.beginPath();
+  ctx.moveTo(c[0]-w, c[1]-r*.10);
+  ctx.bezierCurveTo(c[0]-w*1.02, c[1]-r*1.02, c[0]+w*1.02, c[1]-r*1.02, c[0]+w, c[1]-r*.10);
+  ctx.bezierCurveTo(c[0]+w*face.jaw, c[1]+r*.50, c[0]+w*face.jaw*.55, c[1]+r*.80, c[0], c[1]+r*(face.chin==='point'?0.94:0.88));
+  ctx.bezierCurveTo(c[0]-w*face.jaw*.55, c[1]+r*.80, c[0]-w*face.jaw, c[1]+r*.50, c[0]-w, c[1]-r*.10);
+  ctx.closePath();
+}
+
+/* ---------- 眼 / 眉 / 嘴 ---------- */
+function lk_eyeShape(ctx, c, w, h, kind){
+  // 一条眼形轮廓（左右通用；调用方用 scale(-1,1) 处理另一侧）
+  ctx.beginPath();
+  switch(kind){
+    case 'round':
+      ctx.ellipse(c[0], c[1], w, h, 0, 0, Math.PI*2); break;
+    case 'narrow':
+      ctx.moveTo(c[0]-w, c[1]); ctx.quadraticCurveTo(c[0], c[1]-h*1.5, c[0]+w, c[1]);
+      ctx.quadraticCurveTo(c[0], c[1]+h*.7, c[0]-w, c[1]); break;
+    case 'phoenix':
+      ctx.moveTo(c[0]-w, c[1]+h*.15); ctx.quadraticCurveTo(c[0]-w*.2, c[1]-h*1.4, c[0]+w*1.05, c[1]-h*.55);
+      ctx.quadraticCurveTo(c[0]+w*.2, c[1]+h*1.0, c[0]-w, c[1]+h*.15); break;
+    case 'up':
+      ctx.moveTo(c[0]-w, c[1]+h*.3); ctx.quadraticCurveTo(c[0], c[1]-h*1.5, c[0]+w, c[1]-h*.7);
+      ctx.quadraticCurveTo(c[0], c[1]+h*.5, c[0]-w, c[1]+h*.3); break;
+    case 'down':
+      ctx.moveTo(c[0]-w, c[1]-h*.6); ctx.quadraticCurveTo(c[0], c[1]-h*1.1, c[0]+w, c[1]+h*.35);
+      ctx.quadraticCurveTo(c[0], c[1]+h*1.0, c[0]-w, c[1]-h*.6); break;
+    case 'sanpaku':
+      ctx.ellipse(c[0], c[1], w*1.05, h*1.5, 0, 0, Math.PI*2); break;
+    case 'star':
+      ctx.ellipse(c[0], c[1], w*1.1, h*1.45, 0, 0, Math.PI*2); break;
+    case 'closed':
+      ctx.moveTo(c[0]-w, c[1]); ctx.quadraticCurveTo(c[0], c[1]+h*1.1, c[0]+w, c[1]); break;
+    case 'squint':
+      ctx.moveTo(c[0]-w, c[1]); ctx.quadraticCurveTo(c[0], c[1]-h*.7, c[0]+w, c[1]);
+      ctx.quadraticCurveTo(c[0], c[1]+h*.7, c[0]-w, c[1]); break;
+    case 'cat':
+      ctx.moveTo(c[0]-w, c[1]); ctx.quadraticCurveTo(c[0]-w*.2, c[1]-h*1.6, c[0]+w, c[1]-h*.2);
+      ctx.quadraticCurveTo(c[0], c[1]+h*.9, c[0]-w, c[1]); break;
+    case 'sharp':
+      ctx.moveTo(c[0]-w, c[1]+h*.1); ctx.lineTo(c[0]+w, c[1]-h*.6);
+      ctx.quadraticCurveTo(c[0], c[1]+h*.8, c[0]-w, c[1]+h*.1); break;
+    case 'hollow':
+      ctx.ellipse(c[0], c[1], w, h*1.2, 0, 0, Math.PI*2); break;
+    default:
+      ctx.ellipse(c[0], c[1], w, h, 0, 0, Math.PI*2);
+  }
+  ctx.closePath();
+}
+
+function lk_drawEyeOne(ctx, c, w, h, kind, eyeC, skinEdge, lw){
+  const closed = (kind === 'closed');
+  lk_eyeShape(ctx, c, w, h, kind);
+  ctx.fillStyle = closed ? 'rgba(0,0,0,0)' : '#f7f4f2';
+  if (!closed) ctx.fill();
+  ctx.strokeStyle = skinEdge; ctx.lineWidth = lw*1.5; ctx.stroke();
+  if (closed) return;
+  ctx.save(); ctx.clip();
+  // 虹膜
+  const ix = c[0], iy = c[1] - h*.05;
+  const ir = Math.min(w*.62, h*1.05);
+  const g = ctx.createRadialGradient(ix, iy - ir*.3, ir*.15, ix, iy, ir);
+  g.addColorStop(0, LK_lite(eyeC, .45));
+  g.addColorStop(.55, eyeC);
+  g.addColorStop(1, LK_dark(eyeC, .35));
+  ctx.beginPath(); ctx.ellipse(ix, iy, ir, ir*1.05, 0, 0, Math.PI*2); ctx.fillStyle = g; ctx.fill();
+  // 瞳孔
+  ctx.beginPath(); ctx.ellipse(ix, iy, ir*.42, ir*.5, 0, 0, Math.PI*2);
+  ctx.fillStyle = (kind==='hollow') ? '#ffffff' : 'rgba(18,16,18,.92)'; ctx.fill();
+  // 高光
+  ctx.beginPath(); ctx.ellipse(ix - ir*.3, iy - ir*.38, ir*.26, ir*.2, 0, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+  if (kind === 'star'){
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++){
+      const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? ir*.28 : ir*.62;
+      const px = ix + Math.cos(a)*rr, py = iy + Math.sin(a)*rr;
+      i ? ctx.lineTo(px,py) : ctx.moveTo(px,py);
+    }
+    ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill();
+  }
+  if (kind === 'hollow'){
+    ctx.beginPath(); ctx.ellipse(ix, iy, ir*.7, ir*.75, 0, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = lw; ctx.stroke();
+  }
+  ctx.restore();
+  // 上眼线
+  ctx.beginPath();
+  const up = (kind==='squint'||kind==='down') ? .2 : .8;
+  ctx.moveTo(c[0]-w*.95, c[1]-h*up*.2);
+  ctx.quadraticCurveTo(c[0], c[1]-h*(up*1.4), c[0]+w*.95, c[1]-h*up*.15);
+  ctx.strokeStyle = 'rgba(24,20,26,.85)'; ctx.lineWidth = lw*1.5; ctx.stroke();
+}
+
+/* ---------- 头发 ---------- */
+function lk_hairMass(ctx, c, r, hp, col, dark){
+  const vol = hp.volume || 1;
+  const top = c[1] - r*(1.12*vol), bot = c[1] + r*.28;
+  ctx.beginPath();
+  ctx.moveTo(c[0]-r*1.04*vol, c[1]-r*.24);
+  ctx.bezierCurveTo(c[0]-r*1.12*vol, top - r*.20, c[0]+r*1.12*vol, top - r*.20, c[0]+r*1.04*vol, c[1]-r*.24);
+  ctx.bezierCurveTo(c[0]+r*1.04*vol, c[1]-r*.46, c[0]-r*1.04*vol, c[1]-r*.46, c[0]-r*1.04*vol, c[1]-r*.24);
+  ctx.closePath();
+  ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, r*.06); ctx.stroke();
+}
+
+function lk_hairFront(ctx, c, r, hp, col, dark, lw, isSide){
+  const vol = hp.volume || 1;
+  const top = c[1] - r*1.04*vol;
+  const x0 = -r*1.04*vol, x1 = r*1.04*vol;
+  const yF = c[1] - r*.26;                    // 发际线高度
+  ctx.beginPath();
+  ctx.moveTo(c[0]+x0, c[1]-r*.02);
+  ctx.bezierCurveTo(c[0]+x0 - r*.06, top, c[0]+x1 + r*.06, top, c[0]+x1, c[1]-r*.02);
+
+  const b = hp.bang || 'straight';
+  if (b === 'straight' || b === 'fringe'){
+    const yl = yF + (b==='fringe' ? -r*.16 : 0);
+    ctx.lineTo(c[0]+x1, c[1]-r*.05);
+    ctx.lineTo(c[0]+x1*.98, yl);
+    ctx.lineTo(c[0]+x1*.55, yl + r*.10);
+    ctx.lineTo(c[0]+x1*.10, yl - r*.04);
+    ctx.lineTo(c[0]+x0*.55, yl + r*.10);
+    ctx.lineTo(c[0]+x0*.98, yl - r*.02);
+    ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  } else if (b === 'split' || b === 'curtain' || b === 'curtain_long'){
+    const ext = (b === 'curtain_long') ? r*.95 : r*.42;
+    ctx.lineTo(c[0]+x1, c[1]-r*.04);
+    ctx.bezierCurveTo(c[0]+x1*.8, yF, c[0]+r*.5, yF + ext, c[0]+r*.10, yF + ext*1.05);
+    ctx.lineTo(c[0], yF - r*.05);
+    ctx.lineTo(c[0]-r*.10, yF + ext*1.05);
+    ctx.bezierCurveTo(c[0]-r*.5, yF + ext, c[0]+x0*.8, yF, c[0]+x0, c[1]-r*.04);
+  } else if (b === 'spiky' || b === 'spike' || b === 'spike_high'){
+    const spikes = b === 'spike_high' ? 4 : 6;
+    const hgt = b === 'spike_high' ? r*.55 : (b === 'spike' ? r*.34 : r*.22);
+    ctx.lineTo(c[0]+x1, c[1]-r*.06);
+    for (let i = 0; i < spikes; i++){
+      const t1 = x1*(1 - i/spikes), t2 = x1*(1 - (i+.5)/spikes);
+      ctx.lineTo(c[0]+t1*.98, yF - (i%2 ? 0 : r*.12) + hgt);
+      ctx.lineTo(c[0]+t2, yF + hgt*.3);
+    }
+    ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  } else if (b === 'sweep'){
+    ctx.lineTo(c[0]+x1, c[1]-r*.04);
+    ctx.bezierCurveTo(c[0]+x1*.9, yF - r*.05, c[0]+x1*.2, yF + r*.28, c[0]-x1*.25, yF + r*.06);
+    ctx.lineTo(c[0]+x0, c[1]-r*.03);
+  } else if (b === 'back'){
+    ctx.lineTo(c[0]+x1, c[1]-r*.10);
+    ctx.lineTo(c[0]-x1*.2, top - r*.06);
+    ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  } else if (b === 'mohawk'){
+    ctx.lineTo(c[0]+x1*.9, c[1]-r*.12);
+    ctx.lineTo(c[0]+r*.1, top - r*.5);
+    ctx.lineTo(c[0]-x1*.9, c[1]-r*.12);
+  } else if (b === 'curl'){
+    for (let i = 0; i <= 6; i++){
+      const t = i/6, x = x1 - (x1 - x0)*t;
+      ctx.lineTo(c[0]+x, yF + (i%2 ? r*.18 : -r*.02));
+    }
+  } else if (b === 'afro'){
+    ctx.lineTo(c[0]+x1, c[1]-r*.02);
+  } else if (b === 'flat'){
+    ctx.lineTo(c[0]+x1*.98, yF + r*.02);
+    ctx.lineTo(c[0]-x1*.98, yF + r*.02);
+    ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  } else {
+    ctx.lineTo(c[0]+x1*.98, yF + r*.02);
+    ctx.lineTo(c[0]-x1*.98, yF + r*.02);
+    ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  }
+  ctx.lineTo(c[0]+x0, c[1]-r*.02);
+  ctx.closePath();
+  ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = dark; ctx.lineWidth = lw*1.4; ctx.stroke();
+
+  // 侧发
+  const side = hp.side;
+  if (side){
+    const lenR = side === 'long' ? r*1.85 : r*.72;
+    const wR = r*.24;
+    [-1, 1].forEach(s => {
+      ctx.beginPath();
+      ctx.moveTo(c[0] + s*r*.96, c[1]-r*.20);
+      ctx.quadraticCurveTo(c[0] + s*(r*.96 + wR), c[1] + lenR*.5, c[0] + s*r*.80, c[1] + lenR);
+      ctx.quadraticCurveTo(c[0] + s*r*.72, c[1] + lenR*.4, c[0] + s*r*.80, c[1]-r*.20);
+      ctx.closePath();
+      ctx.fillStyle = col; ctx.fill();
+      ctx.strokeStyle = dark; ctx.lineWidth = lw; ctx.stroke();
+    });
+  }
+  if (hp.ahoge){
+    ctx.beginPath();
+    ctx.moveTo(c[0], top + r*.05);
+    ctx.quadraticCurveTo(c[0]+r*.5, top - r*.65, c[0]+r*.1, top - r*.45);
+    ctx.quadraticCurveTo(c[0]+r*.2, top - r*.1, c[0], top + r*.05);
+    ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = dark; ctx.lineWidth = lw; ctx.stroke();
+  }
+  if (hp.dread){
+    for (let i = -2; i <= 2; i++){
+      ctx.beginPath();
+      ctx.moveTo(c[0] + i*r*.34, c[1]-r*.9);
+      ctx.quadraticCurveTo(c[0] + i*r*.42, c[1]-r*.1, c[0] + i*r*.40, c[1]+r*.55);
+      ctx.strokeStyle = LK_dark(col,.25); ctx.lineWidth = r*.18; ctx.lineCap='round'; ctx.stroke();
+    }
+  }
+}
+
+function lk_hairBack(ctx, c, r, hp, col, dark, lw, view){
+  const vol = hp.volume || 1;
+  const side = hp.side, back = hp.back;
+  if (hp.len === 'none') return;
+  const lenY = (back === 'long' || side === 'long') ? r*3.4 : (back === 'mid' ? r*1.7 : r*.75);
+  // 后脑发团
+  ctx.beginPath();
+  ctx.ellipse(c[0], c[1] - r*.10, r*(1.04*vol), r*(1.02*vol), 0, 0, Math.PI*2);
+  ctx.fillStyle = col; ctx.fill();
+  ctx.strokeStyle = dark; ctx.lineWidth = lw*1.2; ctx.stroke();
+  // 后发帘
+  if (back || side === 'long'){
+    ctx.beginPath();
+    ctx.moveTo(c[0]-r*.98, c[1]-r*.15);
+    ctx.bezierCurveTo(c[0]-r*1.2, c[1]+lenY*.55, c[0]-r*.7, c[1]+lenY, c[0]-r*.2, c[1]+lenY*.95);
+    ctx.bezierCurveTo(c[0]+r*.2, c[1]+lenY, c[0]+r*.7, c[1]+lenY, c[0]+r*1.2, c[1]+lenY*.55);
+    ctx.lineTo(c[0]+r*.98, c[1]-r*.15);
+    ctx.closePath();
+    ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = dark; ctx.lineWidth = lw*1.2; ctx.stroke();
+    if (hp.wave){
+      for (let i = -2; i <= 2; i++){
+        ctx.beginPath();
+        ctx.moveTo(c[0] + i*r*.42, c[1]);
+        ctx.bezierCurveTo(c[0] + i*r*.62, c[1]+lenY*.35, c[0] + i*r*.30, c[1]+lenY*.65, c[0] + i*r*.50, c[1]+lenY*.92);
+        ctx.strokeStyle = LK_lite(col,.14); ctx.lineWidth = r*.14; ctx.stroke();
+      }
+    }
+  }
+  // 马尾 / 发髻 / 辫子
+  const tail = hp.tail;
+  if (tail){
+    const drawTail = (x, y, len, width, curve) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + curve, y + len*.6, x + curve*.4, y + len);
+      ctx.strokeStyle = col; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.strokeStyle = dark; ctx.lineWidth = width*1.18; ctx.globalAlpha = .35; ctx.stroke(); ctx.globalAlpha = 1;
+    };
+    if (tail === 'pony')    drawTail(c[0], c[1]-r*.55, r*2.6, r*.42, r*.55);
+    if (tail === 'pony_high'){ drawTail(c[0], c[1]-r*1.0, r*2.2, r*.40, r*.75); }
+    if (tail === 'twin'){ drawTail(c[0]-r*.95, c[1]-r*.25, r*1.9, r*.34, -r*.35); drawTail(c[0]+r*.95, c[1]-r*.25, r*1.9, r*.34, r*.35); }
+    if (tail === 'twin_low'){ drawTail(c[0]-r*.9, c[1]+r*.35, r*1.6, r*.30, -r*.2); drawTail(c[0]+r*.9, c[1]+r*.35, r*1.6, r*.30, r*.2); }
+    if (tail === 'braid2'){
+      for (let s of [-1,1]){
+        for (let i = 0; i < 4; i++){
+          ctx.beginPath();
+          ctx.ellipse(c[0] + s*r*(.85 + i*.03), c[1] + r*(.25 + i*.52), r*.24, r*.3, s*.4, 0, Math.PI*2);
+          ctx.fillStyle = i%2 ? LK_dark(col,.12) : col; ctx.fill();
+        }
+      }
+    }
+    if (tail === 'braid1'){
+      for (let i = 0; i < 5; i++){
+        ctx.beginPath();
+        ctx.ellipse(c[0] + r*.1 + i*.02*r, c[1] + r*(.3 + i*.48), r*.26, r*.3, .3, 0, Math.PI*2);
+        ctx.fillStyle = i%2 ? LK_dark(col,.12) : col; ctx.fill();
+      }
+    }
+    if (tail === 'bun'){
+      ctx.beginPath(); ctx.ellipse(c[0], c[1]-r*1.12, r*.46, r*.42, 0, 0, Math.PI*2);
+      ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = dark; ctx.lineWidth = lw; ctx.stroke();
+    }
+    if (tail === 'wolf'){
+      ctx.beginPath();
+      ctx.moveTo(c[0]-r*.9, c[1]+r*.1);
+      ctx.lineTo(c[0]-r*.55, c[1]+r*1.55);
+      ctx.lineTo(c[0]+r*.1, c[1]+r*1.1);
+      ctx.lineTo(c[0]+r*.75, c[1]+r*1.5);
+      ctx.lineTo(c[0]+r*.9, c[1]+r*.05);
+      ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+    }
+  }
+}
+/* ===== look_c.js ===== */
+
+/* ---------- 服装 ---------- */
+function lk_torsoPoly(ctx, g, rig, SC, fill, edge, lw, inset, len){
+  const ins = inset || 0, t = len || 0;
+  const cx = g.chest[0], cy = g.chest[1];
+  const px = g.pelvis[0], py = g.pelvis[1] + t;
+  const ySh = (g.shL[1] + g.shR[1]) * .5;
+  const yTop = ySh + rig.torso*SC*.03;
+  const yMid = cy + (py - cy)*.56;
+  const hwSh = rig.shW*SC*.5*(1 - ins);
+  const hwWaist = rig.waistW*SC*.5*(1 - ins);
+  const hwHip = rig.hipW*SC*.52*(1 - ins*.4);
+  const pts = [
+    [cx - hwSh, yTop],
+    [cx - hwSh*.55, cy - rig.torso*SC*.02],
+    [cx + hwSh*.55, cy - rig.torso*SC*.02],
+    [cx + hwSh, yTop],
+    [cx + hwWaist*1.04, yMid],
+    [px + hwHip, py],
+    [px - hwHip, py],
+    [cx - hwWaist*1.04, yMid]
+  ];
+  lk_poly(ctx, pts, fill, edge, lw);
+  return {hipY: py, wHip: hwHip};
+}
+
+function lk_skirtPoly(ctx, g, rig, SC, color, edge, lw, lenRatio, pleat){
+  const pel = g.pelvis;
+  const wTop = rig.hipW*SC*.56;
+  const wBot = wTop*(1.1 + lenRatio*.75);
+  const y0 = pel[1] - rig.torso*SC*.06;
+  const y1 = pel[1] + rig.torso*SC*lenRatio*1.05;
+  const pts = [[pel[0]-wTop, y0], [pel[0]+wTop, y0], [pel[0]+wBot, y1], [pel[0]-wBot, y1]];
+  lk_poly(ctx, pts, color, edge, lw);
+  if (pleat){
+    ctx.strokeStyle = LK_dark(color, .3); ctx.lineWidth = lw*.9;
+    for (let i = -3; i <= 3; i++){
+      if (!i) continue;
+      ctx.beginPath();
+      ctx.moveTo(pel[0] + wTop*i/3.2, y0 + 2);
+      ctx.lineTo(pel[0] + wBot*i/3.02, y1 - 1);
+      ctx.stroke();
+    }
+  }
+}
+
+function lk_drawSleeve(ctx, sh, el, wr, side, look, top, SC, lw, skinC, skinD, topC, topS){
+  const sleeve = top.sleeve;
+  if (!sleeve || sleeve === 'none' || top.kind === 'naked' || top.kind === 'bandage') return;
+  const armW = 0.022*SC;
+  const mid = [(el[0]+wr[0])*.5, (el[1]+wr[1])*.5, (el[2]+wr[2])*.5];
+  if (sleeve === 'short'){
+    lk_bone(ctx, sh, el, armW*1.55, topC, LK_dark(topC,.3), lw);
+  } else if (sleeve === 'long'){
+    lk_bone(ctx, sh, el, armW*1.45, topC, LK_dark(topC,.3), lw);
+    lk_bone(ctx, el, mid, armW*1.30, topC, null, lw);
+  } else if (sleeve === 'wide'){
+    const w0 = armW*2.4, w1 = armW*1.6;
+    const dx = mid[0]-sh[0], dy = mid[1]-sh[1];
+    const L = Math.hypot(dx,dy) || 1;
+    const nx = -dy/L, ny = dx/L;
+    lk_poly(ctx, [
+      [sh[0]+nx*w0, sh[1]+ny*w0],
+      [mid[0]+nx*w1*1.5, mid[1]+ny*w1*1.5],
+      [mid[0]-nx*w1*1.5, mid[1]-ny*w1*1.5],
+      [sh[0]-nx*w0, sh[1]-ny*w0]
+    ], topC, LK_dark(topC,.3), lw);
+  } else if (sleeve === 'puff'){
+    lk_ell(ctx, [(sh[0]+el[0])/2, (sh[1]+el[1])/2], armW*2.1, armW*1.7, topC, LK_dark(topC,.3), lw);
+  }
+  if (top.trim){
+    lk_bone(ctx, mid, wr, armW*1.2, topS, LK_dark(topS,.3), lw);
+  }
+}
+
+function lk_drawLegCloth(ctx, look, bot, hip, kn, an, SC, lw, legColor, legColor2){
+  const kind = bot.kind;
+  if (kind === 'none') return;
+  const rT = 0.050*SC, rS = 0.040*SC;
+  if (kind === 'pants'){
+    const r = bot.tight ? .026*SC : (bot.loose ? .038*SC : .032*SC);
+    lk_bone(ctx, hip, kn, r, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, r*.86, legColor, null, lw);
+    if (bot.pocket){
+      ctx.fillStyle = LK_dark(legColor,.18);
+      ctx.fillRect(kn[0]-r*.9, kn[1]-r*1.6, r*1.8, r*1.2);
+    }
+  } else if (kind === 'shorts'){
+    lk_bone(ctx, hip, kn, .034*SC, legColor, LK_dark(legColor,.3), lw);
+  } else if (kind === 'tights'){
+    lk_bone(ctx, hip, kn, .024*SC, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, .020*SC, legColor, LK_dark(legColor,.3), lw);
+  } else if (kind === 'armor'){
+    const r = .034*SC;
+    lk_bone(ctx, hip, kn, r, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, r*.9, legColor, LK_dark(legColor,.3), lw);
+    lk_ell(ctx, kn, r*1.05, r*.9, legColor2 || LK_lite(legColor,.2), LK_dark(legColor,.35), lw);
+  } else if (kind === 'harem'){
+    lk_ell(ctx, [(hip[0]+kn[0])/2, (hip[1]+kn[1])/2], .048*SC, .050*SC, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, .028*SC, legColor, LK_dark(legColor,.3), lw);
+  } else if (kind === 'robe'){
+    const r = .038*SC;
+    lk_bone(ctx, hip, kn, r, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, r*1.05, legColor, LK_dark(legColor,.3), lw);
+  } else {
+    lk_bone(ctx, hip, kn, .030*SC, legColor, LK_dark(legColor,.3), lw);
+    lk_bone(ctx, kn, an, .023*SC, legColor, LK_dark(legColor,.3), lw);
+  }
+}
+
+function lk_drawShoe(ctx, shoe, an, to, SC, lw, color, skinC, skinD, front){
+  if (!shoe || shoe.kind === 'bare'){
+    lk_ell(ctx, [(an[0]+to[0])/2, (an[1]+to[1])/2], .026*SC, .020*SC, skinC, skinD, lw);
+    return;
+  }
+  const c = color, d = LK_dark(color,.3);
+  if (front){
+    /* 正面/背面：脚冲镜头，画鞋头 + 鞋筒 */
+    const w = .030*SC, h = .016*SC;
+    const k0 = shoe.kind;
+    lk_ell(ctx, [an[0], an[1] + h*.9], w, h*1.25, c, d, lw);
+    if (k0 === 'boots' || k0 === 'sabaton' || k0 === 'ankle'){
+      const tall = (k0 === 'boots') ? .052*SC : (k0 === 'sabaton' ? .040*SC : .022*SC);
+      lk_poly(ctx, [[an[0]-w*.62, an[1]+h*.2], [an[0]+w*.62, an[1]+h*.2],
+                   [an[0]+w*.52, an[1]-tall], [an[0]-w*.52, an[1]-tall]], c, d, lw);
+    }
+    return;
+  }
+  const ang = Math.atan2(to[1]-an[1], to[0]-an[0]);
+  const len = Math.hypot(to[0]-an[0], to[1]-an[1]);
+  ctx.save();
+  ctx.translate(an[0], an[1]);
+  ctx.rotate(ang);
+  const k = shoe.kind;
+  if (k === 'boots'){
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.rect(-.026*SC, -len*.18, .052*SC + len*.9, .046*SC); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-.032*SC, -len*1.5, .064*SC, len*1.4); ctx.fill(); ctx.stroke();
+  } else if (k === 'ankle'){
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.rect(-.026*SC, -len*.15, .052*SC + len*.85, .042*SC); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-.030*SC, -len*.9, .060*SC, len*.8); ctx.fill(); ctx.stroke();
+  } else if (k === 'sabaton'){
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.rect(-.030*SC, -len*.2, .060*SC + len*1.0, .056*SC); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-.036*SC, -len*1.6, .072*SC, len*1.5); ctx.fill(); ctx.stroke();
+  } else if (k === 'heels'){
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath();
+    ctx.moveTo(-.024*SC, -len*.2); ctx.lineTo(.03*SC + len*.8, -len*.05);
+    ctx.lineTo(.03*SC + len*.75, .03*SC); ctx.lineTo(-.024*SC, .02*SC);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = d; ctx.fillRect(-.03*SC, .0, .010*SC, .05*SC);
+  } else if (k === 'sandals'){
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.rect(-.026*SC, .005*SC, .052*SC + len*.9, .022*SC); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-.02*SC, 0); ctx.lineTo(.02*SC, -len*.2); ctx.strokeStyle = c; ctx.lineWidth = lw*2; ctx.stroke();
+  } else {
+    ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.rect(-.026*SC, -len*.12, .052*SC + len*.85, .040*SC); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---------- 道具 / 武器 ---------- */
+function lk_propLayout(prop, wrist, hand, SC){
+  const dx = hand[0]-wrist[0], dy = hand[1]-wrist[1];
+  const L = Math.hypot(dx,dy) || 1;
+  const ux = dx/L, uy = dy/L;          // 前（顺着手）
+  const nx = -uy, ny = ux;             // 侧
+  return { ux, uy, nx, ny, hand, SC };
+}
+
+function lk_drawProp(ctx, prop, metal, wrist, hand, SC, lw){
+  if (!prop || prop.kind === 'none') return;
+  const g = lk_propLayout(prop, wrist, hand, SC);
+  const c = metal.c, d = metal.s, lite = LK_lite(c,.45);
+  const U = (k) => [g.hand[0] + g.ux*k, g.hand[1] + g.uy*k];
+  const N = (k) => [g.nx*k, g.ny*k];
+  const P = (k, s) => [U(k)[0] + g.nx*s, U(k)[1] + g.ny*s];
+  const wood = LK_IDX.metal.wood;
+
+  const shaft = (a, b, w1, w2, fill, edge) => {
+    const dx = b[0]-a[0], dy = b[1]-a[1], L = Math.hypot(dx,dy)||1;
+    const nx = -dy/L, ny = dx/L;
+    lk_poly(ctx, [[a[0]+nx*w1,a[1]+ny*w1],[b[0]+nx*w2,b[1]+ny*w2],[b[0]-nx*w2,b[1]-ny*w2],[a[0]-nx*w1,a[1]-ny*w1]], fill, edge, lw);
+  };
+
+  switch (prop.kind){
+    case 'blade': {
+      const len = prop.len * SC, w = (prop.w || (prop.thin ? .022 : .040)) * SC;
+      // 刀身
+      ctx.beginPath();
+      ctx.moveTo(U(-prop.grip*SC)[0], U(-prop.grip*SC)[1]);
+      ctx.lineTo(P(0, .012*SC)[0], P(0, .012*SC)[1]);
+      ctx.quadraticCurveTo(U(len*.7)[0] + g.nx*w*.6, U(len*.7)[1] + g.ny*w*.6, U(len)[0], U(len)[1]);
+      ctx.lineTo(P(0, -.012*SC)[0], P(0, -.012*SC)[1]);
+      ctx.closePath();
+      ctx.fillStyle = c; ctx.fill();
+      ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      // 刃口高光
+      ctx.beginPath(); ctx.moveTo(P(prop.grip*SC*.6, -.008*SC)[0], P(prop.grip*SC*.6, -.008*SC)[1]);
+      ctx.lineTo(U(len*.95)[0], U(len*.95)[1]);
+      ctx.strokeStyle = lite; ctx.lineWidth = lw*1.4; ctx.stroke();
+      // 柄
+      shaft(U(-prop.grip*SC), U(.02*SC), .014*SC, .014*SC, '#2b2b30', '#121216');
+      // 护手
+      if (prop.guard === 'cup'){
+        ctx.beginPath(); ctx.ellipse(U(.02*SC)[0], U(.02*SC)[1], .030*SC, .018*SC, Math.atan2(g.uy,g.ux), 0, Math.PI*2);
+        ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      } else if (prop.guard){
+        ctx.beginPath();
+        ctx.moveTo(P(.02*SC, -.040*SC)[0], P(.02*SC, -.040*SC)[1]);
+        ctx.lineTo(P(.02*SC, .040*SC)[0], P(.02*SC, .040*SC)[1]);
+        ctx.strokeStyle = d; ctx.lineWidth = .012*SC; ctx.stroke();
+      }
+      break;
+    }
+    case 'axe': {
+      const len = prop.len*SC;
+      shaft(U(-.10*SC), U(len), .016*SC, .016*SC, wood.c, wood.s);
+      const hx = U(len*.92);
+      ctx.beginPath();
+      ctx.moveTo(hx[0], hx[1] - .02*SC);
+      ctx.quadraticCurveTo(hx[0] + prop.head*SC*.9, hx[1] - prop.head*SC*.8, hx[0] + prop.head*SC*.55, hx[1] + prop.head*SC*.15);
+      ctx.lineTo(hx[0], hx[1] + prop.head*SC*.3);
+      ctx.closePath();
+      ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      break;
+    }
+    case 'hammer': {
+      const len = prop.len*SC;
+      shaft(U(-.12*SC), U(len), .017*SC, .017*SC, wood.c, wood.s);
+      const hx = U(len);
+      ctx.save(); ctx.translate(hx[0], hx[1]); ctx.rotate(Math.atan2(g.uy, g.ux));
+      ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+      ctx.fillRect(-.03*SC, -prop.head*SC*.5, .06*SC, prop.head*SC);
+      ctx.strokeRect(-.03*SC, -prop.head*SC*.5, .06*SC, prop.head*SC);
+      ctx.restore();
+      break;
+    }
+    case 'pole': {
+      const len = prop.len*SC;
+      shaft(U(-len*.35), U(len*.65), .013*SC, .010*SC, '#4b3320', '#1e150c');
+      if (prop.tip){
+        const tipP = U(len*.65);
+        ctx.beginPath();
+        ctx.moveTo(tipP[0] + g.nx*.026*SC, tipP[1] + g.ny*.026*SC);
+        ctx.lineTo(tipP[0] + g.ux*prop.tip*1.45*SC, tipP[1] + g.uy*prop.tip*1.45*SC);
+        ctx.lineTo(tipP[0] - g.nx*.026*SC, tipP[1] - g.ny*.026*SC);
+        ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+        if (prop.tines > 1){
+          for (let s of [-1,1]){
+            ctx.beginPath();
+            ctx.moveTo(tipP[0] + g.nx*.02*SC*s, tipP[1] + g.ny*.02*SC*s);
+            ctx.lineTo(tipP[0] + g.nx*.10*SC*s + g.ux*.10*SC, tipP[1] + g.ny*.10*SC*s + g.uy*.10*SC);
+            ctx.strokeStyle = c; ctx.lineWidth = lw*2.4; ctx.stroke();
+          }
+        }
+        if (prop.hook){
+          ctx.beginPath();
+          ctx.moveTo(tipP[0], tipP[1]);
+          ctx.quadraticCurveTo(tipP[0] + g.nx*.18*SC, tipP[1] + g.ny*.18*SC - .06*SC, tipP[0] + g.nx*.26*SC, tipP[1] + g.ny*.26*SC);
+          ctx.strokeStyle = c; ctx.lineWidth = lw*2.6; ctx.stroke();
+        }
+      }
+      break;
+    }
+    case 'scythe': {
+      const len = prop.len*SC;
+      shaft(U(-.15*SC), U(len), .017*SC, .017*SC, '#3a3a42', '#1c1c20');
+      const hx = U(len);
+      ctx.beginPath();
+      ctx.moveTo(hx[0], hx[1]);
+      ctx.quadraticCurveTo(hx[0] + g.nx*prop.head*SC*1.2, hx[1] + g.ny*prop.head*SC*1.2 - .05*SC,
+                           hx[0] + g.nx*prop.head*SC*.6 + g.ux*prop.head*SC*.7, hx[1] + g.ny*prop.head*SC*.6 + g.uy*prop.head*SC*.7);
+      ctx.strokeStyle = c; ctx.lineWidth = .022*SC; ctx.lineCap='round'; ctx.stroke();
+      ctx.strokeStyle = lite; ctx.lineWidth = .008*SC; ctx.stroke();
+      break;
+    }
+    case 'whip': case 'chain': {
+      const len = prop.len*SC;
+      ctx.beginPath();
+      ctx.moveTo(U(0)[0], U(0)[1]);
+      const seg = 7;
+      for (let i = 1; i <= seg; i++){
+        const t = i/seg;
+        ctx.quadraticCurveTo(
+          U(len*t*.6)[0] + g.nx*Math.sin(t*Math.PI)*.12*SC,
+          U(len*t*.6)[1] + g.ny*Math.sin(t*Math.PI)*.12*SC + t*len*.32,
+          U(len*t*.8)[0] + g.nx*Math.sin(t*Math.PI*1.4)*.16*SC,
+          U(len*t*.8)[1] + g.ny*Math.sin(t*Math.PI*1.4)*.16*SC + t*len*.5
+        );
+      }
+      ctx.strokeStyle = prop.kind === 'chain' ? c : '#4a3226';
+      ctx.lineWidth = prop.kind === 'chain' ? .008*SC : .010*SC;
+      ctx.stroke();
+      if (prop.kind === 'chain'){
+        for (let i = 1; i <= 6; i++){
+          lk_ell(ctx, U(len*.16*i), .010*SC, .006*SC, 'rgba(0,0,0,0)');
+        }
+      }
+      break;
+    }
+    case 'claws': {
+      [-1,0,1].forEach(s => {
+        ctx.beginPath();
+        ctx.moveTo(g.hand[0] + g.nx*s*.018*SC, g.hand[1] + g.ny*s*.018*SC);
+        ctx.quadraticCurveTo(g.hand[0] + g.ux*.10*SC + g.nx*s*.026*SC, g.hand[1] + g.uy*.10*SC + g.ny*s*.026*SC,
+                             g.hand[0] + g.ux*.14*SC + g.nx*s*.018*SC, g.hand[1] + g.uy*.14*SC + g.ny*s*.018*SC);
+        ctx.strokeStyle = c; ctx.lineWidth = .010*SC; ctx.lineCap='round'; ctx.stroke();
+      });
+      break;
+    }
+    case 'knuckle': {
+      lk_ell(ctx, [(g.hand[0]+g.hand[0]+g.ux*.03*SC)/1, g.hand[1]], .034*SC, .030*SC, c, d, lw);
+      break;
+    }
+    case 'shield': {
+      const w = prop.size*SC;
+      ctx.save(); ctx.translate(g.hand[0] + g.nx*w*.35, g.hand[1] + g.ny*w*.35);
+      ctx.rotate(Math.atan2(g.uy,g.ux) + Math.PI/2);
+      ctx.beginPath();
+      ctx.moveTo(0, -w*.55); ctx.lineTo(w*.5, -w*.25); ctx.lineTo(w*.42, w*.45); ctx.lineTo(0, w*.62); ctx.lineTo(-w*.42, w*.45); ctx.lineTo(-w*.5, -w*.25);
+      ctx.closePath();
+      ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw*1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, w*.05, w*.16, 0, Math.PI*2); ctx.fillStyle = d; ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case 'bow': {
+      const len = prop.len*SC;
+      ctx.beginPath();
+      ctx.moveTo(g.hand[0] - g.uy*len*.5, g.hand[1] + g.ux*len*.5);
+      ctx.quadraticCurveTo(g.hand[0] + g.ux*len*.28, g.hand[1] + g.uy*len*.28, g.hand[0] + g.uy*len*.5, g.hand[1] - g.ux*len*.5);
+      ctx.strokeStyle = wood.c; ctx.lineWidth = .016*SC; ctx.lineCap='round'; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(g.hand[0] - g.uy*len*.5, g.hand[1] + g.ux*len*.5);
+      ctx.lineTo(g.hand[0] + g.uy*len*.5, g.hand[1] - g.ux*len*.5);
+      ctx.strokeStyle = '#efe9dd'; ctx.lineWidth = lw; ctx.stroke();
+      break;
+    }
+    case 'crossbow': {
+      const w = .34*SC;
+      lk_poly(ctx, [[g.hand[0], g.hand[1]-.02*SC], [g.hand[0]-g.uy*w*.5, g.hand[1]+g.ux*w*.5],
+                    [g.hand[0]+g.uy*w*.5, g.hand[1]-g.ux*w*.5], [g.hand[0], g.hand[1]+.06*SC]], wood.c, wood.s, lw);
+      ctx.beginPath(); ctx.moveTo(g.hand[0], g.hand[1]); ctx.lineTo(g.hand[0]+g.ux*.26*SC, g.hand[1]+g.uy*.26*SC);
+      ctx.strokeStyle = c; ctx.lineWidth = .014*SC; ctx.stroke();
+      break;
+    }
+    case 'gun': {
+      const len = prop.len*SC;
+      ctx.save(); ctx.translate(g.hand[0], g.hand[1]); ctx.rotate(Math.atan2(g.uy,g.ux));
+      ctx.fillStyle = '#33373d'; ctx.strokeStyle = '#15171a'; ctx.lineWidth = lw;
+      const bw = prop.style === 'pistol' ? .038*SC : .050*SC;
+      ctx.beginPath(); ctx.rect(-.03*SC, -bw*.5, len, bw); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.rect(-.02*SC, 0, .05*SC, .07*SC); ctx.fill(); ctx.stroke();
+      if (prop.style !== 'pistol'){
+        ctx.beginPath(); ctx.rect(.12*SC, bw*.5, .12*SC, .035*SC); ctx.fill(); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.rect(len-.02*SC, -bw*.22, .02*SC, bw*.44); ctx.fillStyle = c; ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case 'staff': {
+      const len = prop.len*SC;
+      shaft(U(-len*.25), U(len*.75), .014*SC, .012*SC, wood.c, wood.s);
+      if (prop.gem){
+        const tip = U(len*.78);
+        ctx.beginPath(); ctx.arc(tip[0], tip[1], .034*SC, 0, Math.PI*2);
+        const gg = ctx.createRadialGradient(tip[0]-.01*SC, tip[1]-.01*SC, 1, tip[0], tip[1], .034*SC);
+        gg.addColorStop(0, '#ffffff'); gg.addColorStop(.5, c); gg.addColorStop(1, d);
+        ctx.fillStyle = gg; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      }
+      break;
+    }
+    case 'orb': {
+      const tip = U(.12*SC);
+      ctx.beginPath(); ctx.arc(tip[0], tip[1], .036*SC, 0, Math.PI*2);
+      const gg = ctx.createRadialGradient(tip[0], tip[1], 1, tip[0], tip[1], .036*SC);
+      gg.addColorStop(0, '#fff'); gg.addColorStop(1, c);
+      ctx.fillStyle = gg; ctx.fill();
+      break;
+    }
+    case 'talisman': {
+      ctx.save(); ctx.translate(g.hand[0]+g.ux*.02*SC, g.hand[1]+g.uy*.02*SC); ctx.rotate(Math.atan2(g.uy,g.ux)+.2);
+      ctx.fillStyle = '#efe6cc'; ctx.strokeStyle = '#b9a97e'; ctx.lineWidth = lw;
+      ctx.fillRect(-.014*SC, -.010*SC, .028*SC, .085*SC); ctx.strokeRect(-.014*SC, -.010*SC, .028*SC, .085*SC);
+      ctx.strokeStyle = '#b03a3a'; ctx.lineWidth = lw*1.6;
+      ctx.beginPath(); ctx.moveTo(0,-.02*SC); ctx.lineTo(0,.06*SC); ctx.stroke();
+      ctx.restore();
+      break;
+    }
+    case 'fan': {
+      ctx.save(); ctx.translate(g.hand[0], g.hand[1]); ctx.rotate(Math.atan2(g.uy,g.ux)-.6);
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,.15*SC, -1.0, .35); ctx.closePath();
+      ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      for (let i = 0; i <= 6; i++){
+        const a = -1.0 + (1.35)*i/6;
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*.15*SC, Math.sin(a)*.15*SC);
+        ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      }
+      ctx.restore();
+      break;
+    }
+    case 'umbrella': {
+      const len = .75*SC;
+      shaft(U(-.05*SC), U(len), .008*SC, .008*SC, '#4a3b2c', '#2a2118');
+      ctx.beginPath();
+      ctx.moveTo(U(len)[0]-.18*SC, U(len)[1]+.02*SC);
+      ctx.quadraticCurveTo(U(len)[0], U(len)[1]-.14*SC, U(len)[0]+.18*SC, U(len)[1]+.02*SC);
+      ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.strokeStyle = d; ctx.lineWidth = lw; ctx.stroke();
+      break;
+    }
+    case 'book': {
+      ctx.save(); ctx.translate(g.hand[0]+g.ux*.05*SC, g.hand[1]+g.uy*.05*SC); ctx.rotate(Math.atan2(g.uy,g.ux)-.3);
+      ctx.fillStyle = c; ctx.strokeStyle = d; ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.rect(-.06*SC, -.08*SC, .12*SC, .16*SC); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#efe9d8'; ctx.fillRect(-.05*SC, -.07*SC, .10*SC, .14*SC);
+      ctx.restore();
+      break;
+    }
+    case 'grenade': {
+      ctx.beginPath(); ctx.arc(g.hand[0]+g.ux*.03*SC, g.hand[1]+g.uy*.03*SC, .030*SC, 0, Math.PI*2);
+      ctx.fillStyle = '#4a5a3a'; ctx.fill(); ctx.strokeStyle = '#26301f'; ctx.lineWidth = lw; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(g.hand[0], g.hand[1]); ctx.lineTo(g.hand[0]+g.ux*.03*SC, g.hand[1]+g.uy*.03*SC-.03*SC);
+      ctx.strokeStyle = '#b8a24a'; ctx.lineWidth = lw*2; ctx.stroke();
+      break;
+    }
+    default: break;
+  }
+}
+
+/* ---------- 主渲染 ---------- */
+function lk_draw(ctx, W, H, look, viewId, pose, opts){
+  const o = opts || {};
+  const view = LK_VIEW[viewId] || LK_VIEW.front;
+  const rig = lk_rig(look.model, look.body);
+  const J = lk_solve(rig, pose);
+  /* 转身：整套骨架绕竖轴转，回旋斩 / 翻滚这类动作靠它 */
+  const yaw = Number(pose['yaw'] || 0);
+  if (yaw){
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    for (const k in J){ const q = J[k]; J[k] = [q[0]*cy - q[2]*sy, q[1], q[0]*sy + q[2]*cy]; }
+  }
+  const SC = Math.min(H*0.90, W*1.55);
+  const OX = W*0.5, OY = H*0.955;
+  const sideView = (view.id === 'left' || view.id === 'right');
+  /* 侧面看的是身体厚度，不是肩宽：换一套横向尺寸，躯干/衣服/披风一起跟着变 */
+  if (sideView){
+    rig.shW = rig.depthT;
+    rig.hipW = rig.depthH;
+    rig.waistW = rig.depthT * .84;
+  }
+  const ax = view.axis;
+  const P = p => { const q = ax(p); return [OX + q[0]*SC, OY + q[1]*SC, q[2]]; };
+  const lw = Math.max(1, SC*0.0045);
+
+  const sk = LK_sk(look), skinC = sk.c, skinD = sk.s;
+  const hc = LK_hairC(look), hairC = hc.c, hairD = hc.s;
+  const eyeC = LK_eyeC(look).c;
+  const top = LK_top(look), bot = LK_bot(look), shoe = LK_shoe(look), prop = LK_prop(look);
+  const topC = LK_topC(look).c, topS = LK_topC2(look).c;
+  const botC = LK_botC(look).c, shoeC = LK_shoeC(look).c, metal = LK_propC(look);
+  const face = LK_PICK(LK_IDX.face, look.face);
+  const eyeKind = LK_PICK(LK_IDX.eye, look.eye);
+  const brow = LK_PICK(LK_IDX.brow, look.brow);
+  const mouth = LK_PICK(LK_IDX.mouth, look.mouth);
+  const hp = LK_hair(look);
+  const isFront = (view.id === 'front');
+  const isBack = (view.id === 'back');
+  const dir = (view.id === 'left') ? -1 : 1;
+
+  const g = {
+    shL: P(J.shL), shR: P(J.shR), chest: P(J.chest), neck: P(J.neckT), head: P(J.headC),
+    elL: P(J.elL), elR: P(J.elR), wrL: P(J.wrL), wrR: P(J.wrR), hdL: P(J.hdL), hdR: P(J.hdR),
+    hipL: P(J.hipL), hipR: P(J.hipR), knL: P(J.knL), knR: P(J.knR),
+    anL: P(J.anL), anR: P(J.anR), toL: P(J.toL), toR: P(J.toR), pelvis: P(J.pelvis)
+  };
+  const headR = rig.headH*0.5*SC*1.02;
+  /* 侧脸的轮廓另走一套：头深比头宽大，下颌略收 */
+  const faceV = sideView ? {w: .98, jaw: .95, chin: 'round'} : face;
+
+  const parts = [];
+  const add = (d, fn, tag) => parts.push({d, fn, tag});
+
+  /* 后发（永远最里层） */
+  add(-9, () => lk_hairBack(ctx, g.head, headR, hp, hairC, hairD, lw, view.id), 'hairB');
+
+  /* 腿 */
+  [['L', J.hipL, J.knL, J.anL, J.toL], ['R', J.hipR, J.knR, J.anR, J.toR]].forEach(([s,hip,kn,an,to]) => {
+    const h = P(hip), k = P(kn), a = P(an), t = P(to);
+    const d = (k[2] + a[2])/2;
+    add(d, () => {
+      lk_bone(ctx, h, k, .030*SC*rig.thick, LK_dark(skinC,.06), skinD, lw);
+      lk_bone(ctx, k, a, .023*SC*rig.thick, LK_dark(skinC,.06), null, lw);
+      lk_drawLegCloth(ctx, look, bot, h, k, a, SC, lw, botC, LK_dark(botC,.2));
+      lk_drawShoe(ctx, shoe, a, t, SC, lw, shoeC, LK_dark(skinC,.06), skinD, isFront || isBack);
+    }, 'leg' + s);
+  });
+
+  /* 躯干 + 上衣 */
+  add((g.chest[2] + g.pelvis[2])/2, () => {
+    const naked = (top.kind === 'naked' || top.kind === 'bandage');
+    // 脖子（先画，衣领压住根部）
+    lk_bone(ctx, [g.head[0], g.head[1]+headR*.72], [g.chest[0], g.shL[1]+SC*.004], .014*SC*rig.thick, LK_dark(skinC,.10), null, lw);
+    // 皮肉
+    lk_torsoPoly(ctx, g, rig, SC, naked ? skinC : LK_dark(skinC,.04), skinD, lw, 0.02);
+    if (top.kind === 'bandage'){
+      for (let i = 0; i < 6; i++){
+        const y = g.chest[1] + i*(g.pelvis[1]-g.chest[1])/5.5;
+        ctx.beginPath();
+        ctx.moveTo(g.chest[0]-rig.shW*SC*.5, y);
+        ctx.lineTo(g.chest[0]+rig.shW*SC*.5, y + rig.torso*SC*.03);
+        ctx.strokeStyle = '#e9e3d4'; ctx.lineWidth = lw*3; ctx.stroke();
+      }
+    }
+    if (!naked){
+      const isLong = (top.len === 'knee' || top.len === 'ankle');
+      const lenAdd = isLong ? rig.torso*SC*.62 : 0;
+      lk_torsoPoly(ctx, g, rig, SC, topC, LK_dark(topC,.32), lw, 0.02, lenAdd);
+      // 领口
+      if (!isBack && top.collar === 'lapel'){
+        lk_poly(ctx, [[g.chest[0]-rig.shW*SC*.22, g.shL[1]], [g.chest[0], g.chest[1]+rig.torso*SC*.28], [g.chest[0]-rig.shW*SC*.02, g.shL[1]+rig.torso*SC*.06]], topS, LK_dark(topS,.3), lw);
+        lk_poly(ctx, [[g.chest[0]+rig.shW*SC*.22, g.shR[1]], [g.chest[0], g.chest[1]+rig.torso*SC*.28], [g.chest[0]+rig.shW*SC*.02, g.shR[1]+rig.torso*SC*.06]], topS, LK_dark(topS,.3), lw);
+      } else if (!isBack && top.collar === 'stand'){
+        lk_poly(ctx, [[g.chest[0]-rig.shW*SC*.26, g.shL[1]+rig.torso*SC*.03], [g.chest[0]+rig.shW*SC*.26, g.shL[1]+rig.torso*SC*.03],
+                      [g.chest[0]+rig.shW*SC*.24, g.shL[1]-rig.torso*SC*.08], [g.chest[0]-rig.shW*SC*.24, g.shL[1]-rig.torso*SC*.08]], topS, LK_dark(topS,.3), lw);
+      } else if (!isBack && (top.kind === 'kimono' || top.kind === 'robe')){
+        lk_poly(ctx, [[g.chest[0]-rig.shW*SC*.30, g.shL[1]], [g.chest[0]+rig.shW*SC*.05, g.chest[1]+rig.torso*SC*.42], [g.chest[0]+rig.shW*SC*.30, g.shL[1]]], skinC, skinD, lw);
+        ctx.beginPath();
+        ctx.moveTo(g.chest[0]-rig.shW*SC*.30, g.shL[1]);
+        ctx.lineTo(g.chest[0]+rig.shW*SC*.10, g.chest[1]+rig.torso*SC*.40);
+        ctx.strokeStyle = topS; ctx.lineWidth = lw*3; ctx.stroke();
+      }
+      if (top.sash){
+        lk_poly(ctx, [[g.pelvis[0]-rig.hipW*SC*.58, g.pelvis[1]-rig.torso*SC*.10], [g.pelvis[0]+rig.hipW*SC*.58, g.pelvis[1]-rig.torso*SC*.10],
+                      [g.pelvis[0]+rig.hipW*SC*.58, g.pelvis[1]+rig.torso*SC*.02], [g.pelvis[0]-rig.hipW*SC*.58, g.pelvis[1]+rig.torso*SC*.02]], topS, LK_dark(topS,.35), lw);
+      }
+      if (top.belt){
+        lk_poly(ctx, [[g.pelvis[0]-rig.hipW*SC*.5, g.pelvis[1]-rig.torso*SC*.06], [g.pelvis[0]+rig.hipW*SC*.5, g.pelvis[1]-rig.torso*SC*.06],
+                      [g.pelvis[0]+rig.hipW*SC*.5, g.pelvis[1]+rig.torso*SC*.04], [g.pelvis[0]-rig.hipW*SC*.5, g.pelvis[1]+rig.torso*SC*.04]], topS, LK_dark(topS,.4), lw);
+      }
+      if (top.kind === 'armor' || top.kind === 'plate' || top.kind === 'mech'){
+        // 胸甲
+        lk_poly(ctx, [[g.chest[0]-rig.shW*SC*.34, g.shL[1]+rig.torso*SC*.06], [g.chest[0]+rig.shW*SC*.34, g.shR[1]+rig.torso*SC*.06],
+                      [g.chest[0]+rig.shW*SC*.26, g.chest[1]+rig.torso*SC*.40], [g.chest[0]-rig.shW*SC*.26, g.chest[1]+rig.torso*SC*.40]],
+                LK_lite(topC,.12), LK_dark(topC,.4), lw);
+        ctx.beginPath();
+        ctx.moveTo(g.chest[0], g.shL[1]+rig.torso*SC*.08);
+        ctx.lineTo(g.chest[0], g.chest[1]+rig.torso*SC*.40);
+        ctx.strokeStyle = LK_dark(topC,.45); ctx.lineWidth = lw*1.6; ctx.stroke();
+      }
+      if (top.kind === 'cloak' || top.kind === 'cape'){
+        const w = rig.shW*SC*(top.kind === 'cape' ? .62 : .78);
+        const y1 = g.pelvis[1] + rig.torso*SC*.55;
+        lk_poly(ctx, [[g.chest[0]-rig.shW*SC*.42, g.shL[1]], [g.chest[0]+rig.shW*SC*.42, g.shR[1]],
+                      [g.chest[0]+w, y1], [g.chest[0]-w, y1]], LK_dark(topC,.08), LK_dark(topC,.4), lw);
+      }
+      if (top.hood && !isBack){
+        ctx.beginPath();
+        ctx.ellipse(g.neck[0], g.neck[1], rig.shW*SC*.30, rig.torso*SC*.22, 0, Math.PI, Math.PI*2);
+        ctx.fillStyle = LK_dark(topC,.05); ctx.fill();
+        ctx.strokeStyle = LK_dark(topC,.35); ctx.lineWidth = lw; ctx.stroke();
+      }
+      if (top.kind === 'ninja' && top.mask && !isBack){
+        lk_poly(ctx, [[g.head[0]-headR*.86, g.head[1]+headR*.05], [g.head[0]+headR*.86, g.head[1]+headR*.05],
+                      [g.head[0]+headR*.7, g.head[1]+headR*.58], [g.head[0]-headR*.7, g.head[1]+headR*.58]], LK_dark(topC,.1), LK_dark(topC,.35), lw);
+      }
+      // 裙/下摆（上衣自带的）
+      if (top.kind === 'dress' || top.kind === 'gown'){
+        lk_skirtPoly(ctx, g, rig, SC, topC, LK_dark(topC,.32), lw, top.kind === 'gown' ? 1.15 : .55, false);
+      } else if (isLong){
+        lk_skirtPoly(ctx, g, rig, SC, topC, LK_dark(topC,.32), lw, .62, false);
+      }
+      if (top.knit){
+        ctx.strokeStyle = LK_dark(topC,.22); ctx.lineWidth = lw;
+        for (let i = 0; i < 7; i++){
+          const y = g.chest[1] + i*(g.pelvis[1]-g.chest[1])/6.5;
+          ctx.beginPath(); ctx.moveTo(g.chest[0]-rig.shW*SC*.3, y); ctx.lineTo(g.chest[0]+rig.shW*SC*.3, y); ctx.stroke();
+        }
+      }
+      if (top.slit){
+        ctx.beginPath(); ctx.moveTo(g.pelvis[0]+rig.hipW*SC*.4, g.pelvis[1]); ctx.lineTo(g.pelvis[0]+rig.hipW*SC*.6, g.pelvis[1]+rig.torso*SC*.7);
+        ctx.strokeStyle = skinC; ctx.lineWidth = lw*4; ctx.stroke();
+      }
+      // 肩甲
+      if (top.pad){
+        [g.shL, g.shR].forEach((s, i) => {
+          ctx.beginPath();
+          ctx.ellipse(s[0], s[1]+rig.torso*SC*.04, rig.shW*SC*.28, rig.shW*SC*.20, 0, Math.PI, Math.PI*2);
+          ctx.fillStyle = LK_lite(topC,.1); ctx.fill();
+          ctx.strokeStyle = LK_dark(topC,.4); ctx.lineWidth = lw; ctx.stroke();
+        });
+      }
+    }
+    // 脖子
+    lk_bone(ctx, g.neck, g.chest, .018*SC*rig.thick, LK_dark(skinC,.10), skinD, lw);
+  }, 'torso');
+
+  /* 手臂（含袖子） */
+  [['L', g.shL, g.elL, g.wrL, g.hdL], ['R', g.shR, g.elR, g.wrR, g.hdR]].forEach(([s,sh,el,wr,hd]) => {
+    const d = (el[2] + wr[2])/2;
+    add(d, () => {
+      lk_bone(ctx, sh, el, .021*SC*rig.thick, LK_dark(skinC,.04), skinD, lw);
+      lk_bone(ctx, el, wr, .017*SC*rig.thick, LK_dark(skinC,.06), null, lw);
+      lk_ell(ctx, hd, .020*SC, .019*SC, skinC, skinD, lw);
+      lk_drawSleeve(ctx, sh, el, wr, s, look, top, SC, lw, skinC, skinD, topC, topS);
+    }, 'arm' + s);
+  });
+
+  /* 头 */
+  add(g.head[2] + .5, () => {
+    // 耳
+    if (!isBack){
+      if (isFront){
+        lk_ell(ctx, [g.head[0]-headR*.97*faceV.w, g.head[1]-headR*.02], headR*.12, headR*.18, skinC, skinD, lw);
+        lk_ell(ctx, [g.head[0]+headR*.97*faceV.w, g.head[1]-headR*.02], headR*.12, headR*.18, skinC, skinD, lw);
+      } else {
+        lk_ell(ctx, [g.head[0]-dir*headR*.30, g.head[1]+headR*.02], headR*.13, headR*.18, skinC, skinD, lw);
+      }
+    }
+    lk_headPath(ctx, g.head, headR, faceV, dir);
+    ctx.fillStyle = skinC; ctx.fill();
+    ctx.strokeStyle = skinD; ctx.lineWidth = lw; ctx.stroke();
+    // 发量：扣在颅顶上，侧面往后脑偏
+    if (hp.kind !== 'bald'){
+      const hc = sideView ? [g.head[0] - dir*headR*.10, g.head[1] - headR*.03] : g.head;
+      lk_hairMass(ctx, hc, headR*(sideView ? 1.06 : 1.09), hp, hairC, hairD);
+      if (isBack){
+        lk_ell(ctx, [g.head[0], g.head[1] - headR*.06], headR*faceV.w*.96, headR*.94, hairC, hairD, lw);
+      }
+    }
+
+    if (!isBack){
+      const eyeR = headR*0.235*(eyeKind.s||1);
+      const eyeH = eyeR*0.54;
+      if (isFront){
+        const ex = headR*.395, ey = g.head[1] + headR*.17;
+        // 眉
+        if (brow.kind !== 'none'){
+          [-1,1].forEach(sd => {
+            ctx.beginPath();
+            const bx = g.head[0] + sd*ex, by = ey - eyeR*1.05;
+            const bw = eyeR*1.1;
+            const tilt = brow.kind === 'sword' ? -.35 : (brow.kind === 'sad' ? .35 : 0);
+            const th = (brow.kind === 'thick') ? lw*3.2 : lw*2;
+            ctx.moveTo(bx - bw*sd, by - bw*tilt*0.0 + bw*tilt*sd*sd*0);
+            ctx.moveTo(bx - bw*sd, by + (brow.kind==='sad' ? bw*.18*sd : 0));
+            ctx.quadraticCurveTo(bx, by - bw*.28*(brow.kind==='willow'?1.2:0.6) + (brow.kind==='sword'?bw*.1*sd:0), bx + bw*sd, by - (brow.kind==='sword'?bw*.22*sd*bw*0:0));
+            ctx.strokeStyle = LK_dark(hairC,.1); ctx.lineWidth = th; ctx.lineCap='round'; ctx.stroke();
+          });
+        }
+        lk_drawEyeOne(ctx, [g.head[0]-ex, ey], eyeR, eyeH, eyeKind.shape, eyeC, skinD, lw);
+        lk_drawEyeOne(ctx, [g.head[0]+ex, ey], eyeR, eyeH, eyeKind.shape, eyeC, skinD, lw);
+        // 鼻影
+        ctx.beginPath();
+        ctx.moveTo(g.head[0], g.head[1] - headR*.02);
+        ctx.lineTo(g.head[0] + headR*.10, g.head[1] + headR*.26);
+        ctx.lineTo(g.head[0] - headR*.10, g.head[1] + headR*.26);
+        ctx.closePath();
+        ctx.fillStyle = LK_dark(skinC,.16); ctx.fill();
+        // 嘴
+        lk_drawMouth(ctx, g.head[0], g.head[1] + headR*.62, headR*.20, mouth.kind, skinD, lw);
+      } else {
+        // 侧面：一只眼 + 半个嘴 + 鼻尖
+        const ex = g.head[0] + dir*headR*.34;
+        lk_drawEyeOne(ctx, [ex, g.head[1] + headR*.22], eyeR*.92, eyeH*.95, eyeKind.shape, eyeC, skinD, lw);
+        if (brow.kind !== 'none'){
+          ctx.beginPath();
+          ctx.moveTo(ex - headR*.22*dir, g.head[1] - headR*.18);
+          ctx.quadraticCurveTo(ex, g.head[1] - headR*.28, ex + headR*.20*dir, g.head[1] - headR*.20);
+          ctx.strokeStyle = LK_dark(hairC,.1); ctx.lineWidth = (brow.kind==='thick'?lw*3:lw*2); ctx.stroke();
+        }
+        // 鼻
+        ctx.beginPath();
+        ctx.moveTo(g.head[0] + dir*headR*.52, g.head[1] + headR*.06);
+        ctx.lineTo(g.head[0] + dir*headR*.86, g.head[1] + headR*.26);
+        ctx.lineTo(g.head[0] + dir*headR*.54, g.head[1] + headR*.34);
+        ctx.fillStyle = LK_lite(skinC,.06); ctx.fill();
+        ctx.strokeStyle = skinD; ctx.lineWidth = lw*.9; ctx.stroke();
+        lk_drawMouth(ctx, g.head[0] + dir*headR*.44, g.head[1] + headR*.62, headR*.13, mouth.kind, skinD, lw);
+      }
+    }
+    // 前发 / 侧发
+    if (!isBack) lk_hairFront(ctx, g.head, headR, hp, hairC, hairD, lw, !isFront);
+  }, 'head');
+
+  /* 武器：挂在右手，双持再补左手 */
+  if (prop.kind !== 'none'){
+    add(g.wrR[2] + 1.2, () => lk_drawProp(ctx, prop, metal, g.wrR, g.hdR, SC, lw), 'propR');
+    if (prop.two || prop.kind === 'bow' || prop.kind === 'crossbow'){
+      add(g.wrL[2] + 1.0, () => {
+        ctx.globalAlpha = 1;
+        lk_drawProp(ctx, prop, metal, g.wrL, g.hdL, SC, lw);
+      }, 'propL');
+    }
+  }
+
+  parts.sort((a,b) => a.d - b.d);
+  for (const p of parts) p.fn();
+
+  /* 特效 */
+  if (o.fx) lk_drawFx(ctx, o.fx, g, SC, lw, view);
+}
+
+function lk_drawMouth(ctx, x, y, w, kind, skinD, lw){
+  ctx.strokeStyle = 'rgba(60,30,32,.85)';
+  ctx.fillStyle = 'rgba(90,30,36,.85)';
+  ctx.lineWidth = Math.max(1, lw*1.4);
+  ctx.lineCap = 'round';
+  switch(kind){
+    case 'dot':   ctx.beginPath(); ctx.arc(x, y, Math.max(1,w*.28), 0, Math.PI*2); ctx.fill(); break;
+    case 'line':  ctx.beginPath(); ctx.moveTo(x-w*.6, y); ctx.lineTo(x+w*.6, y); ctx.stroke(); break;
+    case 'smile': ctx.beginPath(); ctx.arc(x, y-w*.5, w*.75, .25*Math.PI, .75*Math.PI); ctx.stroke(); break;
+    case 'grin':
+      ctx.beginPath(); ctx.moveTo(x-w*.8, y-w*.1); ctx.quadraticCurveTo(x, y+w*1.2, x+w*.8, y-w*.1);
+      ctx.quadraticCurveTo(x, y+w*.2, x-w*.8, y-w*.1); ctx.fill();
+      break;
+    case 'smirk':
+      ctx.beginPath(); ctx.moveTo(x-w*.75, y); ctx.quadraticCurveTo(x, y+w*.9, x+w*.75, y-w*.35); ctx.stroke();
+      break;
+    case 'cat':
+      ctx.beginPath(); ctx.moveTo(x-w*.6, y); ctx.quadraticCurveTo(x-w*.3, y+w*.7, x, y);
+      ctx.quadraticCurveTo(x+w*.3, y+w*.7, x+w*.6, y); ctx.stroke(); break;
+    case 'tight': ctx.beginPath(); ctx.moveTo(x-w*.55, y); ctx.lineTo(x+w*.55, y); ctx.stroke(); break;
+    case 'open':
+      ctx.beginPath(); ctx.ellipse(x, y+w*.2, w*.5, w*.72, 0, 0, Math.PI*2); ctx.fill(); break;
+    case 'fang':
+      ctx.beginPath(); ctx.moveTo(x-w*.7, y); ctx.quadraticCurveTo(x, y+w*.8, x+w*.7, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+w*.2, y); ctx.lineTo(x+w*.3, y+w*.5); ctx.lineTo(x+w*.42, y); ctx.fillStyle='#fff'; ctx.fill();
+      break;
+    default: break;
+  }
+}
+
+/* ---------- 特效 ---------- */
+function lk_drawFx(ctx, fx, g, SC, lw, view){
+  const p = Math.max(0, Math.min(1, fx.p == null ? 1 : fx.p));
+  if (p <= 0) return;
+  const base = (fx.at === 'left') ? g.hdL : g.hdR;
+  const dir = (view.id === 'left') ? -1 : 1;
+  const x = base[0], y = base[1];
+  const R = SC*0.06;
+  const fade = p < .15 ? p/.15 : (p > .8 ? (1-p)/.2 : 1);
+  ctx.save();
+  ctx.globalAlpha = Math.max(.06, Math.min(1, fade));
+  const kind = fx.t;
+  if (kind === 'ball' || kind === 'heal'){
+    const cx = x + dir*(R*1.2 + p*SC*.16), cy = y - p*SC*.02;
+    const rr = R*(kind==='heal' ? 1.2 : 1)*(1 + p*.5);
+    const gg = ctx.createRadialGradient(cx, cy, 1, cx, cy, rr*1.6);
+    gg.addColorStop(0, '#ffffff');
+    gg.addColorStop(.35, fx.c || '#ff8a3d');
+    gg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.arc(cx, cy, rr*1.6, 0, Math.PI*2); ctx.fill();
+  } else if (kind === 'jet'){
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + dir*SC*.18, y - SC*.04 + Math.sin(p*6)*SC*.02, x + dir*SC*(.2 + p*.22), y + SC*.03);
+    ctx.strokeStyle = fx.c || '#57b6e8'; ctx.lineWidth = R*.7; ctx.lineCap='round'; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = R*.24; ctx.stroke();
+  } else if (kind === 'spike'){
+    for (let i = 0; i < 5; i++){
+      const sx = x + dir*SC*(.10 + i*.035 + p*.10);
+      const sy = y + (i-2)*SC*.028;
+      const h = SC*.10*(1 + p*.8);
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + dir*h*.55, sy - h*.18);
+      ctx.lineTo(sx, sy - h*.35);
+      ctx.closePath();
+      ctx.fillStyle = fx.c || '#8dbe5a'; ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = lw; ctx.stroke();
+    }
+  } else if (kind === 'bullet' || kind === 'arrow'){
+    const bx = x + dir*(R*2 + p*SC*.45), by = y - SC*.01;
+    ctx.beginPath();
+    ctx.moveTo(x + dir*R*1.6, y);
+    ctx.lineTo(bx, by);
+    ctx.strokeStyle = kind==='bullet' ? '#ffe6a6' : '#e6dcc4';
+    ctx.lineWidth = lw*(kind==='bullet'?2.6:2);
+    ctx.stroke();
+  } else if (kind === 'muzzle'){
+    const m = Math.min(1, p*2);
+    ctx.beginPath();
+    ctx.moveTo(x + dir*R*1.2, y);
+    for (let i = 0; i < 8; i++){
+      const a = i*Math.PI/4, rr = R*(i%2 ? 1.6 : 3.2)*m;
+      ctx.lineTo(x + dir*R*1.2 + Math.cos(a)*rr, y + Math.sin(a)*rr*.8);
+    }
+    ctx.closePath(); ctx.fillStyle = 'rgba(255,214,120,.95)'; ctx.fill();
+  } else if (kind === 'grenade'){
+    const bx = x + dir*p*SC*.55, by = y - SC*(.12*Math.sin(p*Math.PI));
+    ctx.beginPath(); ctx.arc(bx, by, R*.9, 0, Math.PI*2);
+    ctx.fillStyle = '#4a5a3a'; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = lw; ctx.stroke();
+    if (p > .8){ ctx.beginPath(); ctx.arc(bx, by, R*(1 + (p-.8)*8), 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,180,80,.7)'; ctx.lineWidth = lw*2; ctx.stroke(); }
+  } else if (kind === 'beam'){
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dir*SC*.9, y - SC*.18);
+    ctx.strokeStyle = fx.c || '#ffd76a'; ctx.lineWidth = R*.9*(1-p*.5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = R*.32; ctx.stroke();
+  } else if (kind === 'impact'){
+    ctx.beginPath();
+    ctx.moveTo(x + dir*SC*.18, y);
+    for (let i = 0; i < 10; i++){
+      const a = i*Math.PI/5, rr = R*(i%2 ? 2.2 : 4.4)*(0.6 + p);
+      ctx.lineTo(x + dir*SC*.18 + Math.cos(a)*rr, y + Math.sin(a)*rr);
+    }
+    ctx.closePath(); ctx.fillStyle = 'rgba(255,240,190,.9)'; ctx.fill();
+  } else if (kind === 'slash'){
+    ctx.beginPath();
+    const cx = x + dir*SC*.10, cy = y - SC*.04;
+    ctx.ellipse(cx, cy, SC*.16*(1+p*.4), SC*.05*(1+p*.3), dir*(-.5), -.2, 2.2);
+    ctx.strokeStyle = fx.c || 'rgba(255,255,255,.9)'; ctx.lineWidth = lw*3*(1-p*.4); ctx.stroke();
+  } else if (kind === 'ring'){
+    ctx.beginPath(); ctx.arc(x + dir*SC*.12, y, SC*.05 + p*SC*.16, 0, Math.PI*2);
+    ctx.strokeStyle = fx.c || 'rgba(160,220,255,.9)'; ctx.lineWidth = lw*3*(1-p*.6); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* ===== look_d.js ===== */
+
+/* ---------- 动作库：待机（四面通用） + 攻击（只走左右半侧面） ---------- */
+const LK_ACT = {
+
+  /* ---- 待机：四个面都能播 ---- */
+  idle_stand:  {n:'站立 · 呼吸', g:'待机', v:'all', d:4.0, loop:true, k:[
+    [0,{}], [2,{'shL.f':.05,'shR.f':.05,'spine.f':.02,'head.f':-.01,'rootY':.004}], [4,{}]]},
+  idle_sway:   {n:'站立 · 轻晃', g:'待机', v:'all', d:5.0, loop:true, k:[
+    [0,{}], [1.4,{'rootX':.014,'spine.a':.035,'head.a':-.02,'hipL.a':.02}],
+    [2.8,{'rootX':-.014,'spine.a':-.035,'head.a':.02,'hipR.a':-.02}], [5,{}]]},
+  idle_ready:  {n:'持械待机', g:'待机', v:'all', d:3.4, loop:true, k:[
+    [0,{'shR.f':.55,'elR':.75,'shL.f':.42,'elL':.55,'hipL.a':.10,'hipR.a':-.10,'rootY':-.015,'spine.f':.05}],
+    [1.7,{'shR.f':.62,'elR':.80,'shL.f':.48,'elL':.58,'hipL.a':.10,'hipR.a':-.10,'rootY':-.030,'spine.f':.07}],
+    [3.4,{'shR.f':.55,'elR':.75,'shL.f':.42,'elL':.55,'hipL.a':.10,'hipR.a':-.10,'rootY':-.015,'spine.f':.05}]]},
+  idle_guard:  {n:'警戒架势', g:'待机', v:'all', d:3.0, loop:true, k:[
+    [0,{'rootY':-.05,'hipL.f':.30,'knL':.55,'hipR.f':.10,'knR':.45,'shL.f':.85,'elL':.95,'shR.f':.95,'elR':1.05,'spine.f':.14,'head.f':-.06}],
+    [1.5,{'rootY':-.065,'hipL.f':.30,'knL':.60,'hipR.f':.10,'knR':.50,'shL.f':.90,'elL':1.00,'shR.f':1.00,'elR':1.10,'spine.f':.16,'head.f':-.06}],
+    [3.0,{'rootY':-.05,'hipL.f':.30,'knL':.55,'hipR.f':.10,'knR':.45,'shL.f':.85,'elL':.95,'shR.f':.95,'elR':1.05,'spine.f':.14,'head.f':-.06}]]},
+  idle_crouch: {n:'蹲伏', g:'待机', v:'all', d:4.0, loop:true, k:[
+    [0,{'rootY':-.24,'hipL.f':1.30,'knL':2.10,'hipR.f':1.25,'knR':2.05,'spine.f':.30,'head.f':-.22,'shL.f':.55,'elL':.9,'shR.f':.55,'elR':.9}],
+    [2,{'rootY':-.265,'hipL.f':1.32,'knL':2.16,'hipR.f':1.27,'knR':2.10,'spine.f':.33,'head.f':-.22,'shL.f':.6,'elL':.95,'shR.f':.6,'elR':.95}],
+    [4,{'rootY':-.24,'hipL.f':1.30,'knL':2.10,'hipR.f':1.25,'knR':2.05,'spine.f':.30,'head.f':-.22,'shL.f':.55,'elL':.9,'shR.f':.55,'elR':.9}]]},
+  idle_crawl:  {n:'爬地', g:'待机', v:'all', d:4.4, loop:true, k:[
+    [0,{'rootY':-.72,'spine.f':1.15,'head.f':-.75,'hipL.f':1.95,'knL':2.20,'hipR.f':1.80,'knR':2.35,'shL.f':1.55,'elL':.25,'shR.f':1.45,'elR':.35}],
+    [1.1,{'rootY':-.72,'spine.f':1.15,'head.f':-.75,'hipL.f':1.86,'knL':2.28,'hipR.f':1.90,'knR':2.20,'shL.f':1.35,'elL':.55,'shR.f':1.65,'elR':.20}],
+    [2.2,{'rootY':-.72,'spine.f':1.15,'head.f':-.75,'hipL.f':1.95,'knL':2.20,'hipR.f':1.80,'knR':2.35,'shL.f':1.55,'elL':.25,'shR.f':1.45,'elR':.35}],
+    [3.3,{'rootY':-.72,'spine.f':1.15,'head.f':-.75,'hipL.f':2.00,'knL':2.16,'hipR.f':1.74,'knR':2.30,'shL.f':1.65,'elL':.18,'shR.f':1.30,'elR':.60}],
+    [4.4,{'rootY':-.72,'spine.f':1.15,'head.f':-.75,'hipL.f':1.95,'knL':2.20,'hipR.f':1.80,'knR':2.35,'shL.f':1.55,'elL':.25,'shR.f':1.45,'elR':.35}]]},
+  idle_sit:    {n:'坐地', g:'待机', v:'all', d:5.0, loop:true, k:[
+    [0,{'rootY':-.46,'hipL.f':1.50,'knL':.55,'hipR.f':1.42,'knR':.50,'spine.f':.10,'shL.f':.35,'elL':.6,'shR.f':.35,'elR':.6}],
+    [2.5,{'rootY':-.47,'hipL.f':1.52,'knL':.55,'hipR.f':1.44,'knR':.50,'spine.f':.13,'shL.f':.38,'elL':.62,'shR.f':.38,'elR':.62}],
+    [5.0,{'rootY':-.46,'hipL.f':1.50,'knL':.55,'hipR.f':1.42,'knR':.50,'spine.f':.10,'shL.f':.35,'elL':.6,'shR.f':.35,'elR':.6}]]},
+  idle_walk:   {n:'原地踏步', g:'待机', v:'all', d:1.6, loop:true, k:[
+    [0,{'hipL.f':.35,'knL':.45,'hipR.f':-.25,'knR':.20,'shL.f':-.25,'elL':.25,'shR.f':.25,'elR':.30,'rootY':-.01}],
+    [.8,{'hipL.f':-.25,'knL':.20,'hipR.f':.35,'knR':.45,'shL.f':.25,'elL':.30,'shR.f':-.25,'elR':.25,'rootY':-.01}],
+    [1.6,{'hipL.f':.35,'knL':.45,'hipR.f':-.25,'knR':.20,'shL.f':-.25,'elL':.25,'shR.f':.25,'elR':.30,'rootY':-.01}]]},
+  idle_fold:   {n:'抱臂', g:'待机', v:'all', d:4.2, loop:true, k:[
+    [0,{'shL.f':.95,'shL.a':.55,'elL':1.65,'shR.f':.95,'shR.a':-.55,'elR':1.65,'head.a':.03}],
+    [2.1,{'shL.f':.98,'shL.a':.56,'elL':1.70,'shR.f':.98,'shR.a':-.56,'elR':1.70,'head.a':.03,'spine.f':.03}],
+    [4.2,{'shL.f':.95,'shL.a':.55,'elL':1.65,'shR.f':.95,'shR.a':-.55,'elR':1.65,'head.a':.03}]]},
+  idle_stretch:{n:'伸懒腰', g:'待机', v:'all', d:3.6, loop:true, k:[
+    [0,{}], [1.2,{'shL.f':2.55,'shL.a':.35,'elL':.25,'shR.f':2.55,'shR.a':-.35,'elR':.25,'spine.f':-.18,'head.f':-.2}],
+    [2.4,{'shL.f':2.62,'shL.a':.38,'elL':.20,'shR.f':2.62,'shR.a':-.38,'elR':.20,'spine.f':-.22,'head.f':-.24}],
+    [3.6,{}]]},
+  idle_taunt:  {n:'招手', g:'待机', v:'all', d:2.4, loop:true, k:[
+    [0,{'shR.f':1.85,'shR.a':-.30,'elR':.35,'spine.a':-.04}],
+    [.6,{'shR.f':1.85,'shR.a':-.30,'elR':1.25,'spine.a':-.04}],
+    [1.2,{'shR.f':1.85,'shR.a':-.30,'elR':.35,'spine.a':-.04}],
+    [1.8,{'shR.f':1.85,'shR.a':-.30,'elR':1.25,'spine.a':-.04}],
+    [2.4,{'shR.f':1.85,'shR.a':-.30,'elR':.35,'spine.a':-.04}]]},
+
+  /* ---- 短兵器（侧面对刀） ---- */
+  atk_vslash: {n:'竖斩', g:'短兵', v:'side', d:.85, fx:{t:'slash',from:.42,to:.62},
+    k:[[0,{}], [.26,{'shR.f':2.45,'shR.a':-.18,'elR':-.25,'spine.f':-.16,'head.f':-.08,'rootY':.02}],
+      [.48,{'shR.f':.55,'shR.a':-.05,'elR':.18,'spine.f':.34,'head.f':.20,'rootY':-.02,'hipL.f':.18,'knL':.25}],
+      [.85,{}]]},
+  atk_hslash: {n:'横斩', g:'短兵', v:'side', d:.85, fx:{t:'slash',from:.40,to:.60},
+    k:[[0,{}], [.24,{'shR.f':2.00,'shR.a':-.62,'elR':-.22,'spine.a':-.26,'head.f':-.06}],
+      [.46,{'shR.f':.30,'shR.a':.55,'elR':.22,'spine.a':.34,'hipL.f':.18,'knL':.22}],
+      [.85,{}]]},
+  atk_dslash: {n:'下斩', g:'短兵', v:'side', d:.85, fx:{t:'slash',from:.40,to:.60},
+    k:[[0,{}], [.24,{'shR.f':.10,'shR.a':-.30,'elR':-.15,'spine.f':-.10}],
+      [.44,{'shR.f':-.35,'shR.a':-.20,'elR':.10,'spine.f':.45,'head.f':.24,'rootY':-.04,'knL':.35,'knR':.30}],
+      [.85,{}]]},
+  atk_jump:   {n:'跳劈', g:'短兵', v:'side', d:1.05, fx:{t:'impact',from:.55,to:.75},
+    k:[[0,{}], [.22,{'rootY':.22,'shR.f':2.55,'elR':-.2,'spine.f':-.12,'knL':.6,'knR':.6}],
+      [.34,{'rootY':.30,'shR.f':2.65,'elR':-.1,'spine.f':-.05,'knL':.8,'knR':.8}],
+      [.52,{'rootY':-.10,'shR.f':.25,'elR':.15,'spine.f':.42,'head.f':.22,'knL':.65,'knR':.55}],
+      [1.05,{}]]},
+  atk_thrust: {n:'直刺', g:'短兵', v:'side', d:.75, fx:{t:'slash',from:.34,to:.52},
+    k:[[0,{}], [.20,{'shR.f':-.35,'elR':1.45,'spine.a':-.20,'rootZ':-.04}],
+      [.38,{'shR.f':1.35,'elR':-.05,'spine.f':.18,'rootZ':.10,'hipL.f':.2}],
+      [.75,{}]]},
+  atk_up:     {n:'上挑斩', g:'短兵', v:'side', d:.8, fx:{t:'slash',from:.36,to:.56},
+    k:[[0,{}], [.22,{'shR.f':-.20,'elR':.35,'spine.f':.22}],
+      [.42,{'shR.f':2.30,'elR':.05,'spine.f':-.24,'head.f':-.16,'rootY':.03}],
+      [.8,{}]]},
+  atk_spin:   {n:'回旋斩', g:'短兵', v:'side', d:1.0, fx:{t:'ring',from:.25,to:.45},
+    k:[[0,{}], [.24,{'yaw':-1.1,'shR.f':1.25,'shR.a':-1.2,'spine.a':-.2}],
+      [.52,{'yaw':1.15,'shR.f':1.20,'shR.a':1.2,'spine.a':.2}],
+      [.78,{'yaw':.1,'shR.f':.9,'elR':.4}],
+      [1.0,{}]]},
+  atk_double: {n:'双刀连斩', g:'短兵', v:'side', d:.95, fx:{t:'slash',from:.28,to:.60},
+    k:[[0,{}], [.20,{'shR.f':1.10,'shR.a':-.9,'shL.f':.4,'elL':1.2}],
+      [.40,{'shR.f':1.05,'shR.a':1.1,'shL.f':1.1,'shL.a':.8,'elL':-.1}],
+      [.62,{'shR.f':1.05,'shR.a':-1.0,'shL.f':1.05,'shL.a':-1.0}],
+      [.95,{}]]},
+
+  /* ---- 双手长柄 ---- */
+  atk_p_jump: {n:'长柄跳劈', g:'长柄', v:'side', d:1.15, fx:{t:'impact',from:.58,to:.78},
+    k:[[0,{}], [.24,{'rootY':.24,'shR.f':2.50,'shL.f':2.35,'elR':.05,'elL':.10,'spine.f':-.16,'knL':.7,'knR':.7}],
+      [.38,{'rootY':.32,'shR.f':2.60,'shL.f':2.45,'spine.f':-.06}],
+      [.58,{'rootY':-.12,'shR.f':.30,'shL.f':.20,'elR':.15,'elL':.20,'spine.f':.48,'head.f':.20,'knL':.7,'knR':.6}],
+      [1.15,{}]]},
+  atk_p_down: {n:'长柄下劈', g:'长柄', v:'side', d:.95, fx:{t:'slash',from:.42,to:.62},
+    k:[[0,{}], [.26,{'shR.f':2.45,'shL.f':2.30,'elR':-.1,'elL':-.05,'spine.f':-.15}],
+      [.48,{'shR.f':.20,'shL.f':.10,'elR':.20,'elL':.25,'spine.f':.46,'head.f':.20,'knL':.4}],
+      [.95,{}]]},
+  atk_p_up:   {n:'长柄上劈', g:'长柄', v:'side', d:.95, fx:{t:'slash',from:.40,to:.60},
+    k:[[0,{}], [.24,{'shR.f':-.35,'shL.f':-.30,'elR':.2,'elL':.2,'spine.f':.25}],
+      [.46,{'shR.f':2.20,'shL.f':2.10,'elR':.05,'elL':.05,'spine.f':-.26,'head.f':-.16}],
+      [.95,{}]]},
+  atk_p_thrust:{n:'长柄直刺', g:'长柄', v:'side', d:.85, fx:{t:'slash',from:.34,to:.52},
+    k:[[0,{}], [.22,{'shR.f':-.30,'shL.f':.55,'elR':1.35,'elL':1.20,'rootZ':-.06,'spine.a':-.15}],
+      [.42,{'shR.f':1.30,'shL.f':1.20,'elR':.05,'elL':.10,'rootZ':.14,'spine.f':.15,'hipL.f':.22}],
+      [.85,{}]]},
+  atk_p_sweep:{n:'长柄横扫', g:'长柄', v:'side', d:1.0, fx:{t:'ring',from:.30,to:.55},
+    k:[[0,{}], [.26,{'shR.f':1.10,'shL.f':1.05,'shR.a':-1.15,'shL.a':-.95,'spine.a':-.25}],
+      [.56,{'shR.f':1.05,'shL.f':1.0,'shR.a':1.25,'shL.a':1.05,'spine.a':.30}],
+      [1.0,{}]]},
+
+  /* ---- 远程 ---- */
+  atk_shoot:  {n:'举枪射击', g:'远程', v:'side', d:.7, fx:{t:'muzzle',from:.22,to:.35},
+    k:[[0,{}], [.18,{'shR.f':1.50,'shR.a':-.10,'elR':.10,'shL.f':1.40,'elL':.25,'spine.f':.06,'head.f':-.05}],
+      [.28,{'shR.f':1.62,'elR':.02,'spine.f':-.06,'head.f':-.10}],
+      [.70,{}]]},
+  atk_bow:    {n:'举弓射箭', g:'远程', v:'side', d:1.0, fx:{t:'arrow',from:.55,to:.75},
+    k:[[0,{}], [.30,{'shL.f':1.45,'shL.a':.10,'elL':.05,'shR.f':1.05,'elR':1.30,'spine.a':-.15,'head.a':.10}],
+      [.55,{'shL.f':1.50,'shL.a':.12,'elL':.02,'shR.f':1.35,'elR':1.55,'spine.a':-.20}],
+      [.70,{'shR.f':1.10,'elR':.35,'spine.a':-.05}],
+      [1.0,{}]]},
+  atk_throw:  {n:'扔手雷', g:'远程', v:'side', d:.9, fx:{t:'grenade',from:.42,to:.72},
+    k:[[0,{}], [.26,{'shR.f':2.20,'shR.a':-.30,'elR':1.10,'spine.f':-.20,'rootZ':-.05}],
+      [.46,{'shR.f':1.55,'shR.a':.05,'elR':.05,'spine.f':.25,'rootZ':.06}],
+      [.90,{}]]},
+
+  /* ---- 法术 ---- */
+  atk_fire:   {n:'火焰弹', g:'法术', v:'side', d:.9, fx:{t:'ball',c:'#ff7a33',from:.30,to:.75},
+    k:[[0,{}], [.24,{'shR.f':1.45,'shL.f':1.30,'elR':.45,'elL':.55,'spine.f':-.10}],
+      [.40,{'shR.f':1.65,'shL.f':1.50,'elR':.05,'elL':.15,'spine.f':.18,'head.f':-.05}],
+      [.90,{}]]},
+  atk_water:  {n:'水弹', g:'法术', v:'side', d:.9, fx:{t:'jet',c:'#4aa8e0',from:.30,to:.80},
+    k:[[0,{}], [.24,{'shR.f':1.40,'shL.f':1.25,'elR':.55,'elL':.60,'spine.f':-.08}],
+      [.42,{'shR.f':1.60,'shL.f':1.45,'elR':.10,'elL':.20,'spine.f':.15}],
+      [.90,{}]]},
+  atk_wood:   {n:'木刺', g:'法术', v:'side', d:.9, fx:{t:'spike',c:'#7fae4a',from:.34,to:.85},
+    k:[[0,{}], [.26,{'shR.f':1.20,'shL.f':1.15,'elR':.60,'elL':.65,'spine.f':-.06,'rootY':-.02}],
+      [.44,{'shR.f':1.70,'shL.f':1.65,'elR':.05,'elL':.10,'spine.f':.18}],
+      [.90,{}]]},
+  atk_metal:  {n:'金属刺', g:'法术', v:'side', d:.85, fx:{t:'spike',c:'#b9c2cb',from:.32,to:.80},
+    k:[[0,{}], [.24,{'shR.f':1.25,'shL.f':1.20,'elR':.55,'elL':.60,'spine.f':-.05}],
+      [.42,{'shR.f':1.75,'shL.f':1.70,'elR':.02,'elL':.08,'spine.f':.14}],
+      [.85,{}]]},
+  atk_earth:  {n:'土流枪', g:'法术', v:'side', d:1.0, fx:{t:'spike',c:'#a07a4a',from:.35,to:.85},
+    k:[[0,{}], [.30,{'shR.f':.95,'shL.f':.90,'elR':.85,'elL':.90,'spine.f':.20,'rootY':-.06,'knL':.4,'knR':.35}],
+      [.52,{'shR.f':1.55,'shL.f':1.50,'elR':.05,'elL':.10,'spine.f':.34,'rootY':-.10}],
+      [1.0,{}]]},
+  atk_ice:    {n:'冰锥', g:'法术', v:'side', d:.9, fx:{t:'spike',c:'#9adcf0',from:.32,to:.82},
+    k:[[0,{}], [.24,{'shR.f':1.35,'shL.f':1.30,'elR':.5,'elL':.55,'spine.f':-.06}],
+      [.42,{'shR.f':1.70,'shL.f':1.65,'elR':.05,'elL':.10,'spine.f':.12}],
+      [.9,{}]]},
+  atk_wind:   {n:'风刃', g:'法术', v:'side', d:.85, fx:{t:'ring',c:'#bfe8ef',from:.26,to:.70},
+    k:[[0,{}], [.22,{'shR.f':1.30,'shR.a':-.9,'elR':.3,'spine.a':-.25}],
+      [.44,{'shR.f':1.25,'shR.a':1.0,'elR':.2,'spine.a':.28}],
+      [.85,{}]]},
+  atk_thunder:{n:'雷击', g:'法术', v:'side', d:1.0, fx:{t:'beam',c:'#ffe66a',from:.30,to:.70},
+    k:[[0,{}], [.26,{'shR.f':2.30,'shL.f':2.20,'elR':.10,'elL':.15,'spine.f':-.18,'head.f':-.14}],
+      [.46,{'shR.f':1.60,'shL.f':1.50,'elR':.05,'elL':.10,'spine.f':.22}],
+      [1.0,{}]]},
+  atk_light:  {n:'光弹', g:'法术', v:'side', d:.85, fx:{t:'ball',c:'#ffe9a8',from:.28,to:.75},
+    k:[[0,{}], [.24,{'shR.f':1.55,'shL.f':1.45,'elR':.35,'elL':.45,'spine.f':-.08}],
+      [.40,{'shR.f':1.70,'shL.f':1.60,'elR':.02,'elL':.08,'spine.f':.14}],
+      [.85,{}]]},
+  atk_shadow: {n:'暗影球', g:'法术', v:'side', d:.9, fx:{t:'ball',c:'#8a5bd0',from:.28,to:.78},
+    k:[[0,{}], [.26,{'shR.f':1.30,'shL.f':1.20,'elR':.55,'elL':.65,'spine.f':-.12,'head.f':-.06}],
+      [.44,{'shR.f':1.65,'shL.f':1.55,'elR':.05,'elL':.12,'spine.f':.16}],
+      [.9,{}]]},
+  atk_cast:   {n:'施法吟唱', g:'法术', v:'side', d:1.4, fx:{t:'ring',c:'#b18cf0',from:.20,to:.95},
+    k:[[0,{}], [.40,{'shR.f':1.75,'shL.f':1.70,'shR.a':-.45,'shL.a':.45,'elR':.60,'elL':.60,'spine.f':-.10,'head.f':-.12}],
+      [1.0,{'shR.f':1.80,'shL.f':1.75,'shR.a':-.45,'shL.a':.45,'elR':.70,'elL':.70,'spine.f':-.14,'head.f':-.16}],
+      [1.4,{}]]},
+  atk_heal:   {n:'治疗光', g:'法术', v:'side', d:1.2, fx:{t:'heal',c:'#9fe8b0',from:.20,to:.95},
+    k:[[0,{}], [.35,{'shR.f':1.45,'shL.f':1.40,'shR.a':-.30,'shL.a':.30,'elR':.95,'elL':.95,'spine.f':-.05,'head.f':-.08}],
+      [1.0,{'shR.f':1.50,'shL.f':1.45,'shR.a':-.32,'shL.a':.32,'elR':1.05,'elL':1.05,'spine.f':-.08}],
+      [1.2,{}]]},
+
+  /* ---- 徒手 ---- */
+  atk_punch:  {n:'拳击', g:'徒手', v:'side', d:.6, fx:{t:'impact',from:.22,to:.40},
+    k:[[0,{}], [.16,{'shR.f':1.05,'elR':1.30,'spine.a':-.20}],
+      [.28,{'shR.f':1.55,'elR':.02,'spine.f':.15,'spine.a':.22,'rootZ':.08}],
+      [.6,{}]]},
+  atk_kick:   {n:'踢击', g:'徒手', v:'side', d:.75, fx:{t:'impact',from:.28,to:.46},
+    k:[[0,{}], [.18,{'hipR.f':.55,'knR':1.30,'spine.f':-.10}],
+      [.34,{'hipR.f':1.55,'knR':.15,'spine.f':-.25,'rootY':-.02}],
+      [.75,{}]]},
+  atk_grab:   {n:'擒抓', g:'徒手', v:'side', d:.8,
+    k:[[0,{}], [.22,{'shR.f':1.45,'shL.f':1.40,'elR':.10,'elL':.15,'spine.f':.10}],
+      [.46,{'shR.f':1.55,'shL.f':1.50,'elR':.55,'elL':.60,'spine.f':-.10,'rootZ':-.06}],
+      [.8,{}]]},
+  atk_slam:   {n:'砸地', g:'徒手', v:'side', d:1.1, fx:{t:'impact',from:.52,to:.78},
+    k:[[0,{}], [.24,{'rootY':.24,'shR.f':2.50,'shL.f':2.40,'spine.f':-.16,'knL':.6,'knR':.6}],
+      [.40,{'rootY':.30,'shR.f':2.60,'shL.f':2.50}],
+      [.58,{'rootY':-.14,'shR.f':.20,'shL.f':.15,'spine.f':.55,'head.f':.25,'knL':.8,'knR':.7}],
+      [1.1,{}]]},
+
+  /* ---- 反应 ---- */
+  react_guard:{n:'格挡', g:'反应', v:'side', d:.9, fx:{t:'ring',c:'#cfe6ff',from:.10,to:.45},
+    k:[[0,{}], [.14,{'shR.f':1.35,'shL.f':1.25,'shR.a':.25,'shL.a':-.10,'elR':1.10,'elL':1.05,'spine.f':-.14,'head.f':-.06,'knL':.25}],
+      [.45,{'shR.f':1.30,'shL.f':1.20,'elR':1.15,'elL':1.10,'spine.f':-.18}],
+      [.9,{}]]},
+  react_dodge:{n:'侧闪', g:'反应', v:'side', d:.8,
+    k:[[0,{}], [.18,{'rootX':.16,'spine.a':.40,'head.a':.18,'hipL.a':.25,'knL':.30}],
+      [.42,{'rootX':.26,'spine.a':.48,'head.a':.22,'hipR.a':-.30,'knR':.45}],
+      [.8,{}]]},
+  react_roll: {n:'翻滚', g:'反应', v:'side', d:1.0,
+    k:[[0,{}], [.20,{'rootY':-.30,'spine.f':.95,'head.f':-.55,'hipL.f':1.6,'knL':2.2,'hipR.f':1.5,'knR':2.2,'yaw':-.8}],
+      [.50,{'rootY':-.42,'spine.f':1.25,'head.f':-.65,'hipL.f':1.9,'knL':2.4,'hipR.f':1.8,'knR':2.4,'yaw':1.6}],
+      [.75,{'rootY':-.20,'spine.f':.55,'head.f':-.25,'hipL.f':.8,'knL':1.2,'hipR.f':.7,'knR':1.1,'yaw':.4}],
+      [1.0,{}]]},
+  react_back: {n:'后跳', g:'反应', v:'side', d:.9,
+    k:[[0,{}], [.16,{'rootY':-.10,'knL':.7,'knR':.6,'spine.f':.20}],
+      [.36,{'rootY':.22,'rootZ':-.18,'knL':.5,'knR':.4,'shL.f':1.1,'shR.f':1.0,'elL':.8,'elR':.8}],
+      [.90,{}]]},
+  react_dash: {n:'突进', g:'反应', v:'side', d:.7,
+    k:[[0,{}], [.14,{'rootY':-.06,'spine.f':.30,'hipL.f':.5,'knL':.8}],
+      [.34,{'rootZ':.24,'spine.f':.42,'hipR.f':-.5,'knR':.7,'shL.f':-.4,'shR.f':-.3}],
+      [.7,{}]]},
+  react_hit:  {n:'受击', g:'反应', v:'side', d:.7, fx:{t:'impact',from:.10,to:.35},
+    k:[[0,{}], [.12,{'spine.f':-.38,'head.f':-.30,'shL.f':-.20,'shR.f':-.15,'elL':.3,'elR':.3,'rootZ':-.08,'knL':.3}],
+      [.35,{'spine.f':-.20,'head.f':-.14}],
+      [.7,{}]]},
+  react_down: {n:'倒地', g:'反应', v:'side', d:1.3,
+    k:[[0,{}], [.20,{'spine.f':-.40,'head.f':-.30,'rootY':-.10}],
+      [.55,{'rootY':-.62,'spine.f':1.35,'head.f':.30,'hipL.f':1.2,'knL':.6,'hipR.f':.9,'knR':.9,'shL.f':-.6,'shR.f':-.5}],
+      [1.3,{'rootY':-.66,'spine.f':1.42,'head.f':.34,'hipL.f':1.25,'knL':.55,'hipR.f':.95,'knR':.95,'shL.f':-.7,'shR.f':-.6}]]}
+};
+
+const LK_ACT_IDLE = Object.keys(LK_ACT).filter(k => LK_ACT[k].v === 'all');
+const LK_ACT_LIST = Object.keys(LK_ACT);
+
+/* 动作取帧 */
+function lk_actPose(act, t){
+  const d = act.d;
+  let tt = act.loop ? (t % d) : Math.min(t, d);
+  const ks = act.k;
+  for (let i = 0; i < ks.length - 1; i++){
+    const a = ks[i], b = ks[i + 1];
+    if (tt >= a[0] && tt <= b[0]){
+      const u = (tt - a[0]) / Math.max(1e-4, b[0] - a[0]);
+      const e = u*u*(3 - 2*u);
+      return lk_poseLerp(lk_poseAdd(LK_POSE0, a[1]), lk_poseAdd(LK_POSE0, b[1]), e);
+    }
+  }
+  return lk_poseAdd(LK_POSE0, ks[ks.length - 1][1]);
+}
+function lk_actFx(act, t){
+  if (!act.fx) return null;
+  const f = act.fx;
+  const p = (t - f.from) / Math.max(1e-4, f.to - f.from);
+  if (p <= 0) return null;
+  return Object.assign({}, f, {p: Math.min(1, p)});
+}
+
+/* ---------- 画布绑定与播放 ---------- */
+const LK_LIVE = new Map();
+let LK_RAF = null, LK_T0 = performance.now();
+const LK_OPTS = { speed: 1, paused: false };
+
+function lk_paint(cv, look, view, actionId, t){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.max(40, cv.clientWidth || 120), H = Math.max(60, cv.clientHeight || 200);
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  // 地面投影
+  const act = LK_ACT[actionId] || LK_ACT.idle_stand;
+  const pose = lk_actPose(act, t);
+  const fx = lk_actFx(act, t);
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.18)';
+  ctx.beginPath(); ctx.ellipse(W*.5, H*.965, W*.18, H*.016, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  lk_draw(ctx, W, H, look, view, pose, {fx});
+}
+
+function lk_bind(cv){
+  if (!cv || LK_LIVE.has(cv)) return;
+  const rec = {
+    cv,
+    view: cv.dataset.lkv || 'front',
+    look: null,
+    action: cv.dataset.lkact || 'idle_stand',
+    off: parseFloat(cv.dataset.lkoff || '0') || 0
+  };
+  LK_LIVE.set(cv, rec);
+  if (!LK_RAF) LK_RAF = requestAnimationFrame(lk_loop);
+}
+function lk_loop(){
+  const nowT = performance.now();
+  const t = (nowT - LK_T0) / 1000 * LK_OPTS.speed;
+  LK_LIVE.forEach((rec, cv) => {
+    if (!cv.isConnected){ LK_LIVE.delete(cv); return; }
+    if (!rec.look) return;
+    if (!LK_OPTS.paused) lk_paint(cv, rec.look, rec.view, rec.action, t + rec.off);
+  });
+  LK_RAF = LK_LIVE.size ? requestAnimationFrame(lk_loop) : null;
+}
+
+/* ---------- 默认形象：从卡面字段推定 ---------- */
+function lk_hash(s){
+  let h = 2166136261;
+  for (let i = 0; i < String(s).length; i++){ h ^= String(s).charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function lk_modelFromCard(ch){
+  const d = ch && ch.data || {};
+  const sex = String(d.sex || '');
+  const ageRaw = String(d.age || '');
+  const age = parseInt(ageRaw.replace(/[^\d]/g, ''), 10);
+  const fem = /女|雌|姬|她|娘/.test(sex) || /女/.test(String(ch.name || ''));
+  let id;
+  if (!isNaN(age)){
+    if (age <= 6) id = 'toddler';
+    else if (age <= 13) id = fem ? 'girl' : 'boy';
+    else if (age <= 18) id = fem ? 'teen_f' : 'teen_m';
+    else if (age <= 35) id = fem ? 'youth_f' : 'youth_m';
+    else if (age <= 58) id = fem ? 'mid_f' : 'mid_m';
+    else id = fem ? 'old_f' : 'old_m';
+  } else {
+    id = fem ? 'youth_f' : 'youth_m';
+  }
+  const bodyTxt = String(d.body || '');
+  return {id, fem, bodyTxt};
+}
+function lk_defaultLook(ch, seed){
+  const {id, fem, bodyTxt} = lk_modelFromCard(ch);
+  const h = lk_hash((ch && ch.name || 'x') + '|' + (seed || ''));
+  const pick = (arr, k) => arr[(h >> k) % arr.length].id;
+  let body = 'std';
+  if (/魁|壮|虎背|厚实/.test(bodyTxt)) body = 'stout';
+  else if (/瘦|纤细|单薄/.test(bodyTxt)) body = 'slim';
+  else if (/肌|健/.test(bodyTxt)) body = 'fit';
+  else if (/丰|胖|圆润/.test(bodyTxt)) body = 'plump';
+  else if (/娇小|矮/.test(bodyTxt)) body = 'petite';
+  else if (/高挑|修长/.test(bodyTxt)) body = 'tall';
+  return {
+    v: LK_VER,
+    model: id,
+    body,
+    face: fem ? 'oval' : 'long',
+    skin: pick(LK_SKIN, 3),
+    hair: fem ? (h % 3 === 0 ? 'long_straight' : (h % 3 === 1 ? 'pony' : 'twin')) : (h % 2 ? 'short_mess' : 'short_split'),
+    hairColor: pick(LK_HAIRC, 5),
+    eye: pick(LK_EYES, 7),
+    eyeColor: pick(LK_EYEC, 9),
+    brow: fem ? 'willow' : 'sword',
+    mouth: fem ? 'smile' : 'line',
+    top: fem ? 'dress' : 'shirt',
+    topColor: pick(LK_CLOTHC, 11),
+    topColor2: pick(LK_CLOTHC, 13),
+    bottom: fem ? 'skirt' : 'jeans',
+    bottomColor: pick(LK_CLOTHC, 15),
+    shoe: 'boots',
+    shoeColor: pick(LK_CLOTHC, 17),
+    prop: 'none',
+    propColor: pick(LK_METAL, 4),
+    idle: 'idle_stand'
+  };
+}
+
+/* ---------- 随机 ---------- */
+function lk_randomLook(base, scope){
+  const o = Object.assign({}, base || lk_defaultLook(null));
+  const rnd = arr => arr[Math.floor(Math.random()*arr.length)].id;
+  const s = scope || 'all';
+  const set = (k, v) => { o[k] = v; };
+  if (s === 'all' || s === 'model'){ set('model', rnd(LK_MODELS)); set('body', rnd(LK_BODIES)); set('face', rnd(LK_FACES)); }
+  if (s === 'all' || s === 'face'){ set('skin', rnd(LK_SKIN)); set('eye', rnd(LK_EYES)); set('eyeColor', rnd(LK_EYEC)); set('brow', rnd(LK_BROWS)); set('mouth', rnd(LK_MOUTHS)); }
+  if (s === 'all' || s === 'hair'){ set('hair', rnd(LK_HAIRS)); set('hairColor', rnd(LK_HAIRC)); }
+  if (s === 'all' || s === 'cloth'){ set('top', rnd(LK_TOPS)); set('topColor', rnd(LK_CLOTHC)); set('topColor2', rnd(LK_CLOTHC)); set('bottom', rnd(LK_BOTTOMS)); set('bottomColor', rnd(LK_CLOTHC)); set('shoe', rnd(LK_SHOES)); set('shoeColor', rnd(LK_CLOTHC)); }
+  if (s === 'all' || s === 'prop'){ set('prop', rnd(LK_PROPS)); set('propColor', rnd(LK_METAL)); }
+  return o;
+}
+
+/* ---------- 图片取设定 ---------- */
+function lk_nearest(list, r, g, b){
+  let best = list[0], bd = 1e9;
+  list.forEach(o => {
+    const c = lk_rgb(o.c);
+    const d = (c[0]-r)**2 + (c[1]-g)**2 + (c[2]-b)**2;
+    if (d < bd){ bd = d; best = o; }
+  });
+  return best;
+}
+function lk_analyzeImage(url){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const S = 96;
+        const cv = document.createElement('canvas');
+        cv.width = S; cv.height = S;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, S, S);
+        const data = ctx.getImageData(0, 0, S, S).data;
+        const px = [];
+        let minY = S, maxY = 0, minX = S, maxX = 0;
+        const sat = [0,0,0], dark = [0,0,0]; let satN = 0, darkN = 0;
+        for (let y = 0; y < S; y++){
+          for (let x = 0; x < S; x++){
+            const i = (y*S + x)*4;
+            const a = data[i+3];
+            if (a < 40) continue;
+            const r = data[i], g = data[i+1], b = data[i+2];
+            const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+            const v = mx/255, s = mx ? (mx-mn)/mx : 0;
+            // 白底/浅底当背景丢掉
+            if (v > .93 && s < .10) continue;
+            px.push([r,g,b,v,s]);
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            // 肤色候选
+            const hdeg = (() => {
+              if (mx === mn) return 0;
+              let hh;
+              if (mx === r) hh = 60*((g-b)/(mx-mn));
+              else if (mx === g) hh = 60*(2 + (b-r)/(mx-mn));
+              else hh = 60*(4 + (r-g)/(mx-mn));
+              return (hh + 360) % 360;
+            })();
+            if (v > .42 && s < .48 && hdeg > 8 && hdeg < 48){ sat[0]+=r; sat[1]+=g; sat[2]+=b; satN++; }
+            if (v < .30){ dark[0]+=r; dark[1]+=g; dark[2]+=b; darkN++; }
+          }
+        }
+        if (!px.length){ reject(new Error('图里全是背景，换一张')); return; }
+        const hgt = Math.max(1, maxY - minY + 1);
+        // 布料主色：量化直方图
+        const bins = {};
+        px.forEach(([r,g,b,v,s]) => {
+          if (s < .18 || v < .12) return;
+          const k = (r>>5) + '_' + (g>>5) + '_' + (b>>5);
+          const o = bins[k] || (bins[k] = {n:0, r:0, g:0, b:0});
+          o.n++; o.r += r; o.g += g; o.b += b;
+        });
+        const tops = Object.values(bins).sort((a,b) => b.n - a.n).slice(0, 3)
+          .map(o => [o.r/o.n, o.g/o.n, o.b/o.n]);
+        // 头发：暗部；暗部太少就用最饱和的那簇
+        let hairRGB = darkN > px.length*0.06
+          ? [dark[0]/darkN, dark[1]/darkN, dark[2]/darkN]
+          : (tops[0] || [40,40,46]);
+        const skinRGB = satN > px.length*0.02 ? [sat[0]/satN, sat[1]/satN, sat[2]/satN] : [238,196,162];
+        const cloth1 = tops[0] || [60,64,72];
+        const cloth2 = tops[1] || [120,124,130];
+        // 发长：暗像素的竖向占比
+        let darkTop = S, darkBot = 0;
+        for (let y = 0; y < S; y++){
+          for (let x = 0; x < S; x++){
+            const i = (y*S+x)*4; if (data[i+3] < 40) continue;
+            const mx = Math.max(data[i],data[i+1],data[i+2])/255;
+            if (mx < .32){ if (y < darkTop) darkTop = y; if (y > darkBot) darkBot = y; }
+          }
+        }
+        const lenRatio = (darkBot - darkTop) / hgt;
+        resolve({
+          skin: lk_nearest(LK_SKIN, ...skinRGB).id,
+          hairColor: lk_nearest(LK_HAIRC, ...hairRGB).id,
+          topColor: lk_nearest(LK_CLOTHC, ...cloth1).id,
+          topColor2: lk_nearest(LK_CLOTHC, ...cloth2).id,
+          bottomColor: lk_nearest(LK_CLOTHC, ...cloth2).id,
+          eyeColor: lk_nearest(LK_EYEC, ...hairRGB).id,
+          hairLen: lenRatio > .62 ? 'long' : (lenRatio > .34 ? 'mid' : 'short'),
+          ratio: (maxX-minX+1)/hgt
+        });
+      } catch(e){ reject(e); }
+    };
+    img.onerror = () => reject(new Error('图读不进来，换 png / jpg'));
+    img.src = url;
+  });
+}
+
+/* ---------- 文字描述 → 预设 ---------- */
+const LK_WORDS = [
+  { k:'model', re:/(小男孩|男孩|正太)/, v:'boy' },
+  { k:'model', re:/(小女孩|女孩|萝莉)/, v:'girl' },
+  { k:'model', re:/(幼童|幼儿|婴儿)/, v:'toddler' },
+  { k:'model', re:/(少年| teenage|青少年)/, v:'teen_m' },
+  { k:'model', re:/(少女|花季)/, v:'teen_f' },
+  { k:'model', re:/(青年男|成年男|男人|汉子|男子)/, v:'youth_m' },
+  { k:'model', re:/(青年女|成年女|女人|女子|美女)/, v:'youth_f' },
+  { k:'model', re:/(中年男|大叔)/, v:'mid_m' },
+  { k:'model', re:/(中年女|大婶|阿姨)/, v:'mid_f' },
+  { k:'model', re:/(老年男|老头|老人|老翁)/, v:'old_m' },
+  { k:'model', re:/(老年女|老太|老妇)/, v:'old_f' },
+  { k:'model', re:/(魁梧|巨汉|壮汉|彪形)/, v:'giant' },
+  { k:'body',  re:/(瘦削|纤细|单薄|清瘦)/, v:'slim' },
+  { k:'body',  re:/(健壮|肌肉|结实)/, v:'fit' },
+  { k:'body',  re:/(魁梧|壮硕|厚实)/, v:'stout' },
+  { k:'body',  re:/(丰腴|丰满|微胖|圆润)/, v:'plump' },
+  { k:'body',  re:/(娇小|矮小)/, v:'petite' },
+  { k:'body',  re:/(高挑|修长|长身)/, v:'tall' },
+  { k:'face',  re:/(圆脸)/, v:'round' },
+  { k:'face',  re:/(瓜子脸|尖脸)/, v:'melon' },
+  { k:'face',  re:/(方脸|国字脸)/, v:'square' },
+  { k:'face',  re:/(鹅蛋脸)/, v:'oval' },
+  { k:'face',  re:/(婴儿肥)/, v:'baby' },
+  { k:'hair',  re:/(双马尾)/, v:'twin' },
+  { k:'hair',  re:/(低双马尾)/, v:'twin_low' },
+  { k:'hair',  re:/(单马尾|马尾)/, v:'pony' },
+  { k:'hair',  re:/(高马尾)/, v:'high_pony' },
+  { k:'hair',  re:/(双麻花|麻花辫)/, v:'braid2' },
+  { k:'hair',  re:/(丸子头)/, v:'bun' },
+  { k:'hair',  re:/(姬发)/, v:'hime' },
+  { k:'hair',  re:/(大波浪|波浪发)/, v:'long_wave' },
+  { k:'hair',  re:/(长直发|长发披肩|黑长直)/, v:'long_straight' },
+  { k:'hair',  re:/(遮眼发|遮眼)/, v:'curtain_long' },
+  { k:'hair',  re:/(狼尾)/, v:'wolf' },
+  { k:'hair',  re:/(爆炸头)/, v:'afro' },
+  { k:'hair',  re:/(脏辫)/, v:'dread' },
+  { k:'hair',  re:/(莫西干)/, v:'mohawk' },
+  { k:'hair',  re:/(背头|大背头)/, v:'pompadour' },
+  { k:'hair',  re:/(飞机头)/, v:'undercut' },
+  { k:'hair',  re:/(刺猬头)/, v:'short_spike' },
+  { k:'hair',  re:/(呆毛)/, v:'ahoge' },
+  { k:'hair',  re:/(短卷发|卷发)/, v:'curl' },
+  { k:'hair',  re:/(齐刘海)/, v:'bowl' },
+  { k:'hair',  re:/(中分)/, v:'short_split' },
+  { k:'hair',  re:/(光头|秃)/, v:'bald' },
+  { k:'hair',  re:/(寸头)/, v:'buzz' },
+  { k:'hair',  re:/(短发)/, v:'short_mess' },
+  { k:'hair',  re:/(长发)/, v:'long_straight' },
+  { k:'hairColor', re:/(白发|银发|雪发)/, v:'silver' },
+  { k:'hairColor', re:/(金发|金毛)/, v:'gold' },
+  { k:'hairColor', re:/(红发|赤发)/, v:'red' },
+  { k:'hairColor', re:/(酒红发)/, v:'wine' },
+  { k:'hairColor', re:/(蓝发|蓝毛)/, v:'blue' },
+  { k:'hairColor', re:/(紫发)/, v:'purple' },
+  { k:'hairColor', re:/(粉发|粉毛)/, v:'pink' },
+  { k:'hairColor', re:/(绿发)/, v:'green' },
+  { k:'hairColor', re:/(棕发|茶发|褐发)/, v:'brown' },
+  { k:'hairColor', re:/(黑发|乌发)/, v:'black' },
+  { k:'hairColor', re:/(灰发|花白)/, v:'grey' },
+  { k:'hairColor', re:/(橙发|橘发)/, v:'orange' },
+  { k:'skin',  re:/(白皙|雪肤|白皮)/, v:'fair' },
+  { k:'skin',  re:/(小麦色|小麦)/, v:'wheat' },
+  { k:'skin',  re:/(古铜)/, v:'bronze' },
+  { k:'skin',  re:/(苍白)/, v:'pale' },
+  { k:'skin',  re:/(黝黑|深肤)/, v:'deep' },
+  { k:'skin',  re:/(青灰|尸色)/, v:'corpse' },
+  { k:'eye',   re:/(丹凤眼)/, v:'phoenix' },
+  { k:'eye',   re:/(三白眼)/, v:'sanpaku' },
+  { k:'eye',   re:/(猫眼)/, v:'cat' },
+  { k:'eye',   re:/(眯眯眼|细长眼)/, v:'narrow' },
+  { k:'eye',   re:/(大眼|圆眼)/, v:'big' },
+  { k:'eye',   re:/(闭眼)/, v:'closed' },
+  { k:'eyeColor', re:/(红瞳|红眼)/, v:'red' },
+  { k:'eyeColor', re:/(金瞳|金眼)/, v:'gold' },
+  { k:'eyeColor', re:/(蓝瞳|蓝眼)/, v:'blue' },
+  { k:'eyeColor', re:/(绿瞳|绿眼)/, v:'green' },
+  { k:'eyeColor', re:/(紫瞳|紫眼)/, v:'purple' },
+  { k:'eyeColor', re:/(冰蓝瞳)/, v:'ice' },
+  { k:'eyeColor', re:/(异色瞳)/, v:'red' },
+  { k:'brow',  re:/(剑眉)/, v:'sword' },
+  { k:'brow',  re:/(柳眉)/, v:'willow' },
+  { k:'brow',  re:/(粗眉|浓眉)/, v:'thick' },
+  { k:'brow',  re:/(八字眉)/, v:'sad' },
+  { k:'mouth', re:/(獠牙|尖牙)/, v:'fang' },
+  { k:'mouth', re:/(猫嘴)/, v:'cat' },
+  { k:'mouth', re:/(咧嘴|狞笑)/, v:'smirk' },
+  { k:'mouth', re:/(大笑)/, v:'grin' },
+  { k:'mouth', re:/(微笑|浅笑)/, v:'smile' },
+  { k:'mouth', re:/(抿嘴)/, v:'tight' },
+  { k:'top',   re:/(和服|浴衣)/, v:'kimono' },
+  { k:'top',   re:/(汉服)/, v:'hanfu' },
+  { k:'top',   re:/(旗袍)/, v:'qipao' },
+  { k:'top',   re:/(西装|西服)/, v:'suit' },
+  { k:'top',   re:/(风衣)/, v:'coat' },
+  { k:'top',   re:/(大衣)/, v:'trench' },
+  { k:'top',   re:/(斗篷)/, v:'cloak' },
+  { k:'top',   re:/(披风)/, v:'cape' },
+  { k:'top',   re:/(连帽|卫衣)/, v:'hoodie' },
+  { k:'top',   re:/(校服)/, v:'school' },
+  { k:'top',   re:/(夹克|皮衣)/, v:'jacket' },
+  { k:'top',   re:/(铠甲|盔甲|甲胄)/, v:'armor' },
+  { k:'top',   re:/(重甲)/, v:'plate' },
+  { k:'top',   re:/(机甲|机装)/, v:'mech' },
+  { k:'top',   re:/(忍者)/, v:'ninja' },
+  { k:'top',   re:/(道袍|长袍)/, v:'robe' },
+  { k:'top',   re:/(僧衣|袈裟)/, v:'monk' },
+  { k:'top',   re:/(连衣裙)/, v:'dress' },
+  { k:'top',   re:/(礼裙|晚礼服)/, v:'gown' },
+  { k:'top',   re:/(毛衣)/, v:'sweater' },
+  { k:'top',   re:/(背心)/, v:'vest' },
+  { k:'top',   re:/(衬衫)/, v:'shirt' },
+  { k:'top',   re:/(白大褂)/, v:'nurse' },
+  { k:'top',   re:/(赤膊|裸上身)/, v:'naked' },
+  { k:'top',   re:/(T恤|短袖)/, v:'tee' },
+  { k:'bottom',re:/(百褶裙)/, v:'pleat' },
+  { k:'bottom',re:/(长裙)/, v:'longskirt' },
+  { k:'bottom',re:/(短裙|裙子)/, v:'skirt' },
+  { k:'bottom',re:/(短裤)/, v:'shorts' },
+  { k:'bottom',re:/(工装裤)/, v:'cargo' },
+  { k:'bottom',re:/(紧身裤|皮裤)/, v:'slim' },
+  { k:'bottom',re:/(袴)/, v:'hakama' },
+  { k:'bottom',re:/(灯笼裤)/, v:'harem' },
+  { k:'bottom',re:/(长裤|裤子|牛仔裤)/, v:'jeans' },
+  { k:'shoe',  re:/(长靴|高筒靴)/, v:'boots' },
+  { k:'shoe',  re:/(短靴)/, v:'ankle' },
+  { k:'shoe',  re:/(高跟鞋)/, v:'heels' },
+  { k:'shoe',  re:/(凉鞋)/, v:'sandals' },
+  { k:'shoe',  re:/(赤足|光脚)/, v:'bare' },
+  { k:'shoe',  re:/(战靴|铁靴)/, v:'sabaton' },
+  { k:'prop',  re:/(太刀)/, v:'tachi' },
+  { k:'prop',  re:/(武士刀|打刀|日本刀)/, v:'katana' },
+  { k:'prop',  re:/(大剑|巨剑)/, v:'greatsword' },
+  { k:'prop',  re:/(短剑|短刀)/, v:'shortsword' },
+  { k:'prop',  re:/(匕首|小刀)/, v:'dagger' },
+  { k:'prop',  re:/(细剑|西洋剑)/, v:'rapier' },
+  { k:'prop',  re:/(长枪|骑枪)/, v:'spear' },
+  { k:'prop',  re:/(戟)/, v:'halberd' },
+  { k:'prop',  re:/(三叉戟)/, v:'trident' },
+  { k:'prop',  re:/(长棍|棍)/, v:'staff' },
+  { k:'prop',  re:/(镰刀)/, v:'scythe' },
+  { k:'prop',  re:/(战斧|斧)/, v:'axe' },
+  { k:'prop',  re:/(战锤|锤)/, v:'hammer' },
+  { k:'prop',  re:/(弓)/, v:'bow' },
+  { k:'prop',  re:/(弩)/, v:'crossbow' },
+  { k:'prop',  re:/(手枪)/, v:'pistol' },
+  { k:'prop',  re:/(步枪)/, v:'rifle' },
+  { k:'prop',  re:/(冲锋枪|枪械)/, v:'smg' },
+  { k:'prop',  re:/(法杖|魔杖|短杖)/, v:'staff_magic' },
+  { k:'prop',  re:/(盾)/, v:'shield' },
+  { k:'prop',  re:/(爪)/, v:'claws' },
+  { k:'prop',  re:/(拳套)/, v:'knuckle' },
+  { k:'prop',  re:/(锁链|链)/, v:'chain' },
+  { k:'prop',  re:/(鞭)/, v:'whip' },
+  { k:'prop',  re:/(手雷|炸弹)/, v:'grenade' },
+  { k:'prop',  re:/(符)/, v:'talisman' },
+  { k:'prop',  re:/(扇)/, v:'fan' },
+  { k:'prop',  re:/(伞)/, v:'umbrella' },
+  { k:'prop',  re:/(书|魔导书)/, v:'grimoire' },
+  { k:'prop',  re:/(苦无)/, v:'kunai' }
+];
+
+const LK_COLORWORDS = [
+  { k:'topColor', re:/(红(?!瞳|眼|发|血)|赤色衣|红衣)/, v:'red' },
+  { k:'topColor', re:/(黑衣|黑衫|黑风衣|黑色)/, v:'black' },
+  { k:'topColor', re:/(白衣|白衫|雪白|白袍)/, v:'white' },
+  { k:'topColor', re:/(蓝色|蓝衣|蓝袍)/, v:'blue' },
+  { k:'topColor', re:/(深蓝|藏青)/, v:'navy' },
+  { k:'topColor', re:/(绿色|绿衣)/, v:'green' },
+  { k:'topColor', re:/(墨绿)/, v:'darkg' },
+  { k:'topColor', re:/(紫色|紫袍)/, v:'purple' },
+  { k:'topColor', re:/(灰色|灰衣)/, v:'grey' },
+  { k:'topColor', re:/(银色|银甲)/, v:'silver' },
+  { k:'topColor', re:/(金色|金甲)/, v:'gold' },
+  { k:'topColor', re:/(棕色|棕衣|褐色)/, v:'brown' },
+  { k:'topColor', re:/(粉色|粉衣)/, v:'pink' },
+  { k:'topColor', re:/(橙色|橙衣)/, v:'orange' },
+  { k:'topColor', re:/(青色|青袍)/, v:'teal' },
+  { k:'topColor', re:/(黄色|黄衣)/, v:'yellow' }
+];
+
+function lk_parseText(text, base){
+  const look = Object.assign({}, base);
+  const hit = {};
+  const t = String(text || '');
+  LK_WORDS.forEach(w => {
+    if (w.re.test(t)){ look[w.k] = w.v; hit[w.k] = w.v; }
+  });
+  LK_COLORWORDS.forEach(w => {
+    if (w.re.test(t) && !hit[w.k]){ look[w.k] = w.v; hit[w.k] = w.v; }
+  });
+  if (hit.hair === 'long_straight' || hit.hair === 'long_wave' || hit.hair === 'hime' || hit.hair === 'curtain_long'){
+    if (!hit.bottom) look.bottom = 'longskirt';
+  }
+  const groups = {
+    '通用模型': ['model'], '身形': ['body'], '肤色': ['skin'],
+    '头发': ['hair','hairColor'], '眼睛': ['eye','eyeColor'], '眉': ['brow'], '嘴': ['mouth'],
+    '上衣': ['top','topColor'], '下装': ['bottom','bottomColor'], '鞋': ['shoe'], '道具': ['prop']
+  };
+  const missing = Object.keys(groups).filter(g => !groups[g].some(k => hit[k]));
+  return {look, hit, missing};
+}
+
+/* ---------- RP 文本 → 动作 ---------- */
+const LK_RP = [
+  { re:/(竖斩|竖劈|直劈|劈落|斩下|下劈)/, a:'atk_vslash' },
+  { re:/(横斩|横扫|斜斩|斩击|劈砍)/, a:'atk_hslash' },
+  { re:/(下斩|斩脚|低扫斩)/, a:'atk_dslash' },
+  { re:/(跳劈|跃斩|跳斩|腾空斩)/, a:'atk_jump' },
+  { re:/(直刺|突刺|刺击|戳)/, a:'atk_thrust' },
+  { re:/(上挑|撩斩|挑斩)/, a:'atk_up' },
+  { re:/(回旋斩|旋斩|转身斩|回身斩)/, a:'atk_spin' },
+  { re:/(双刀|连斩|乱斩)/, a:'atk_double' },
+  { re:/(长枪|大枪|枪尖|戟|长柄|挺枪|枪刺)/, a:'atk_p_thrust' },
+  { re:/(长柄横扫|扫堂|大范围扫)/, a:'atk_p_sweep' },
+  { re:/(举枪|开枪|射击|扫射|枪口)/, a:'atk_shoot' },
+  { re:/(拉弓|开弓|射箭|箭矢|弓弦)/, a:'atk_bow' },
+  { re:/(扔|投掷|手雷|炸弹|甩出)/, a:'atk_throw' },
+  { re:/(火焰|火球|炎爆|燃烧|火系)/, a:'atk_fire' },
+  { re:/(水流|水弹|水柱|水系|水遁)/, a:'atk_water' },
+  { re:/(木刺|藤蔓|木遁|树根)/, a:'atk_wood' },
+  { re:/(金属|铁刺|钢针|金遁)/, a:'atk_metal' },
+  { re:/(土流|岩枪|石刺|土遁)/, a:'atk_earth' },
+  { re:/(冰锥|冰刺|寒气|冰系)/, a:'atk_ice' },
+  { re:/(风刃|疾风|风系)/, a:'atk_wind' },
+  { re:/(雷|闪电|电弧|雷击)/, a:'atk_thunder' },
+  { re:/(光弹|圣光|光系)/, a:'atk_light' },
+  { re:/(暗影|黑球|诅咒|暗系)/, a:'atk_shadow' },
+  { re:/(吟唱|施法|结印|念咒)/, a:'atk_cast' },
+  { re:/(治疗|回复|治愈|治愈术)/, a:'atk_heal' },
+  { re:/(拳|打击|直拳|重拳)/, a:'atk_punch' },
+  { re:/(踢|腿击|飞踢)/, a:'atk_kick' },
+  { re:/(抓|擒|扼|锁喉)/, a:'atk_grab' },
+  { re:/(砸地|震地|重砸|捶地)/, a:'atk_slam' },
+  { re:/(格挡|架住|挡下|硬接)/, a:'react_guard' },
+  { re:/(闪避|躲开|侧闪|避开)/, a:'react_dodge' },
+  { re:/(翻滚|滚开|就地滚)/, a:'react_roll' },
+  { re:/(后跳|退开|拉开距离)/, a:'react_back' },
+  { re:/(突进|冲上|扑上|欺身)/, a:'react_dash' },
+  { re:/(受击|被打|中招|挨了一)/, a:'react_hit' },
+  { re:/(倒地|倒下|扑倒|跪倒)/, a:'react_down' }
+];
+function lk_matchAction(text){
+  const t = String(text || '');
+  let best = null, bestLen = 0;
+  LK_RP.forEach(r => {
+    const m = t.match(r.re);
+    if (m && m[0].length > bestLen){ best = r.a; bestLen = m[0].length; }
+  });
+  return best || 'idle_stand';
+}
+/* ===== look_e.js ===== */
+
+/* ---------- 卡上的形象读写 ---------- */
+function lk_lookOf(ch){
+  const base = lk_defaultLook(ch);
+  if (!ch || !ch.look) return base;
+  return Object.assign(base, ch.look);
+}
+function lk_saveToCard(acc, cardId, look){
+  const list = getChars(acc.name).slice();
+  const i = list.findIndex(c => c.id === cardId);
+  if (i < 0) return false;
+  list[i] = Object.assign({}, list[i], { look: look, at: now() });
+  setChars(acc.name, list);
+  if (Gh.on() && Gh.writable()) pushChars(acc, 'look').catch(() => {});
+  return true;
+}
+function lk_refreshAll(){
+  LK_LIVE.forEach((rec, cv) => { cv.dataset.lkbound = '0'; });
+  LK_LIVE.clear();
+  lk_mountIn(document);
+  LK_T0 = performance.now();
+  if (!LK_RAF && LK_LIVE.size) LK_RAF = requestAnimationFrame(lk_loop);
+}
+function lk_mountIn(root){
+  const acc = Sess.current();
+  (root || document).querySelectorAll('canvas[data-lkv]').forEach(cv => {
+    if (cv.dataset.lkbound === '1') return;
+    let look = null;
+    if (cv.dataset.lklook){
+      try { look = JSON.parse(decodeURIComponent(cv.dataset.lklook)); } catch(e){ look = null; }
+    }
+    if (!look && cv.dataset.lkch && acc){
+      const ch = getChars(acc.name).find(c => c.id === cv.dataset.lkch);
+      if (ch){ look = lk_lookOf(ch); if (!cv.dataset.lkact) cv.dataset.lkact = look.idle || 'idle_stand'; }
+    }
+    look = look || lk_lookOf(null);
+    lk_bind(cv);
+    const rec = LK_LIVE.get(cv);
+    if (rec){
+      rec.look = look;
+      rec.view = cv.dataset.lkv || 'front';
+      rec.action = cv.dataset.lkact || 'idle_stand';
+      rec.off = parseFloat(cv.dataset.lkoff || '0') || 0;
+    }
+    cv.dataset.lkbound = '1';
+  });
+}
+(function lk_watch(){
+  const run = () => lk_mountIn(document);
+  const mo = new MutationObserver(run);
+  mo.observe(document.body, {childList:true, subtree:true});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
+/* xlsx 里的图片 → 缩好的 dataURL */
+async function lk_toDataUrl(bytes, name){
+  const ext = (name.split('.').pop() || 'png').toLowerCase();
+  const mime = ext === 'jpg' ? 'image/jpeg' : (ext === 'jpeg' ? 'image/jpeg' : 'image/' + ext);
+  const blob = new Blob([bytes], {type: mime});
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    const max = 360;
+    const k = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(img.width * k));
+    cv.height = Math.max(1, Math.round(img.height * k));
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', .82);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- 形象工坊 ---------- */
+const LK_TABS = [
+  {id:'model', n:'模型', groups:[
+    {k:'model', n:'通用模型', list:LK_MODELS},
+    {k:'body',  n:'身形',     list:LK_BODIES},
+    {k:'face',  n:'脸型',     list:LK_FACES}
+  ]},
+  {id:'face', n:'五官', groups:[
+    {k:'skin',     n:'肤色', list:LK_SKIN, color:true},
+    {k:'eye',      n:'眼睛', list:LK_EYES},
+    {k:'eyeColor', n:'瞳色', list:LK_EYEC, color:true},
+    {k:'brow',     n:'眉毛', list:LK_BROWS},
+    {k:'mouth',    n:'嘴型', list:LK_MOUTHS}
+  ]},
+  {id:'hair', n:'头发', groups:[
+    {k:'hair',      n:'发型', list:LK_HAIRS},
+    {k:'hairColor', n:'发色', list:LK_HAIRC, color:true}
+  ]},
+  {id:'cloth', n:'服装', groups:[
+    {k:'top',         n:'上衣',   list:LK_TOPS},
+    {k:'topColor',    n:'主色',   list:LK_CLOTHC, color:true},
+    {k:'topColor2',   n:'副色',   list:LK_CLOTHC, color:true},
+    {k:'bottom',      n:'下装',   list:LK_BOTTOMS},
+    {k:'bottomColor', n:'下装色', list:LK_CLOTHC, color:true},
+    {k:'shoe',        n:'鞋',     list:LK_SHOES},
+    {k:'shoeColor',   n:'鞋色',   list:LK_CLOTHC, color:true}
+  ]},
+  {id:'prop', n:'道具', groups:[
+    {k:'prop',      n:'手部道具', list:LK_PROPS},
+    {k:'propColor', n:'材质',     list:LK_METAL, color:true}
+  ]},
+  {id:'act', n:'动作', groups:[]}
+];
+
+let LK_DRAFT = null, LK_SHOP_TAB = 'model', LK_SHOP_ACC = null, LK_SHOP_CARD = null, LK_SHOP_ACT = 'idle_stand';
+
+function lk_shopBodyHtml(){
+  const d = LK_DRAFT;
+  const tabs = LK_TABS.map(t => `<button data-lktab="${t.id}" class="${LK_SHOP_TAB===t.id?'on':''}">${t.n}</button>`).join('');
+  return `
+  <div class="lk-mask">
+    <div class="lk-shop">
+      <header class="lk-head">
+        <div class="lk-title">形 象 工 坊 <i>F5-b · 四视图 · 骨骼动作</i></div>
+        <div class="lk-head-btns">
+          <button class="btn" data-lkact="randAll">全部随机</button>
+          <button class="btn primary" data-lkact="save">保存并应用</button>
+          <button class="btn" data-lkact="close">关闭</button>
+        </div>
+      </header>
+      <div class="lk-body">
+        <section class="lk-left">
+          <div class="lk-views">
+            ${LK_VIEWS.map(v => `
+              <div class="lk-vbox">
+                <canvas data-lkv="${v.id}" data-lkshop="1"></canvas>
+                <b>${v.n}</b>
+              </div>`).join('')}
+          </div>
+          <div class="lk-play">
+            <select id="lkActSel" title="预览动作">
+              <optgroup label="待机（四面都能播）">
+                ${LK_ACT_IDLE.map(id => `<option value="${id}">${LK_ACT[id].n}</option>`).join('')}
+              </optgroup>
+              <optgroup label="攻击 / 反应（只出左右半侧面）">
+                ${LK_ACT_LIST.filter(id => LK_ACT[id].v === 'side').map(id => `<option value="${id}">[${LK_ACT[id].g}] ${LK_ACT[id].n}</option>`).join('')}
+              </optgroup>
+            </select>
+            <button class="btn" data-lkact="play">暂停</button>
+            <button class="btn" data-lkact="replay">重播</button>
+            <label class="lk-speed">速度<b id="lkSpeedTxt">1.0×</b>
+              <input type="range" id="lkSpeed" min="0.3" max="2" step="0.1" value="1">
+            </label>
+          </div>
+          <div class="lk-desc">
+            <div class="lk-desc-h">按文字描述拼装 <span>（写多少认多少，没写的可以继续补或直接随机）</span></div>
+            <textarea id="lkText" placeholder="例：少女，白发，红瞳，黑色长风衣，白色百褶裙，长靴，手持太刀，丹凤眼，嘴角常带冷笑"></textarea>
+            <div class="lk-desc-row">
+              <button class="btn primary" data-lkact="parse">按描述生成</button>
+              <button class="btn" data-lkact="upload">上传角色图</button>
+              <input type="file" id="lkFile" accept="image/*" hidden>
+              ${(LK_SHOP_CARD && LK_SHOP_CARD.data && LK_SHOP_CARD.data.img) ? '<button class="btn" data-lkact="fromcard">用卡面图取设定</button>' : ''}
+            </div>
+            <div class="lk-miss" id="lkMiss"></div>
+          </div>
+        </section>
+        <aside class="lk-right">
+          <div class="lk-tabs">${tabs}</div>
+          <div class="lk-panel" id="lkPanel"></div>
+        </aside>
+      </div>
+    </div>
+  </div>`;
+}
+
+function lk_panelHtml(){
+  if (LK_SHOP_TAB === 'act'){
+    const cur = LK_DRAFT.idle || 'idle_stand';
+    return `
+      <div class="lk-group">
+        <h4>待机动作 <i>上场默认播这个，之后随时能改</i></h4>
+        <div class="lk-grid">
+          ${LK_ACT_IDLE.map(id => `<button class="lk-sw ${cur===id?'on':''}" data-lk="idle" data-v="${id}">
+            <span>${LK_ACT[id].n}</span><em>${LK_ACT[id].loop?'循环':'一次性'} · ${LK_ACT[id].d}s</em></button>`).join('')}
+        </div>
+      </div>
+      <div class="lk-group">
+        <h4>攻击 / 反应 <i>战斗演出只用左右半侧面</i></h4>
+        <div class="lk-grid">
+          ${LK_ACT_LIST.filter(id => LK_ACT[id].v === 'side').map(id => `
+            <button class="lk-sw" data-lkprev="${id}">
+              <span>${LK_ACT[id].n}</span><em>${LK_ACT[id].g} · ${LK_ACT[id].d}s</em></button>`).join('')}
+        </div>
+      </div>
+      <div class="note" style="margin-top:10px">
+        所有动作都绑在同一套骨架上（头/肩/肘/腕/胯/膝/踝 + 根位移 + 转身），换模型、换服装、换武器都不用重做动作。
+        RP 文字里出现「竖斩 / 横斩 / 直刺 / 跳劈 / 火球 / 闪避…」时，用 lk_matchAction() 从这套里挑最接近的一条播。
+      </div>`;
+  }
+  const tab = LK_TABS.find(t => t.id === LK_SHOP_TAB) || LK_TABS[0];
+  return tab.groups.map(g => `
+    <div class="lk-group">
+      <h4>${g.n} <i>${g.list.length} 种</i></h4>
+      <div class="lk-grid">
+        ${g.list.map(o => `
+          <button class="lk-sw ${LK_DRAFT[g.k]===o.id?'on':''}" data-lk="${g.k}" data-v="${o.id}" title="${o.n}">
+            ${g.color ? `<i class="lk-dot" style="background:${o.c}"></i>` : ''}
+            <span>${o.n}</span>
+          </button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function lk_shopPaint(){
+  document.querySelectorAll('.lk-shop canvas[data-lkv]').forEach(cv => {
+    const rec = LK_LIVE.get(cv);
+    if (rec){ rec.look = LK_DRAFT; rec.view = cv.dataset.lkv; rec.action = LK_SHOP_ACT === 'idle_stand' ? (LK_DRAFT.idle || 'idle_stand') : LK_SHOP_ACT; }
+    else {
+      lk_bind(cv);
+      const r2 = LK_LIVE.get(cv);
+      if (r2){ r2.look = LK_DRAFT; r2.view = cv.dataset.lkv; r2.action = LK_DRAFT.idle || 'idle_stand'; }
+    }
+  });
+}
+
+function lk_shopOpen(acc, cardId){
+  const ch = getChars(acc.name).find(c => c.id === cardId);
+  if (!ch) return toast('先选一个角色');
+  LK_SHOP_ACC = acc;
+  LK_SHOP_CARD = ch;
+  LK_DRAFT = JSON.parse(JSON.stringify(lk_lookOf(ch)));
+  LK_SHOP_TAB = 'model';
+  LK_SHOP_ACT = LK_DRAFT.idle || 'idle_stand';
+  LK_OPTS.paused = false;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'lk-host';
+  wrap.innerHTML = lk_shopBodyHtml();
+  document.body.appendChild(wrap);
+  lk_mountAllShop(wrap);
+  // 面板
+  wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+  wrap.querySelector('#lkActSel').value = LK_SHOP_ACT;
+
+  wrap.addEventListener('click', ev => {
+    const tabBtn = ev.target.closest('[data-lktab]');
+    if (tabBtn){
+      LK_SHOP_TAB = tabBtn.dataset.lktab;
+      wrap.querySelectorAll('[data-lktab]').forEach(b => b.classList.toggle('on', b === tabBtn));
+      wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+      return;
+    }
+    const sw = ev.target.closest('[data-lk]');
+    if (sw){
+      const k = sw.dataset.lk, v = sw.dataset.v;
+      LK_DRAFT[k] = v;
+      if (k === 'idle'){ LK_SHOP_ACT = v; }
+      wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+      lk_shopPaint();
+      return;
+    }
+    const prev = ev.target.closest('[data-lkprev]');
+    if (prev){
+      LK_SHOP_ACT = prev.dataset.lkprev;
+      const sel = wrap.querySelector('#lkActSel'); if (sel) sel.value = LK_SHOP_ACT;
+      lk_shopPaint();
+      return;
+    }
+    const act = ev.target.closest('[data-lkact]');
+    if (!act) return;
+    const a = act.dataset.lkact;
+
+    if (a === 'close'){ lk_shopClose(); return; }
+    if (a === 'save'){
+      LK_DRAFT.idle = LK_DRAFT.idle || 'idle_stand';
+      if (lk_saveToCard(acc, cardId, LK_DRAFT)){
+        toast('形象已存到这张卡上，云端也跟着更新');
+        lk_shopClose();
+        lk_refreshAll();
+        rerenderHere();
+      } else toast('存不进去，先确认卡还在');
+      return;
+    }
+    if (a === 'randAll'){
+      LK_DRAFT = lk_randomLook(LK_DRAFT, 'all');
+      LK_DRAFT.idle = LK_SHOP_ACT;
+      wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+      lk_shopPaint();
+      return;
+    }
+    if (a === 'play'){
+      LK_OPTS.paused = !LK_OPTS.paused;
+      act.textContent = LK_OPTS.paused ? '继续' : '暂停';
+      return;
+    }
+    if (a === 'replay'){
+      LK_T0 = performance.now(); LK_OPTS.paused = false; return;
+    }
+    if (a === 'parse'){
+      const txt = wrap.querySelector('#lkText').value;
+      if (!txt.trim()) return toast('先写两句描述');
+      const r = lk_parseText(txt, LK_DRAFT);
+      LK_DRAFT = r.look; LK_DRAFT.idle = LK_SHOP_ACT;
+      wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+      lk_shopPaint();
+      lk_showMissing(wrap, r.missing, txt);
+      return;
+    }
+    if (a === 'upload'){ wrap.querySelector('#lkFile').click(); return; }
+    if (a === 'fromcard'){
+      const img = LK_SHOP_CARD.data && LK_SHOP_CARD.data.img;
+      if (!img) return toast('这张卡里没有图');
+      lk_useImage(wrap, img);
+      return;
+    }
+    if (a === 'missRandom'){
+      const miss = (wrap.dataset.miss || '').split('|').filter(Boolean);
+      const map = { '通用模型':'model', '身形':'body', '肤色':'skin', '头发':'hair', '眼睛':'eye', '眉':'brow', '嘴':'mouth', '上衣':'top', '下装':'bottom', '鞋':'shoe', '道具':'prop' };
+      miss.forEach(g => { LK_DRAFT = lk_randomLook(LK_DRAFT, map[g] || 'all'); });
+      wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+      lk_shopPaint();
+      wrap.querySelector('#lkMiss').innerHTML = `<span class="ok">剩下 ${miss.length} 项已随机补齐，接着改也行、直接保存也行。</span>`;
+      return;
+    }
+    if (a === 'missMore'){
+      const ta = wrap.querySelector('#lkText');
+      ta.focus();
+      wrap.querySelector('#lkMiss').innerHTML = `<span class="hi">继续补充上面没写到的部分（${wrap.dataset.miss.split('|').join('、')}），写完再点「按描述生成」。</span>`;
+      return;
+    }
+  });
+
+  wrap.querySelector('#lkActSel').addEventListener('change', ev => {
+    LK_SHOP_ACT = ev.target.value;
+    lk_shopPaint();
+  });
+  wrap.querySelector('#lkSpeed').addEventListener('input', ev => {
+    LK_OPTS.speed = parseFloat(ev.target.value) || 1;
+    wrap.querySelector('#lkSpeedTxt').textContent = LK_OPTS.speed.toFixed(1) + '×';
+  });
+  wrap.querySelector('#lkFile').addEventListener('change', ev => {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => lk_useImage(wrap, fr.result);
+    fr.readAsDataURL(f);
+  });
+  wrap.querySelectorAll('canvas').forEach(cv => { cv.addEventListener('pointerdown', ev => ev.preventDefault()); });
+}
+
+function lk_mountAllShop(wrap){
+  wrap.querySelectorAll('canvas[data-lkv]').forEach(cv => {
+    lk_bind(cv);
+    const rec = LK_LIVE.get(cv);
+    if (rec){ rec.look = LK_DRAFT; rec.view = cv.dataset.lkv; rec.action = LK_SHOP_ACT; }
+  });
+  LK_T0 = performance.now();
+  if (!LK_RAF && LK_LIVE.size) LK_RAF = requestAnimationFrame(lk_loop);
+}
+
+function lk_shopClose(){
+  document.querySelectorAll('.lk-host').forEach(el => el.remove());
+  LK_LIVE.forEach((rec, cv) => { if (cv.closest('.lk-host')) LK_LIVE.delete(cv); });
+  if (!LK_LIVE.size && LK_RAF){ cancelAnimationFrame(LK_RAF); LK_RAF = null; }
+}
+
+function lk_showMissing(wrap, missing, txt){
+  const el = wrap.querySelector('#lkMiss');
+  wrap.dataset.miss = missing.join('|');
+  if (!missing.length){
+    el.innerHTML = `<span class="ok">这段描述已经能对上每一项了，可以直接保存。</span>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="lk-miss-t">还差：<b>${missing.join('、')}</b>　继续补充，还是剩下的随机？</div>
+    <div class="lk-desc-row">
+      <button class="btn" data-lkact="missMore">继续补充</button>
+      <button class="btn primary" data-lkact="missRandom">其余选项随机</button>
+    </div>`;
+}
+
+async function lk_useImage(wrap, url){
+  toast('正在读这张图的颜色与发型长度…');
+  try {
+    const r = await lk_analyzeImage(url);
+    LK_DRAFT.skin = r.skin;
+    LK_DRAFT.hairColor = r.hairColor;
+    LK_DRAFT.eyeColor = r.eyeColor;
+    LK_DRAFT.topColor = r.topColor;
+    LK_DRAFT.topColor2 = r.topColor2;
+    LK_DRAFT.bottomColor = r.bottomColor;
+    if (r.hairLen === 'long' && !/long|hime|curtain|braid|twin|bon/.test(LK_DRAFT.hair)) LK_DRAFT.hair = 'long_straight';
+    if (r.hairLen === 'short' && /long_straight|long_wave|hime|curtain_long/.test(LK_DRAFT.hair)) LK_DRAFT.hair = 'short_mess';
+    LK_DRAFT.idle = LK_SHOP_ACT;
+    wrap.querySelector('#lkPanel').innerHTML = lk_panelHtml();
+    lk_shopPaint();
+    wrap.querySelector('#lkMiss').innerHTML =
+      `<span class="ok">已经从图上取到：肤色 ${LK_IDX.skin[LK_DRAFT.skin].n} · 发色 ${LK_IDX.hairc[LK_DRAFT.hairColor].n} · 瞳色 ${LK_IDX.eyec[LK_DRAFT.eyeColor].n} · 衣色 ${LK_IDX.cloth[LK_DRAFT.topColor].n}；发型长度判为 ${r.hairLen === 'long' ? '长' : (r.hairLen === 'mid' ? '中' : '短')}。剩下没认出来的（脸型/眉毛/嘴型/下装/鞋/道具）可以在左边继续挑，或者点「其余选项随机」。</span>`;
+    wrap.dataset.miss = '脸型|眉|嘴|下装|鞋|道具';
+  } catch(e){
+    toast('这张图读不出来：' + (e.message || e));
+  }
+}
+
+/* 快捷：逛一圈待机动作（信息条用） */
+function lk_cycleIdle(acc, ch){
+  const look = lk_lookOf(ch);
+  const i = LK_ACT_IDLE.indexOf(look.idle || 'idle_stand');
+  look.idle = LK_ACT_IDLE[(i + 1) % LK_ACT_IDLE.length];
+  lk_saveToCard(acc, ch.id, look);
+  lk_refreshAll();
+  rerenderHere();
+  toast('待机动作换成：' + LK_ACT[look.idle].n);
+}
+
+
+/* ---------- 形象模块对外入口 ---------- */
+function openLookShop(acc, cardId){
+  const list = getChars(acc.name);
+  if (!list.length) return toast('先导入一张人物卡');
+  const id = list.some(c => c.id === cardId) ? cardId : list[0].id;
+  lk_shopOpen(acc, id);
+}
 /* ---------- 启动 ---------- */
 window.addEventListener('hashchange', route);
 if (!location.hash) location.hash = '#/boot';
