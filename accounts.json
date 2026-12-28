@@ -1,10 +1,10 @@
 {
-  "updated": 1798428936804,
+  "updated": 1798428957,
   "v": 1,
   "accounts": [
     {
       "name": "冥空信",
-      "role": "主神",
+      "role": null,
       "salt": "0c8d6be89df6093d60b490edd09ff8bd",
       "iter": 120000,
       "hash": "5890531715950cc31242a1afc906848c6c8ddd665ee66932de86c5f49fe43040",
