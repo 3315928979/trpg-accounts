@@ -1703,7 +1703,7 @@ function viewLobby(acc){
       <div class="logo">无限<i>·</i>战斗演出台 <i class="badge grey" style="margin-left:8px">F5 卡面 · 数据</i><i class="badge ${Gh.writable() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
       ${sw}
       <div class="topright">
-        <span class="who">账号 <b>${esc(acc.name)}</b> ${acc.role ? `<i class="badge">${esc(acc.role)}</i>` : ''}${canAdmin ? ' <i class="badge">管理员</i>' : ''}</span>
+        <span class="who">账号 <b>${esc(acc.name)}</b> ${(!acc.admin && acc.role) ? `<i class="badge">${esc(acc.role)}</i>` : ''}${canAdmin ? ' <i class="badge">管理员</i>' : ''}</span>
         <button class="btn" data-act="manage" ${canAdmin ? '' : 'style="display:none"'}>管理台</button>
         <button class="btn primary" data-act="gen">${isMaster ? '生成角色' : '导入角色卡'}</button>
         <button class="btn" data-act="cancel">注销</button>
