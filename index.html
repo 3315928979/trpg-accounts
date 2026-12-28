@@ -717,8 +717,8 @@ window.PUPPET_DATA={"rig":{"views":{"左正侧面":{"bbox":[540,290,1092,1257],"
           armF2: (30 * crouch - 6 * air + 20 * land) * D,
           armB1: (-16 * crouch + 32 * air - 8 * land) * D,
           armB2: (26 * crouch - 4 * air + 16 * land) * D,
-          squash: 1 - 0.20 * crouch - 0.14 * land + 0.07 * air,
-          rootY: -170 * up, rootX: 0
+          squash: 1 - 0.20 * crouch - 0.14 * land + 0.05 * air,
+          rootY: -124 * up, rootX: 0
         };
       }
     }
@@ -735,16 +735,42 @@ window.PUPPET_DATA={"rig":{"views":{"左正侧面":{"bbox":[540,290,1092,1257],"
     return p;
   }
 
-  /* ---------- 版面：脚底贴地 + 高度自适应 ---------- */
+  /* ---------- 版面：脚底贴地 + 高度自适应 + 头顶补偿 ---------- */
   function layout(view, pose, W, H) {
     var V = RIG.views[view], bbox = V.bbox;
-    var bw = bbox[2] - bbox[0], bh = bbox[3] - bbox[1];
-    var s = Math.min((H * 0.80) / bh, (W * 0.62) / bw);
+    var bw = bbox[2] - bbox[0], bh = bbox[3] - bbox[1], cy = bbox[3];
+    var s = Math.min((H * 0.755) / bh, (W * 0.62) / bw);
+    var sy = pose.squash || 1, ry = pose.rootY || 0;
     var p0 = {}; for (var k in pose) p0[k] = pose[k];
     p0.rootY = 0;
     var low0 = lowestFoot(view, p0); if (low0 < -1e8) low0 = bbox[3];
-    var sy = pose.squash || 1;
-    return { s: s, x: W * 0.5, y: H * 0.955 - s * sy * (low0 - bbox[3]) + (pose.rootY || 0) * s };
+
+    var M = solve(view, pose), hp = V.parts.head, top = null;
+    if (hp) {
+      var c = hp.crop, t = 1e9;
+      [[c[0], c[1]], [c[0] + c[2], c[1]], [c[0], c[1] + c[3]], [c[0] + c[2], c[1] + c[3]]].forEach(function (pt) {
+        var w = apply(M.head, pt[0], pt[1]);
+        if (w[1] < t) t = w[1];
+      });
+      top = t;
+    }
+    var ground = H * 0.955, margin = H * 0.05;
+    var fitY = function (scale) { return ground - scale * sy * (low0 - cy) + ry * scale; };
+
+    /* 头顶要出画时先整体缩小（跳跃才有腾空感，不会被硬压回去） */
+    if (top != null) {
+      var over = (ground + ry * s + s * sy * (top - cy)) - margin;
+      if (over > 0) {
+        var k = Math.max(0.72, Math.min(1, (margin - ground) / (s * (ry + sy * (top - cy)))));
+        s = Math.max((H * 0.45) / bh, Math.min(s * k, (W * 0.62) / bw));
+      }
+    }
+    var fit = { s: s, x: W * 0.5, y: fitY(s) };
+    if (top != null) {
+      var ts = fit.y + s * sy * (top - cy);
+      if (ts < margin) fit.y += margin - ts;   /* 缩到头了还出画，就把人往下推一点点 */
+    }
+    return fit;
   }
 
   /* ---------- 关节标记（皮偶的转轴位置，调试与演示用） ---------- */
