@@ -3969,6 +3969,7 @@ function wipeConfirm(){
 /* =====================================================================
 /* =====================================================================
 /* =====================================================================
+/* =====================================================================
 /* ===== fg_a.js ===== */
 /* =====================================================================
    fg_a.js — 二维皮影数据层（模型 / 预设 / 调色板）
@@ -4755,30 +4756,8 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
 
     /* 侧帘 / 长发：从太阳穴一路垂到胸口，并且要画在上衣之前，
        不然长发全被躯干挡住，正面看上去像短发（这是最容易露馅的地方） */
-    if (L.hair.len >= 0.28){
-      const endY = h*(0.06 + L.hair.len*1.02);
-      [-1,1].forEach(s=>{
-        const w0 = hs*0.30;
-        ctx.beginPath();
-        ctx.moveTo(s*hs*0.98, -h*0.56);                       /* 太阳穴起点 */
-        ctx.bezierCurveTo(s*hs*1.42, -h*0.20, s*hs*1.52, endY*0.55, s*hs*1.30, endY);
-        ctx.bezierCurveTo(s*hs*1.10, endY + h*0.04, s*hs*0.86, endY - h*0.02, s*hs*0.80, endY - h*0.16);
-        ctx.bezierCurveTo(s*hs*0.92, endY*0.50, s*hs*0.94, -h*0.18, s*hs*0.86, -h*0.50);
-        ctx.closePath();
-        both(ctx, c, k, 1.9);
-        /* 两缕发丝 + 一缕高光 */
-        ctx.strokeStyle = sc; ctx.lineWidth = 1.3/k;
-        ctx.beginPath();
-        ctx.moveTo(s*hs*1.10, -h*0.30);
-        ctx.bezierCurveTo(s*hs*1.28, endY*0.40, s*hs*1.20, endY*0.72, s*hs*1.10, endY - h*0.06);
-        ctx.stroke();
-        ctx.strokeStyle = FG.shade(c,.45); ctx.lineWidth = 1.6/k;
-        ctx.beginPath();
-        ctx.moveTo(s*hs*1.02, -h*0.34);
-        ctx.bezierCurveTo(s*hs*1.18, endY*0.38, s*hs*1.12, endY*0.68, s*hs*1.04, endY - h*0.10);
-        ctx.stroke();
-      });
-    } else if (kind === 'curtain' || kind === 'split'){
+    /* 侧帘（过肩长发）几何会自交成碎片，先撤掉，下一批按「分缕」重画 */
+    if (kind === 'curtain' || kind === 'split'){
       [-1,1].forEach(s=>{
         ctx.beginPath();
         ctx.moveTo(s*hs*1.02, -h*0.54);
