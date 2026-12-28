@@ -1189,7 +1189,15 @@ const Auth = {
 
       /* —— 玩家机（没有仓库令牌）：写进注册簿，立刻全设备可用，不用等审批 —— */
       if (!Reg.on()){
-        return { ok:false, msg:'云端还没开通自助注册通道（管理员第一次在管理台点一下就好）。先找管理员开一次，之后所有人自己注册。' };
+        /* 云端自助通道还没开通：这台设备先建档，再给一串"账号钥匙"，换设备时拿它登录 */
+        if (Acc.find(name)) return { ok:false, msg:'本机已经有「' + name + '」这个号了，换一个名字' };
+        const lr = Acc.register(name, pass, null);
+        if (!lr.ok) return { ok:false, msg: lr.msg };
+        Sess.set({ name, role:null, cloud:true, gh:true });
+        AccCache.touch(name, null);
+        const key = RegCode.make({ name, salt, hash });
+        RegCode.save({ name, code:key, at: now(), pending:true });
+        return { ok:true, key, name };
       }
       try {
         await Reg.write(t => {
@@ -1358,6 +1366,25 @@ const Auth = {
     const s = Sess.get();
     if (s && s.name === name) Sess.clear();
     return { ok:true };
+  },
+
+  /* 用账号钥匙在另一台设备上登录：钥匙里带盐和哈希，密码只在本机验 */
+  async importKey(code, pass){
+    const r = RegCode.parse(code);
+    if (!r.ok) return r;
+    const p = r.p;
+    if (!p.s || !p.h) return { ok:false, msg:'这把钥匙不完整' };
+    let h;
+    try { h = await Hash.derive(pass, p.s, p.i || 120000); } catch(e){ return { ok:false, msg:e.message }; }
+    if (h !== p.h) return { ok:false, msg:'密码和这把钥匙对不上' };
+    if (!Acc.find(p.n)){
+      const lr = Acc.register(p.n, pass, null);
+      if (!lr.ok) return { ok:false, msg: lr.msg };
+    }
+    Sess.set({ name:p.n, role:null, cloud:true, gh:true });
+    AccCache.touch(p.n, null);
+    RegCode.save({ name:p.n, code:code, at: now(), pending:true });
+    return { ok:true, name:p.n };
   }
 };
 
@@ -1483,8 +1510,9 @@ function viewAuth(){
         <div class="auth-msg" id="authMsg"></div>
         <button class="btn primary" type="submit" id="authBtn">登 录</button>
       </form>
-      <div style="margin-top:14px;text-align:center;font-size:12px">
-        <a id="useCard" style="color:#c9a35a;cursor:pointer">有管理员发的账号卡？点这里建档</a>
+      <div style="margin-top:14px;text-align:center;font-size:12px;line-height:2">
+        <a id="useKey" style="color:#c9a35a;cursor:pointer">在别的设备注册过？用账号钥匙登录</a><br>
+        <a id="useCard" style="color:#8b93a3;cursor:pointer">有管理员发的账号卡？点这里建档</a>
       </div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5d6576">
         <span id="cloudState">账号模式：<b style="color:${Auth.mode()==='local'?'#c9a35a':'#6fbf8b'}">${Auth.modeName()}</b></span>
@@ -2221,6 +2249,12 @@ function bind(view){
           if (pass !== pass2) { setMsg('两次密码不一样'); return; }
           const r = await Auth.register(name, pass);
           if (!r.ok) { setMsg(r.msg); return; }
+          if (r.key){
+            setMsg('注册成功', true);
+            openSelfKeyModal(r.key, r.name);
+            go('#/role');
+            return;
+          }
           setMsg('注册成功，账号已经在云端了', true);
           setTimeout(()=> go('#/role'), 260);
         } else {
@@ -2240,6 +2274,9 @@ function bind(view){
 
   const uc = document.getElementById('useCard');
   if (uc) uc.addEventListener('click', openClaimCard);
+
+  const uk = document.getElementById('useKey');
+  if (uk) uk.addEventListener('click', openKeyLogin);
 }
 
 function setMsg(t, ok){
@@ -2774,6 +2811,73 @@ function openCancelAccount(acc){
         } catch(e){
           msg.textContent = '注销失败：' + e.message;
           btn.disabled = false; btn.textContent = '确 认 注 销';
+        }
+      });
+    }
+  });
+}
+
+/* ---------- 账号钥匙：自己注册时生成，换设备时自己带走 ---------- */
+function openSelfKeyModal(code, name){
+  openModal({
+    title: '账 号 钥 匙 · ' + name,
+    body: `
+      <div class="warnbox">账号已经建在这台设备上，现在就能玩。要换台设备、换个浏览器继续用同一个号，把下面这串「账号钥匙」存好（记事本、微信收藏都行），到新设备上点「用账号钥匙登录」粘进去。</div>
+      <div class="secline">账 号 钥 匙</div>
+      <textarea id="skCode" class="mono" rows="4" readonly spellcheck="false">${esc(code)}</textarea>
+      <div class="note">钥匙里只有账号名、盐和密码哈希，没有密码本身；钥匙丢了就得重新注册，别外传。</div>`,
+    footer: `<button class="btn" id="skCopy" style="margin-right:auto">复 制 钥 匙</button>
+      <button class="btn primary" data-close>我 存 好 了</button>`,
+    onMount(mask){
+      const cp = async (text)=>{
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+          else {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); ta.remove();
+          }
+          toast('账号钥匙已复制');
+        } catch(e){
+          const box = mask.querySelector('#skCode');
+          if (box) box.select();
+          toast('复制被浏览器拦了，已帮你选中，按 Ctrl+C');
+        }
+      };
+      mask.querySelector('#skCopy').addEventListener('click', ()=> cp(code));
+    }
+  });
+}
+
+/* ---------- 用账号钥匙登录（换设备） ---------- */
+function openKeyLogin(){
+  openModal({
+    title: '用 账 号 钥 匙 登 录',
+    body: `
+      <div class="note" style="margin:0 0 12px">在别的设备上注册过？把那串 <code>RG1-…</code> 钥匙和密码填进来，这个浏览器就能用同一个号。</div>
+      <div class="field"><label>账号钥匙</label><textarea id="klCode" class="mono" rows="4" spellcheck="false" placeholder="RG1-……"></textarea></div>
+      <div class="field"><label>密码</label><input id="klPass" type="password" maxlength="24"></div>
+      <div id="klMsg" class="note" style="min-height:18px"></div>`,
+    footer: `<button class="btn" data-close>取 消</button><button class="btn primary" id="klOk">登 录</button>`,
+    onMount(mask){
+      const msg = mask.querySelector('#klMsg');
+      const btn = mask.querySelector('#klOk');
+      btn.addEventListener('click', async ()=>{
+        const code = (mask.querySelector('#klCode').value || '').trim();
+        const pass = mask.querySelector('#klPass').value || '';
+        if (!code) { msg.textContent = '先把钥匙粘进来'; return; }
+        if (!pass) { msg.textContent = '补上密码'; return; }
+        btn.disabled = true; btn.textContent = '验 钥 匙…';
+        try {
+          const r = await Auth.importKey(code, pass);
+          if (!r.ok){ msg.textContent = r.msg; btn.disabled = false; btn.textContent = '登 录'; return; }
+          try { mask.remove(); } catch(e){}
+          toast('已用钥匙登录：' + r.name);
+          go('#/role');
+          rerenderHere();
+        } catch(e){
+          msg.textContent = '登录失败：' + e.message;
+          btn.disabled = false; btn.textContent = '登 录';
         }
       });
     }
