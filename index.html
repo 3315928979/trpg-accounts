@@ -3970,6 +3970,8 @@ function wipeConfirm(){
 /* =====================================================================
 /* =====================================================================
 /* =====================================================================
+/* =====================================================================
+/* =====================================================================
 /* ===== fg_a.js ===== */
 /* =====================================================================
    fg_a.js — 二维皮影数据层（模型 / 预设 / 调色板）
@@ -6338,15 +6340,31 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     ctx.restore();
     if (rec.player && rec.player.playing) rec.t += dt * (rec.speed || 1);
   }
+  /* 播放循环：限 30fps + 后台标签页暂停 + 视口外的画布只走时间不重绘。
+     大厅/工坊同时挂 5~9 张画布时，这一步能把 CPU 占用砍掉一半以上。 */
+  let ACC = 0;
+  function inView(cv){
+    const r = cv.getBoundingClientRect();
+    const vh = window.innerHeight || 800, vw = window.innerWidth || 1200;
+    return r.bottom > -80 && r.top < vh + 80 && r.right > -80 && r.left < vw + 80;
+  }
   function loop(ts){
     const dt = Math.min(0.05, (ts - LAST)/1000 || 0.016);
     LAST = ts;
-    LIVE.forEach((rec, cv)=>{
-      if (!cv.isConnected){ LIVE.delete(cv); return; }
-      if (rec.player) rec.t = rec.player.t, rec.action = rec.player.id;
-      renderOne(cv, rec, dt);
-      if (rec.player) rec.player.t = rec.t;
-    });
+    if (!document.hidden){
+      ACC += dt;
+      if (ACC >= 0.033){
+        const step = Math.min(0.12, ACC);
+        ACC = 0;
+        LIVE.forEach((rec, cv)=>{
+          if (!cv.isConnected){ LIVE.delete(cv); return; }
+          if (rec.player) rec.t = rec.player.t, rec.action = rec.player.id;
+          if (inView(cv)) renderOne(cv, rec, step);
+          else if (rec.player) rec.t += step * (rec.speed || 1);   /* 看不见也把时间推进，滚回来不跳帧 */
+          if (rec.player) rec.player.t = rec.t;
+        });
+      }
+    }
     RAF = LIVE.size ? requestAnimationFrame(loop) : 0;
   }
   function bind(cv){
@@ -6887,6 +6905,17 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
   window.lk_mountIn = mountIn;
   window.lk_shopOpen = lk_shopOpen;
   window.FG_LIVE = LIVE;
+
+  /* ---- 主程序还在用的老全局（look_c 时代的遗留名字）----
+     LK_VIEWS：大厅/房间页要 map 出四个机位按钮；LK_LIVE：舞台切换视角时直接改 rec.view。
+     少了这两个全局，render('lobby') 会抛 ReferenceError，整页卡在上一屏。 */
+  window.LK_VIEWS = [
+    {id:'front', n:'正面'},
+    {id:'left',  n:'左半侧'},
+    {id:'right', n:'右半侧'},
+    {id:'back',  n:'背面'}
+  ];
+  window.LK_LIVE = LIVE;
 })();
 /* ---------- 形象模块对外入口 ---------- */
 function openLookShop(acc, cardId){
