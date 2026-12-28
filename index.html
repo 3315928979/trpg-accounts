@@ -4964,15 +4964,15 @@ function wipeConfirm(){
   /* 底边：按 kind 生成 (u,v) 点列，从左往右给出（画的时候会反向走） */
   function fringeEdge(kind, low, o){
     const out = [];
-    const n = o.tips == null ? 5 : o.tips;
+    const n = o.tips == null ? 4 : o.tips;
     if (kind === 'blunt'){
       /* 齐刘海：等距的尖 + 谷，最左最右各一个大尖 */
       for (let i = 0; i <= n; i++){
         const u = -1.02 + (0.94 + 1.02) * (i / n);
-        out.push([u, low - 0.075]);
+        out.push([u, low - 0.055]);
         if (i < n){
           const um = -1.02 + (0.94 + 1.02) * ((i + 0.5) / n);
-          out.push([um, low + 0.02 - Math.abs(um + 0.05) * 0.03]);
+          out.push([um, low + 0.012 - Math.abs(um + 0.05) * 0.02]);
         }
       }
       out[0] = [-1.02, low + 0.00];
@@ -5009,7 +5009,7 @@ function wipeConfirm(){
   /* 刘海：自己搭路径（顶部弧用曲线，底边尖端用折线，避免 Catmull 过冲） */
   function fringe(ctx, hw, hh, C, o){
     const kind = o.kind || 'blunt';
-    const low = (o.low == null ? -0.48 : o.low) - 0.03;
+    const low = (o.low == null ? -0.48 : o.low) - 0.09;
     const edge = fringeEdge(kind, low, o);
 
     ctx.save();
@@ -5068,7 +5068,7 @@ function wipeConfirm(){
      ------------------------------------------------------------------ */
   function lock(ctx, hw, hh, C, o){
     const len = o.len == null ? 0.10 : o.len;
-    const w = o.w == null ? 0.24 : o.w;
+    const w = o.w == null ? 0.17 : o.w;
     /* 从太阳穴（-1.0, -0.70）垂到 len，内侧 0.05 起 */
     const pts = [
       [-1.00, -0.72], [-0.96, -0.34], [-0.98, len*0.52], [-0.92, len],
