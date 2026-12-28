@@ -3241,7 +3241,7 @@ async function adminGhPanel(){
 
   body.innerHTML = `
     <div class="warnbox">${can
-      ? '这台电脑填了仓库写入令牌，能改账号表与卡库。自助注册的账号在「注册簿」里，随时可以一键并进仓库表。'
+      ? '这台设备能用页面自带的写入通道，账号表与卡库都能直接改；别人的注册也直接写仓库表，不用审批。'
       : '这台电脑没有仓库写入令牌，只能看不能改。'}</div>
     <div class="ghrepo mono">${esc(c.owner)}/${esc(c.repo)} · ${esc(c.path)} · ${esc(c.branch)}${r.stale ? ' · 用的是离线缓存' : ''}</div>
 
