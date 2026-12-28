@@ -674,6 +674,13 @@ const Hash = {
   }
 };
 
+/* 云端请求一律带超时：国内直连 raw.githubusercontent 经常挂在半路不动，不能无限等 */
+function cloudFetch(url, opt, ms){
+  const o = Object.assign({ cache:'no-store' }, opt || {});
+  try { o.signal = AbortSignal.timeout(ms || 8000); } catch(e){ /* 老浏览器不支持就退回无超时 */ }
+  return fetch(url, o);
+}
+
 /* ---------- GitHub 仓库当账号表 ---------- */
 const GH_KEY  = 'trpg.gh.v1';
 const GHC_KEY = 'trpg.ghCache.v1';
@@ -727,7 +734,20 @@ const Gh = {
   },
   cache(table){ Store.set(GHC_KEY, { table, at: now() }); },
 
-  /* 读：有令牌走 API（顺便拿 sha），没令牌先走 raw（不限速）再退 API */
+  /* 只试同源一次（站点托管在同一仓库时最快最稳），失败立刻抛 */
+  async readSame(){
+    const u = this.sameUrl();
+    if (!u) throw new Error('非站点环境');
+    const res = await cloudFetch(u + '?t=' + now(), { cache:'no-store' }, 6000);
+    if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+    if (!res.ok) throw new Error('同源 ' + res.status);
+    const text = await res.text();
+    const table = text.trim() ? JSON.parse(text) : this.blank();
+    this.cache(table);
+    return { table, sha:null, from:'same' };
+  },
+
+  /* 读：有令牌走 API（顺便拿 sha），没令牌先走同源再退 raw 再退 API */
   async read(){
     const c = this.cfg();
     if (!c.owner || !c.repo) throw new Error('还没填仓库');
@@ -736,7 +756,7 @@ const Gh = {
     const trySame = async ()=>{
       const u = this.sameUrl();
       if (!u) throw new Error('非站点环境');
-      const res = await fetch(u + '?t=' + now(), { cache:'no-store' });
+      const res = await cloudFetch(u + '?t=' + now(), { cache:'no-store' });
       if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
       if (!res.ok) throw new Error('同源 ' + res.status);
       const text = await res.text();
@@ -745,7 +765,7 @@ const Gh = {
       return { table, sha:null, from:'same' };
     };
     const tryRaw = async ()=>{
-      const res = await fetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' });
+      const res = await cloudFetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' }, 5000);
       if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
       if (!res.ok) throw new Error('raw ' + res.status);
       const text = await res.text();
@@ -754,7 +774,7 @@ const Gh = {
       return { table, sha:null };
     };
     const tryApi = async ()=>{
-      const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
+      const res = await cloudFetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
       if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
       if (!res.ok){
         const j = await res.json().catch(()=>({}));
@@ -780,7 +800,7 @@ const Gh = {
   /* 写：必须有 sha，所以先走 API 读 */
   async readApi(){
     const c = this.cfg();
-    const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
+    const res = await cloudFetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
     if (res.status === 404) return { table: this.blank(), sha:null };
     if (!res.ok){
       const j = await res.json().catch(()=>({}));
@@ -800,11 +820,11 @@ const Gh = {
     };
     if (sha) body.sha = sha;
 
-    const res = await fetch(this.apiUrl(), {
+    const res = await cloudFetch(this.apiUrl(), {
       method: 'PUT',
       headers: Object.assign(this.headers(), { 'Content-Type': 'application/json' }),
       body: JSON.stringify(body)
-    });
+    }, 15000);
     if (!res.ok){
       const j = await res.json().catch(()=>({}));
       const err = new Error((res.status === 409 || res.status === 422)
@@ -892,7 +912,7 @@ const GhC = {
   },
 
   async readRaw(){
-    const res = await fetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' });
+    const res = await cloudFetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' }, 5000);
     if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
     if (!res.ok) throw new Error('raw ' + res.status);
     const text = await res.text();
@@ -900,7 +920,7 @@ const GhC = {
   },
   async readSame(){
     if (!/^https?:$/.test(location.protocol)) throw new Error('非站点环境');
-    const res = await fetch(this.path() + '?t=' + now(), { cache:'no-store' });
+    const res = await cloudFetch(this.path() + '?t=' + now(), { cache:'no-store' }, 6000);
     if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
     if (!res.ok) throw new Error('同源 ' + res.status);
     const text = await res.text();
@@ -908,7 +928,7 @@ const GhC = {
   },
   async readApi(){
     const c = Gh.cfg();
-    const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: Gh.headers(), cache:'no-store' });
+    const res = await cloudFetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: Gh.headers(), cache:'no-store' });
     if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
     if (!res.ok){
       const j = await res.json().catch(()=>({}));
@@ -936,7 +956,7 @@ const GhC = {
       branch: c.branch
     };
     if (sha) body.sha = sha;
-    const res = await fetch(this.apiUrl(), {
+    const res = await cloudFetch(this.apiUrl(), {
       method: 'PUT',
       headers: Object.assign(Gh.headers(), { 'Content-Type': 'application/json' }),
       body: JSON.stringify(body)
@@ -997,9 +1017,10 @@ const Auth = {
       }
 
       /* —— 玩家端（没有令牌）：本机先建档，再出注册码，等主神入库 —— */
+      /* 名字查重只试一次同源读（快、稳），读不到就交给主神审批时再核 */
       let taken = false, reach = true;
       try {
-        const rr = await Gh.read();
+        const rr = await Gh.readSame();
         taken = (rr.table.accounts || []).some(a => a.name === name);
       } catch(e){ reach = false; }
       if (taken) return { ok:false, msg:'云端已经有「' + name + '」这个号了，换一个名字' };
@@ -1239,10 +1260,12 @@ function viewAuth(){
 
 /* 身份选择 */
 function viewRole(){
+  /* 自助注册的玩家端：主神只能由主神开号，这里只给轮回者 */
+  const onlyPlayer = Gh.on() && !Gh.canWrite();
   return `<div class="role-wrap">
     <h2>选 择 身 份</h2>
     <div class="role-grid">
-      <button class="role-card" data-role="主神">
+      <button class="role-card ${onlyPlayer ? 'dis' : ''}" data-role="主神" ${onlyPlayer ? 'disabled title="主神只能由主神开号"' : ''}>
         <div class="rk">M A S T E R</div>
         <div class="rn">主 神</div>
         <div class="rd">制定场景、投放轮回者的那一端。<br>可以生成多个角色，创建房间并写出场景描述，<br>唯一能点「开演」的人。</div>
@@ -1253,7 +1276,7 @@ function viewRole(){
         <div class="rd">手持人物卡进场的那一端。<br>用主神给的 4 位房码加入，<br>自己写 RP、自己投点，不能自行开房。</div>
       </button>
     </div>
-    <div style="font-size:12px;color:#5d6576">身份建档后不可更改（要换身份就换个账号）</div>
+    <div style="font-size:12px;color:#5d6576">${onlyPlayer ? '自助注册进来的是轮回者；要当主神让主神给你开号' : '身份建档后不可更改（要换身份就换个账号）'}</div>
   </div>`;
 }
 
@@ -1318,7 +1341,7 @@ function viewLobby(acc){
         <div class="panel">
           <h3>当前阶段 <span>F4 / 10</span></h3>
           <div class="note" style="margin:0">
-            已接通：注册 · 登录 · 身份分流 · 大厅版式 · 管理台 · 人物卡数据导入（0.7 模板）· 卡面增删 · 卡库上云 · 房间界面版式<br>
+            已接通：注册 · 登录 · 身份分流 · 自助注册与入库审批 · 大厅版式 · 管理台（账号/卡库/房间总览）· 人物卡数据导入（0.7 模板）· 卡面增删 · 卡库上云 · 房间界面版式<br>
             待接通：形象帧管线（F5-b）· 跨设备联机（G3）· 战斗演出（G1 G2）· 场景生成（G4）
           </div>
         </div>
