@@ -1,8 +1,75 @@
 {
   "v": 1,
-  "updated": 1798428542870,
+  "updated": 1798436062415,
   "cards": {
-    "冥空信": [],
+    "冥空信": [
+      {
+        "id": "t1",
+        "name": "测试角色",
+        "camp": "轮回者",
+        "hp": "20/20",
+        "pow": "30",
+        "tags": [
+          "短兵"
+        ],
+        "ex": "",
+        "src": "",
+        "at": 1798436061286,
+        "data": {
+          "attrs": [
+            {
+              "name": "力",
+              "cur": 6,
+              "init": 6,
+              "cap": 9
+            },
+            {
+              "name": "敏",
+              "cur": 7,
+              "init": 7,
+              "cap": 9
+            }
+          ],
+          "talents": {},
+          "player": "冥空信",
+          "age": "22",
+          "body": "std",
+          "sex": "男",
+          "identity": "剑士",
+          "world": "",
+          "background": "",
+          "points": "0",
+          "skills": [],
+          "equips": [],
+          "warLog": [],
+          "branches": [],
+          "hasImage": false
+        },
+        "look": {
+          "v": 1,
+          "model": "youth_f",
+          "body": "std",
+          "face": "long",
+          "skin": "pale",
+          "hair": "short_mess",
+          "hairColor": "silver",
+          "eye": "cat",
+          "eyeColor": "red",
+          "brow": "sword",
+          "mouth": "line",
+          "top": "shirt",
+          "topColor": "black",
+          "topColor2": "cream",
+          "bottom": "jeans",
+          "bottomColor": "navy",
+          "shoe": "boots",
+          "shoeColor": "char",
+          "prop": "axe",
+          "propColor": "iron",
+          "idle": "atk_vslash"
+        }
+      }
+    ],
     "17350050032": []
   },
   "gone": {
