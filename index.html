@@ -1703,7 +1703,7 @@ function viewLobby(acc){
       <div class="logo">无限<i>·</i>战斗演出台 <i class="badge grey" style="margin-left:8px">F5 卡面 · 数据</i><i class="badge ${Gh.writable() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
       ${sw}
       <div class="topright">
-        <span class="who">账号 <b>${esc(acc.name)}</b> <i class="badge">${esc(acc.role)}</i>${canAdmin ? ' <i class="badge">管理员</i>' : ''}</span>
+        <span class="who">账号 <b>${esc(acc.name)}</b> ${acc.role ? `<i class="badge">${esc(acc.role)}</i>` : ''}${canAdmin ? ' <i class="badge">管理员</i>' : ''}</span>
         <button class="btn" data-act="manage" ${canAdmin ? '' : 'style="display:none"'}>管理台</button>
         <button class="btn primary" data-act="gen">${isMaster ? '生成角色' : '导入角色卡'}</button>
         <button class="btn" data-act="cancel">注销</button>
@@ -2277,7 +2277,7 @@ function infoCardHtml(ch, acc){
   if (!ch){
     return `<div class="info-card">
       <div class="ic-name">还没有角色</div>
-      <div class="ic-camp">${esc(acc.role)}　·　<span class="dim">${cloudBadge()}</span></div>
+      <div class="ic-camp">${esc(acc.role || (acc.admin ? '管理员' : '轮回者'))}　·　<span class="dim">${cloudBadge()}</span></div>
       <div class="note" style="margin:10px 0 12px">上传一张无限人物卡（.xlsx），六维、天赋、兑换、战历会读进这里。</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn primary" data-act="gen">导入角色卡</button>
@@ -2587,7 +2587,8 @@ document.addEventListener('click', async ev=>{
     return;
   }
   if (act === 'lookidle'){
-    const ch = getChars(acc.name).find(c => c.id === (a.dataset.id || activeId(acc.name)));
+    const list = getChars(acc.name);
+    const ch = list.find(c => c.id === (a.dataset.id || activeId(acc.name))) || list[0];
     if (ch) lk_cycleIdle(acc, ch); else toast('先选一个角色');
     return;
   }
@@ -5862,7 +5863,7 @@ function lk_modelFromCard(ch){
   const sex = String(d.sex || '');
   const ageRaw = String(d.age || '');
   const age = parseInt(ageRaw.replace(/[^\d]/g, ''), 10);
-  const fem = /女|雌|姬|她|娘/.test(sex) || /女/.test(String(ch.name || ''));
+  const fem = /女|雌|姬|她|娘/.test(sex) || /女/.test(String((ch && ch.name) || ''));
   let id;
   if (!isNaN(age)){
     if (age <= 6) id = 'toddler';
@@ -6280,6 +6281,7 @@ function lk_matchAction(text){
 /* ---------- 卡上的形象读写 ---------- */
 function lk_lookOf(ch){
   const base = lk_defaultLook(ch);
+  base.idle = base.idle || (ch && ch.look && ch.look.idle) || 'idle_stand';
   if (!ch || !ch.look) return base;
   return Object.assign(base, ch.look);
 }
@@ -6504,8 +6506,9 @@ function lk_shopOpen(acc, cardId){
   LK_SHOP_CARD = ch;
   LK_DRAFT = JSON.parse(JSON.stringify(lk_lookOf(ch)));
   LK_SHOP_TAB = 'model';
-  LK_SHOP_ACT = LK_DRAFT.idle || 'idle_stand';
-  LK_SHOP_IDLE = LK_DRAFT.idle || 'idle_stand';
+  if (!lk_isIdleAct(LK_DRAFT.idle)) LK_DRAFT.idle = 'idle_stand';
+  LK_SHOP_ACT = LK_DRAFT.idle;
+  LK_SHOP_IDLE = LK_DRAFT.idle;
   LK_OPTS.paused = false;
 
   const wrap = document.createElement('div');
@@ -6547,7 +6550,7 @@ function lk_shopOpen(acc, cardId){
 
     if (a === 'close'){ lk_shopClose(); return; }
     if (a === 'save'){
-      if (!lk_isIdleAct(LK_DRAFT.idle)) LK_DRAFT.idle = LK_SHOP_IDLE || 'idle_stand';
+      if (!lk_isIdleAct(LK_DRAFT.idle)) LK_DRAFT.idle = LK_SHOP_IDLE;
       if (lk_saveToCard(acc, cardId, LK_DRAFT)){
         toast('形象已存到这张卡上，云端也跟着更新');
         lk_shopClose();
@@ -6682,7 +6685,7 @@ async function lk_useImage(wrap, url){
 function lk_cycleIdle(acc, ch){
   const look = lk_lookOf(ch);
   const i = LK_ACT_IDLE.indexOf(look.idle || 'idle_stand');
-  look.idle = LK_ACT_IDLE[(i + 1) % LK_ACT_IDLE.length];
+  look.idle = LK_ACT_IDLE[((i < 0 ? 0 : i) + 1) % LK_ACT_IDLE.length];
   lk_saveToCard(acc, ch.id, look);
   lk_refreshAll();
   rerenderHere();
