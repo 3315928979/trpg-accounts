@@ -4991,10 +4991,10 @@ function lk_drawSkirt(ctx, P, J, rig, SC, lw, bot, botC, viewId){
   if (bot.kind !== 'skirt') return;
   const pl = P(J.pelvis), l = P(J.hipL), r = P(J.hipR);
   const cx = (l[0] + r[0]) / 2;
-  const wT = (r[0] - l[0])*0.5 + .036*SC;
-  const yT = pl[1] - SC*.026;
-  const yB = pl[1] - SC*(rig.thigh*0.82);
-  const wB = wT*1.42;
+  const wT = Math.abs(r[0] - l[0])*0.5 + .046*SC;
+  const yT = pl[1] - SC*.012;
+  const yB = pl[1] + SC*(rig.thigh*(bot.len ? 1.85 : 0.92));
+  const wB = wT*(bot.len ? 1.95 : 1.66);
   const col = botC, sh = LK_sh(col, .22);
   const pts = [
     [cx-wT, yT], [cx+wT, yT],
@@ -5313,7 +5313,7 @@ function lk_drawTop(ctx, P, rig, J, SC, lw, top, topC, topS, skinC, viewId){
   if (kind === 'dress' || kind === 'gown' || longTop){
     const wTop = rig.hipW*SC*.52;
     const yT = pel[1] + SC*.006;
-    const yB = pel[1] - (longTop ? drop*SC*.96 : rig.torso*SC*.58);
+    const yB = pel[1] + (longTop ? drop*SC*.96 : rig.torso*SC*.58);
     const wB = wTop*(kind === 'gown' ? 1.95 : 1.48);
     const sp = [[pel[0]-wTop, yT], [pel[0]-wB, yB], [pel[0]-wB*.36, yB+SC*.014],
                 [pel[0]+wB*.36, yB+SC*.014], [pel[0]+wB, yB], [pel[0]+wTop, yT]];
@@ -5773,7 +5773,7 @@ function lk_draw(ctx, W, H, look, viewId, pose, opts){
   /* 裤腰先铺一层（在腿后面，正面只用来填掉胯下那条缝） */
   add((g.pelvis[2] + g.hipL[2])/2 - 0.012, () => lk_drawHips(ctx, P, J, rig, SC, lw, bot, botC, viewId), 'hips');
   /* 裙（在腿之前，裙摆压住大腿根） */
-  add((g.pelvis[2] + g.hipL[2])/2 - 0.010, () => lk_drawSkirt(ctx, P, J, rig, SC, lw, bot, botC, viewId), 'skirt');
+  add((g.pelvis[2] + g.hipL[2])/2 + 0.030, () => lk_drawSkirt(ctx, P, J, rig, SC, lw, bot, botC, viewId), 'skirt');
 
   /* 腿 */
   [['L', J.hipL, J.knL, J.anL, J.toL], ['R', J.hipR, J.knR, J.anR, J.toR]].forEach(([s,hip,kn,an,to]) => {
