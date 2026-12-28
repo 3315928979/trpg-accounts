@@ -1262,7 +1262,7 @@ const Auth = {
         const goneReg = regTable && regTable.gone && regTable.gone[name];
         const goneRepo = ((table && table.accounts) || []).find(x => x && x.name === name && x.gone);
         if (goneReg || goneRepo) return { ok:false, msg:'「' + name + '」这个号已经注销了，直接重新注册就能再用这个名字' };
-        return { ok:false, msg: '账号表里没有「' + name + '」，点注册自己开一个' };
+        return { ok:false, msg: '账号表里没有「' + name + '」，请先自行注册' };
       }
       let hash;
       try { hash = await Hash.derive(pass, a.salt, a.iter || 120000); }
