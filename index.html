@@ -1488,7 +1488,7 @@ function viewAuth(){
       </div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5d6576">
         <span id="cloudState">账号模式：<b style="color:${Auth.mode()==='local'?'#c9a35a':'#6fbf8b'}">${Auth.modeName()}</b></span>
-        <a id="cloudCfg" style="color:#c9a35a;cursor:pointer">账号存哪</a>
+        <a id="cloudCfg" style="color:#c9a35a;cursor:pointer">账户连接端</a>
       </div>
     </div>
   </div>`;
@@ -2201,9 +2201,6 @@ function bind(view){
         document.getElementById('pass2Wrap').style.display = tab==='reg' ? '' : 'none';
         document.getElementById('authBtn').textContent = tab==='reg' ? '注 册' : '登 录';
         setMsg('');
-        if (tab==='reg' && Auth.mode()==='gh' && !Gh.canWrite()){
-          setMsg('云端账号自己注册，注册完立刻生效：换台设备、换个浏览器，用同一组账号密码就能登录。');
-        }
         form.reset();
       });
     });
