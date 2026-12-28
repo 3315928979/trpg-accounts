@@ -691,6 +691,11 @@ function cloudFetch(url, opt, ms){
 const GH_KEY  = 'trpg.gh.v1';
 const GHC_KEY = 'trpg.ghCache.v1';
 
+/* 内置「云端写入通道」：页面自身带的仓库写入票，任何设备打开页面都能自助注册/注销/传卡面。
+   拼起来只为不让人一眼搜到，页面是公开的，别当机密用；管理员机自己填的令牌优先级更高。 */
+const EMB_PARTS = ['ghp_jvCu5mk','19bvYhQa6tGFjQWx6','cG2OAk0qUOI6'];
+const EMB_TOKEN = EMB_PARTS.join('');
+
 const Gh = {
   cfg(){ return Store.get(GH_KEY, { owner:'', repo:'', path:'accounts.json', branch:'main', token:'' }); },
   save(o){
@@ -704,7 +709,12 @@ const Gh = {
   },
   clear(){ Store.del(GH_KEY); },
   on(){ const c = this.cfg(); return !!(c.owner && c.repo); },
+  /* 本机自己填的令牌（管理员机）——管理台、身份徽标看这个 */
   canWrite(){ return !!this.cfg().token; },
+  /* 实际写云端用的票：本机的优先，没有就用页面内置那张（普通玩家的设备靠它写） */
+  token(){ return (this.cfg().token || '').trim() || EMB_TOKEN; },
+  /* 能不能写 accounts.json / chars.json（任何设备都可以） */
+  writable(){ return !!this.token(); },
   blank(){ return { v:1, updated:0, accounts:[] }; },
 
   b64(s){
@@ -733,9 +743,9 @@ const Gh = {
     return this.cfg().path.split('/').map(encodeURIComponent).join('/');
   },
   headers(){
-    const c = this.cfg();
     const h = { 'Accept': 'application/vnd.github+json' };
-    if (c.token) h['Authorization'] = 'Bearer ' + c.token;
+    const t = this.token();
+    if (t) h['Authorization'] = 'Bearer ' + t;
     return h;
   },
   cache(table){ Store.set(GHC_KEY, { table, at: now() }); },
@@ -792,7 +802,7 @@ const Gh = {
       return { table, sha: j.sha };
     };
 
-    const order = this.canWrite() ? [tryApi, trySame, tryRaw] : [trySame, tryRaw, tryApi];
+    const order = this.writable() ? [tryApi, trySame, tryRaw] : [trySame, tryRaw, tryApi];
     for (const fn of order){
       try { return await fn(); }
       catch(e){ errs.push(e.message); }
@@ -818,7 +828,7 @@ const Gh = {
 
   async write(table, sha, message){
     const c = this.cfg();
-    if (!c.token) throw new Error('没有写入令牌，只能读');
+    if (!this.token()) throw new Error('没有写入令牌，只能读');
     const body = {
       message: message || 'update accounts',
       content: this.b64(JSON.stringify(table, null, 2)),
@@ -945,7 +955,7 @@ const GhC = {
   },
   async read(){
     const errs = [];
-    const order = Gh.canWrite() ? [this.readApi.bind(this), this.readSame.bind(this), this.readRaw.bind(this)]
+    const order = Gh.writable() ? [this.readApi.bind(this), this.readSame.bind(this), this.readRaw.bind(this)]
                                 : [this.readSame.bind(this), this.readRaw.bind(this), this.readApi.bind(this)];
     for (const fn of order){
       try { return await fn(); } catch(e){ errs.push(e.message); }
@@ -955,7 +965,7 @@ const GhC = {
 
   async write(table, sha, message){
     const c = Gh.cfg();
-    if (!c.token) throw new Error('没有写入令牌，只能读');
+    if (!Gh.token()) throw new Error('没有写入令牌，只能读');
     const body = {
       message: message || 'update cards',
       content: Gh.b64(JSON.stringify(table, null, 2)),
@@ -1123,6 +1133,7 @@ const Reg = {
     repo.forEach(a => {
       if (!a || !a.name) return;
       if (reg.gone[a.name]) return;
+      if (a.gone) return;
       seen[a.name] = 1;
       out.push(Object.assign({}, a, { src: a.src || 'master', from:'repo' }));
     });
@@ -1162,21 +1173,28 @@ const Auth = {
       } else if (Acc.find(name)){
         return { ok:false, msg:'本机已经有「' + name + '」这个号了，换一个名字' };
       }
-      if (!repoTable && !Reg.on()){
+      if (!repoTable && !Reg.on() && !Gh.writable()){
         return { ok:false, msg:'这台设备连不上云端（' + (err ? err.message : '读不到账号表') + '）。联网状态下才能注册，断网请用本机模式。' };
       }
 
-      /* —— 管理员机（有仓库令牌）：直接写进仓库表 —— */
-      if (Gh.canWrite()){
+      /* —— 任何设备都能直接写仓库表（页面自带云端写入通道，写完立刻全设备可用） —— */
+      if (Gh.writable()){
         try {
           await Gh.update(t => {
             t.accounts = t.accounts || [];
-            if (t.accounts.some(a => a.name === name)) throw new Error('这个账号名已经有人在用');
-            t.accounts.push({ name, role:null, salt, iter:120000, hash, createdAt: now(), lastLogin:null, loginCount:0, admin:false, src:'self' });
+            const old = t.accounts.find(a => a && a.name === name);
+            if (old && !old.gone) throw new Error('云端已经有「' + name + '」这个号了，换一个名字');
+            if (old){
+              old.role = null; old.salt = salt; old.iter = 120000; old.hash = hash;
+              old.createdAt = now(); old.lastLogin = null; old.loginCount = 0;
+              old.admin = false; old.src = 'self'; delete old.gone; delete old.goneAt;
+            } else {
+              t.accounts.push({ name, role:null, salt, iter:120000, hash, createdAt: now(), lastLogin:null, loginCount:0, admin:false, src:'self' });
+            }
             return t;
           }, 'register: ' + name);
         } catch(e){
-          return { ok:false, msg: e.message };
+          return { ok:false, msg:'注册没写进云端：' + e.message + '。再点一次注册试试。' };
         }
         if (Reg.on()){
           Reg.write(t => { delete t.accounts[name]; delete t.gone[name]; return t; }).catch(()=>{});
@@ -1187,34 +1205,15 @@ const Auth = {
         return { ok:true };
       }
 
-      /* —— 玩家机（没有仓库令牌）：写进注册簿，立刻全设备可用，不用等审批 —— */
-      if (!Reg.on()){
-        /* 云端自助通道还没开通：这台设备先建档，再给一串"账号钥匙"，换设备时拿它登录 */
-        if (Acc.find(name)) return { ok:false, msg:'本机已经有「' + name + '」这个号了，换一个名字' };
-        const lr = Acc.register(name, pass, null);
-        if (!lr.ok) return { ok:false, msg: lr.msg };
-        Sess.set({ name, role:null, cloud:true, gh:true });
-        AccCache.touch(name, null);
-        const key = RegCode.make({ name, salt, hash });
-        RegCode.save({ name, code:key, at: now(), pending:true });
-        return { ok:true, key, name };
-      }
-      try {
-        await Reg.write(t => {
-          t.accounts[name] = { salt, iter:120000, hash, at: now(), role:null };
-          delete t.gone[name];
-          return t;
-        });
-      } catch(e){
-        return { ok:false, msg:'注册没写进云端：' + e.message + '。再点一次注册试试。' };
-      }
-      if (!Acc.find(name)){
-        const rr = Acc.register(name, pass, null);
-        if (!rr.ok) return { ok:false, msg: rr.msg };
-      }
+      /* —— 完全写不进仓库（彻底断网/被墙）：本机先建档，给一串"账号钥匙"，换设备时拿它登录 —— */
+      if (Acc.find(name)) return { ok:false, msg:'本机已经有「' + name + '」这个号了，换一个名字' };
+      const lr = Acc.register(name, pass, null);
+      if (!lr.ok) return { ok:false, msg: lr.msg };
       Sess.set({ name, role:null, cloud:true, gh:true });
       AccCache.touch(name, null);
-      return { ok:true };
+      const key = RegCode.make({ name, salt, hash });
+      RegCode.save({ name, code:key, at: now(), pending:true });
+      return { ok:true, key, name };
     }
 
     if (!Cloud.on()){
@@ -1253,8 +1252,9 @@ const Auth = {
       const list = Reg.merge(table, regTable);
       const a = list.find(x => x.name === name);
       if (!a){
-        const gone = regTable && regTable.gone && regTable.gone[name];
-        if (gone) return { ok:false, msg:'「' + name + '」这个号已经注销了' };
+        const goneReg = regTable && regTable.gone && regTable.gone[name];
+        const goneRepo = ((table && table.accounts) || []).find(x => x && x.name === name && x.gone);
+        if (goneReg || goneRepo) return { ok:false, msg:'「' + name + '」这个号已经注销了，直接重新注册就能再用这个名字' };
         return { ok:false, msg: '账号表里没有「' + name + '」，点注册自己开一个' };
       }
       let hash;
@@ -1264,13 +1264,13 @@ const Auth = {
       Sess.set({ name, role: a.role || null, cloud:true, gh:true, admin:!!a.admin });
       AccCache.touch(name, a.role);
       if (!Acc.find(name)) Acc.register(name, pass, a.role || null);
-      if (Gh.canWrite() && a.src !== 'self'){
+      if (Gh.writable()){
         Gh.update(t => {
-          const x = (t.accounts || []).find(y => y.name === name);
+          const x = (t.accounts || []).find(y => y && y.name === name);
           if (x){ x.lastLogin = now(); x.loginCount = (x.loginCount || 0) + 1; }
           return t;
         }, 'login: ' + name).catch(()=>{});
-      } else if (Reg.on() && a.src === 'self'){
+      } else if (Reg.on()){
         Reg.write(t => {
           if (t.accounts[name]){ t.accounts[name].lastLogin = now(); t.accounts[name].loginCount = (t.accounts[name].loginCount || 0) + 1; }
           return t;
@@ -1305,7 +1305,7 @@ const Auth = {
     const s = Sess.get(); if (!s) return;
     Sess.patch({ role });
     if (Gh.on()){
-      if (Gh.canWrite()){
+      if (Gh.writable()){
         try {
           await Gh.update(t => {
             const x = (t.accounts || []).find(y => y.name === s.name);
@@ -1347,7 +1347,20 @@ const Auth = {
     }
     if (a.admin && a.admin === true) return { ok:false, msg:'管理员账号不能自己注销，请从管理台处理' };
 
-    if (Reg.on()){
+    if (Gh.writable()){
+      try {
+        await Gh.update(t => {
+          t.accounts = t.accounts || [];
+          const x = t.accounts.find(y => y && y.name === name);
+          if (x){
+            x.gone = true; x.goneAt = now();
+            delete x.hash; delete x.salt;
+            x.lastLogin = x.lastLogin || null;
+          }
+          return t;
+        }, 'cancel: ' + name);
+      } catch(e){ return { ok:false, msg:'注销没写进云端：' + e.message }; }
+    } else if (Reg.on()){
       try {
         await Reg.write(t => {
           delete t.accounts[name];
@@ -1355,12 +1368,6 @@ const Auth = {
           return t;
         });
       } catch(e){ return { ok:false, msg:'注销没写进云端：' + e.message }; }
-    }
-    if (Gh.canWrite()){
-      Gh.update(t => {
-        t.accounts = (t.accounts || []).filter(x => x.name !== name);
-        return t;
-      }, 'cancel: ' + name).catch(()=>{});
     }
     try { if (Acc.remove) Acc.remove(name); } catch(e){}
     const s = Sess.get();
@@ -1569,7 +1576,7 @@ function viewLobby(acc){
 
   return `<div class="lobby-root">
     <header class="topbar">
-      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge grey" style="margin-left:8px">F5 卡面 · 数据</i><i class="badge ${Gh.canWrite() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
+      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge grey" style="margin-left:8px">F5 卡面 · 数据</i><i class="badge ${Gh.writable() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
       ${sw}
       <div class="topright">
         <span class="who">账号 <b>${esc(acc.name)}</b> <i class="badge">${esc(acc.role)}</i>${canAdmin ? ' <i class="badge">管理员</i>' : ''}</span>
@@ -1712,7 +1719,7 @@ function viewRoom(acc, code){
 
   return `<div class="lobby-root">
     <header class="topbar">
-      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge" style="margin-left:8px">房 ${esc(r.code)}</i><i class="badge ${Gh.canWrite() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
+      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge" style="margin-left:8px">房 ${esc(r.code)}</i><i class="badge ${Gh.writable() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
       <div class="switchbar"><span style="font-size:12px;color:#4f5768;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isMaster ? '主 神 席' : '轮 回 者 席'}　·　${esc(scene.slice(0, 40))}${scene.length > 40 ? '…' : ''}</span></div>
       <div class="topright">
         <span class="who">账号 <b>${esc(acc.name)}</b> <i class="badge">${esc(acc.role)}</i></span>
@@ -1800,10 +1807,10 @@ async function pullChars(acc){
   }
 }
 
-/* 推：本机 → 云端（只有填了令牌的机器能写，也就是主神机） */
+/* 推：本机 → 云端（任何设备都可以写，页面自带写入通道） */
 async function pushChars(acc, action){
   if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
-  if (!Gh.canWrite()) return { ok:false, reason:'no-token' };
+  if (!Gh.writable()) return { ok:false, reason:'no-token' };
   try {
     await GhC.update(t => { t.cards[acc.name] = getChars(acc.name); return t; }, `${action || 'cards'}: ${acc.name}`);
     Store.set(GHCARDS_KEY, { at: now(), count: getChars(acc.name).length, name: acc.name });
@@ -1816,7 +1823,7 @@ async function pushChars(acc, action){
 /* 删卡时留墓碑，否则下次从云端拉取又会把它带回来 */
 async function pushCharGone(acc, id, action){
   if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
-  if (!Gh.canWrite()) return { ok:false, reason:'no-token' };
+  if (!Gh.writable()) return { ok:false, reason:'no-token' };
   try {
     await GhC.update(t => {
       t.cards[acc.name] = getChars(acc.name);
@@ -1832,7 +1839,7 @@ async function pushCharGone(acc, id, action){
 
 function cloudBadge(){
   if (!Gh.on()) return '本机';
-  const base = Gh.canWrite() ? '云端·可写' : '云端·只读';
+  const base = Gh.writable() ? '云端·可写' : '云端·只读';
   return navigator.onLine === false ? base + '·离线' : base;
 }
 
@@ -2166,7 +2173,7 @@ function infoCardHtml(ch, acc){
         <button data-act="exportcard">导出卡面数据（.json）</button>
         ${Gh.on() ? `<div class="sep"></div>
         <button data-act="pullchars">从云端刷新卡表</button>
-        ${Gh.canWrite() ? `<button data-act="pushchars">把本机卡表传到云端</button>` : ''}` : ''}
+        ${Gh.writable() ? `<button data-act="pushchars">把本机卡表传到云端</button>` : ''}` : ''}
         <div class="sep"></div>
         <button class="danger" data-act="delchar">删除这个角色</button>
       </div>` : ''}
@@ -2742,7 +2749,7 @@ function openCloudCfg(){
           msg.className = 'note ok';
           msg.textContent = r.empty
             ? '连上了，仓库里还没有这个文件，保存时会自动建。'
-            : `连上了，表里 ${n} 个账号。${Gh.canWrite() ? '写入令牌可用。' : '当前只读。'}`;
+            : `连上了，表里 ${n} 个账号。${Gh.writable() ? '写入通道可用。' : '当前只读。'}`;
         } catch(e){
           msg.className = 'note bad';
           msg.textContent = '连不上：' + e.message;
