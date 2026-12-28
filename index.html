@@ -1,0 +1,2987 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无限 · 战斗演出台</title>
+<style>
+:root{
+  --bg:#0a0c11;
+  --bg2:#12151d;
+  --line:#242a36;
+  --line2:#333b4a;
+  --txt:#e6e4e0;
+  --dim:#8b93a3;
+  --red:#c8102e;
+  --red2:#8f0b21;
+  --gold:#c9a35a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:
+    radial-gradient(1200px 700px at 22% 12%, #1a1f2b 0%, transparent 60%),
+    radial-gradient(900px 600px at 88% 90%, #1b1220 0%, transparent 62%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;opacity:.5;
+}
+#app{height:100%}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+
+/* ---------- 通用按钮 ---------- */
+.btn{
+  border:1px solid var(--line2);background:#171b24;color:#cfd4de;
+  padding:9px 16px;border-radius:6px;font-size:13px;letter-spacing:.5px;
+  transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:#1e2431;border-color:#4a5568;color:#fff}
+.btn.primary{
+  background:linear-gradient(180deg,#d21b36,#8f0b21);border-color:#e0324d;color:#fff;
+  box-shadow:0 0 0 1px rgba(200,16,46,.25),0 6px 18px -8px rgba(200,16,46,.8);
+}
+.btn.primary:hover{background:linear-gradient(180deg,#e52a45,#a10f27)}
+.btn.lg{padding:13px 46px;font-size:15px;letter-spacing:4px}
+.btn.dis{opacity:.4;cursor:not-allowed}
+.btn.dis:hover{background:#171b24;border-color:var(--line2);color:#cfd4de}
+.badge{
+  font-style:normal;font-size:11px;padding:2px 7px;border-radius:3px;
+  border:1px solid rgba(201,163,90,.45);color:var(--gold);background:rgba(201,163,90,.08);
+  letter-spacing:1px;vertical-align:middle;
+}
+.badge.grey{border-color:var(--line2);color:var(--dim);background:transparent}
+.chip{
+  display:inline-block;font-size:11px;padding:3px 7px;border-radius:3px;
+  background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.35);color:#e08396;margin:0 6px 6px 0;
+}
+
+/* ---------- 启动页 ---------- */
+.boot{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  position:relative;
+}
+.boot::after{
+  content:"";position:absolute;width:min(60vw,760px);height:min(60vw,760px);border-radius:50%;
+  background:radial-gradient(circle,rgba(200,16,46,.16),transparent 62%);filter:blur(10px);z-index:-1;
+  top:6%;
+}
+.boot-title{
+  font-size:clamp(30px,4.6vw,58px);font-weight:800;letter-spacing:.14em;
+  color:#f2efe9;text-shadow:0 0 26px rgba(200,16,46,.45),0 2px 0 #000;
+  user-select:none;
+}
+.boot-title span{color:var(--red);margin:0 2px}
+.boot-sub{font-size:13px;letter-spacing:.42em;color:var(--dim);margin-top:-8px}
+.boot-foot{position:absolute;bottom:26px;font-size:12px;color:#5d6576;letter-spacing:.1em}
+
+/* ---------- 登录 ---------- */
+.auth-wrap{height:100%;display:grid;place-items:center}
+.auth-card{
+  width:392px;background:linear-gradient(180deg,#141822,#0e1116);
+  border:1px solid var(--line);border-radius:12px;padding:26px 26px 22px;
+  box-shadow:0 30px 70px -30px #000,inset 0 1px 0 rgba(255,255,255,.05);
+}
+.auth-card h1{margin:0 0 4px;font-size:19px;letter-spacing:.16em}
+.auth-card .sub{font-size:12px;color:var(--dim);margin-bottom:20px;letter-spacing:.06em}
+.tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tabs button{
+  flex:1;background:none;border:none;color:var(--dim);padding:9px 0 11px;font-size:14px;
+  border-bottom:2px solid transparent;transition:.15s;letter-spacing:.1em;
+}
+.tabs button.on{color:#fff;border-bottom-color:var(--red)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.08em}
+.field input{
+  width:100%;background:#0b0e14;border:1px solid var(--line2);border-radius:6px;
+  padding:11px 12px;color:#fff;font-size:14px;outline:none;transition:.15s;
+}
+.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.12)}
+.field input[type=file]{padding:8px 10px;font-size:12px;color:#9aa3b4;cursor:pointer}
+.field input[type=file]::file-selector-button{
+  background:#1b2029;border:1px solid #2c3341;color:#d9dde5;border-radius:5px;
+  padding:6px 12px;margin-right:10px;font-size:12px;cursor:pointer;
+}
+.note.ok{color:#6fbf8b}
+.note.bad{color:#e08396}
+.auth-msg{min-height:18px;font-size:12px;color:#e08396;margin:2px 0 12px}
+.auth-msg.ok{color:#6fbf8b}
+.auth-card .btn.primary{width:100%;padding:12px}
+
+/* ---------- 身份选择 ---------- */
+.role-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.role-wrap h2{margin:0;font-size:20px;letter-spacing:.2em;color:#e9e6e0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:min(780px,90vw)}
+.role-card{
+  text-align:left;background:linear-gradient(180deg,#141822,#0d1015);
+  border:1px solid var(--line);border-radius:12px;padding:26px;color:var(--txt);
+  transition:.18s;position:relative;overflow:hidden;
+}
+.role-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(200,16,46,.9)}
+.role-card .rk{font-size:12px;letter-spacing:.3em;color:var(--red);margin-bottom:10px}
+.role-card .rn{font-size:26px;font-weight:800;letter-spacing:.12em;margin-bottom:12px}
+.role-card .rd{font-size:13px;color:var(--dim);line-height:1.85}
+.role-card::after{
+  content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:50%;
+  border:1px solid rgba(200,16,46,.25);
+}
+
+/* ---------- 大厅 ---------- */
+.lobby-root{height:100%;display:grid;grid-template-rows:56px 1fr}
+.topbar{
+  display:flex;align-items:center;gap:16px;padding:0 18px;
+  border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(18,22,30,.96),rgba(10,12,17,.96));
+}
+.logo{font-size:14px;font-weight:700;letter-spacing:.18em;white-space:nowrap}
+.logo i{color:var(--red);font-style:normal}
+.switchbar{display:flex;gap:6px;overflow-x:auto;flex:1;margin:0 10px}
+.switchbar::-webkit-scrollbar{height:0}
+.sw-item{
+  background:#141822;border:1px solid var(--line);border-radius:4px;color:var(--dim);
+  padding:5px 11px;font-size:12px;white-space:nowrap;
+}
+.sw-item.on{border-color:var(--red);color:#fff;background:#1d1220}
+.topright{display:flex;align-items:center;gap:8px}
+.who{font-size:12px;color:var(--dim);margin-right:4px;white-space:nowrap}
+.who b{color:#fff;font-size:13px}
+
+.lobby{display:grid;grid-template-columns:1fr 372px;min-height:0}
+.stage-pane{
+  position:relative;min-height:0;overflow:hidden;
+  background:
+    radial-gradient(700px 520px at 46% 74%, rgba(200,16,46,.13), transparent 65%),
+    linear-gradient(180deg,#141821 0%,#0a0c11 72%);
+  border-right:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.stage-pane::before{
+  content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:78%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.05),transparent 70%);
+  pointer-events:none;
+}
+.char-img{
+  height:88%;max-height:88%;object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.85));
+  margin-bottom:2%;
+}
+.stage-holder{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding-left:min(340px,26vw);
+}
+.stage-holder .ph,.stage-holder .sil{
+  width:150px;height:270px;border:1px dashed #39404e;border-radius:70px 70px 8px 8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);
+}
+.stage-holder .sil{border-color:#4a333c;background:linear-gradient(180deg,rgba(200,16,46,.07),transparent)}
+.stage-holder .hint{font-size:13px;color:#5d6576;letter-spacing:.12em}
+
+.info-card{
+  position:absolute;left:20px;top:20px;width:min(410px,46vw);max-height:calc(100% - 40px);
+  overflow-y:auto;overscroll-behavior:contain;
+  background:rgba(10,13,18,.86);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-left:2px solid var(--red);border-radius:8px;
+  padding:14px 16px;
+}
+.info-card::-webkit-scrollbar{width:6px}
+.info-card::-webkit-scrollbar-thumb{background:#2c3341;border-radius:3px}
+.info-card .ic-name{font-size:17px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.info-card .ic-camp{font-size:11px;color:var(--dim);letter-spacing:.16em;margin-bottom:12px}
+.info-card .ic-meta{font-size:11px;color:#7b8394;margin:-8px 0 10px;letter-spacing:.04em}
+.info-card .ic-meta.dim{color:#565d6c;margin-top:-6px}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:12px;line-height:1.7}
+.kv .k{color:#6d7686}
+.kv .v{color:#d9dde5}
+.kv .v.dim{color:#5d6576}
+
+.room-pane{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;min-height:0}
+.panel{border:1px solid var(--line);border-radius:9px;background:linear-gradient(180deg,#12151d,#0d1016);padding:14px}
+.panel h3{margin:0 0 12px;font-size:13px;letter-spacing:.16em;color:#cdd2dc;display:flex;justify-content:space-between;align-items:center}
+.panel h3 span{font-size:11px;color:#4f5768;letter-spacing:.05em}
+.panel .btn{width:100%;margin-bottom:8px;display:block}
+.panel .btn:last-child{margin-bottom:0}
+.code-row{display:flex;gap:8px}
+.code-row input{
+  flex:1;background:#0b0e14;border:1px solid var(--line2);border-radius:6px;
+  padding:9px 12px;color:#fff;font-size:15px;letter-spacing:.5em;text-align:center;outline:none;
+}
+.code-row input:focus{border-color:var(--red)}
+.code-row .btn{width:auto;margin:0}
+.note{font-size:11px;color:#5d6576;line-height:1.8;margin-top:10px}
+.empty{font-size:12px;color:#4f5768;text-align:center;padding:14px 0;letter-spacing:.08em}
+.rec{font-size:12px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;color:#9aa3b2}
+.rec b{color:#e6e4e0;font-weight:600}
+.rec-link{cursor:pointer;transition:.15s}
+.rec-link:hover{border-color:rgba(200,16,46,.6);background:#161a23}
+.rec .rec-scene{color:#6b7386;font-size:11.5px}
+
+/* ---------- 人物卡信息条 ---------- */
+.sec-title{font-size:11px;letter-spacing:.14em;color:#5d6576;margin:12px 0 6px;border-top:1px solid #1b2029;padding-top:8px}
+.attr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+.attr-row{display:grid;grid-template-columns:52px 34px 1fr;align-items:baseline;font-size:12px;gap:6px}
+.attr-row .an{color:#6d7686}
+.attr-row .av{color:#e6e4e0;font-weight:700;font-variant-numeric:tabular-nums}
+.attr-row .ar{color:#4f5768;font-size:11px;font-variant-numeric:tabular-nums}
+.sub-list{font-size:12px;color:#cfd4de;line-height:1.7;max-height:88px;overflow-y:auto}
+.sub-list b{color:#e08396;font-weight:600}
+
+/* ---------- 弹层 ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(4,6,9,.78);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;z-index:80;
+}
+.modal{
+  width:min(720px,92vw);max-height:86vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#151a24,#0d1016);border:1px solid var(--line2);
+  border-radius:12px;box-shadow:0 40px 100px -30px #000;overflow:hidden;
+}
+.modal-h{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+  border-bottom:1px solid var(--line);flex:0 0 auto;
+}
+.modal-h h2{margin:0;font-size:14px;letter-spacing:.18em}
+.x{
+  background:none;border:1px solid var(--line2);color:#9aa3b2;width:30px;height:30px;
+  border-radius:6px;font-size:16px;line-height:1;
+}
+.x:hover{background:var(--red);border-color:var(--red);color:#fff}
+.modal-b{padding:18px;overflow-y:auto;min-height:0}
+.modal-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.mtabs{display:flex;gap:6px;margin-bottom:16px}
+.mtabs button{background:#141822;border:1px solid var(--line);color:var(--dim);padding:7px 14px;border-radius:5px;font-size:12px}
+.mtabs button.on{color:#fff;border-color:var(--red);background:#1d1220}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:#6d7686;font-weight:500;font-size:11px;letter-spacing:.1em}
+td{color:#cfd4de}
+td.mono{font-family:ui-monospace,Consolas,monospace;color:#e08396}
+textarea{
+  width:100%;min-height:120px;resize:vertical;background:#0b0e14;border:1px solid var(--line2);
+  border-radius:6px;padding:12px;color:#fff;font-size:13px;line-height:1.8;outline:none;
+}
+textarea:focus{border-color:var(--red)}
+textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;letter-spacing:.04em;word-break:break-all;min-height:78px}
+.field select{
+  width:100%;background:#0b0e14;border:1px solid var(--line2);border-radius:6px;
+  padding:11px 12px;color:#fff;font-size:14px;outline:none;
+}
+.danger{color:#e08396;font-size:12px}
+.warnbox{
+  border:1px solid rgba(200,16,46,.35);background:rgba(200,16,46,.07);border-radius:6px;
+  padding:10px 12px;font-size:12px;color:#d69aa6;line-height:1.8;margin-bottom:14px;
+}
+
+/* 账号模式切换 / 云端管理表 */
+.mtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.mtabs button{
+  background:none;border:none;border-bottom:2px solid transparent;color:#6b7383;
+  font-size:13px;letter-spacing:.06em;padding:9px 16px;cursor:pointer;
+}
+.mtabs button.on{color:#e8e4dc;border-bottom-color:var(--red)}
+.pv{min-height:40px}
+.ghrepo{
+  font-size:11px;color:#6b7383;background:#0b0e14;border:1px solid var(--line);
+  border-radius:5px;padding:7px 10px;margin-bottom:12px;word-break:break-all;
+}
+.ghnew{display:grid;grid-template-columns:1fr 1fr 110px auto;gap:8px;margin-bottom:14px}
+.ghnew input,.ghnew select{
+  background:#0b0e14;border:1px solid var(--line2);border-radius:5px;
+  padding:9px 10px;color:#fff;font-size:13px;outline:none;width:100%;
+}
+.mini{
+  background:none;border:1px solid var(--line2);color:#a8afbd;border-radius:4px;
+  font-size:11px;padding:3px 7px;margin-right:4px;cursor:pointer;
+}
+.mini:hover{border-color:#5a6376;color:#e8e4dc}
+.mini.danger{color:#c9737f;border-color:rgba(200,16,46,.3)}
+td.ops{white-space:nowrap}
+.ic-tools{
+  position:relative;z-index:8;flex:0 0 auto;display:flex;gap:6px;justify-content:flex-end;align-items:center;
+  margin:-14px -16px 2px;padding:10px 12px 7px;
+  background:rgba(9,12,17,.97);
+  border-bottom:1px solid var(--line);
+}
+.dot-btn{
+  background:none;border:1px solid transparent;border-radius:4px;color:#7d8596;
+  width:28px;height:22px;font-size:15px;line-height:1;letter-spacing:1px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.dot-btn:hover{border-color:var(--line2);color:#e8e4dc;background:rgba(255,255,255,.05)}
+.dot-btn.on{border-color:var(--line2);color:#fff;background:rgba(255,255,255,.07)}
+.ic-menu{
+  position:absolute;right:10px;top:33px;z-index:9;width:190px;max-width:calc(100vw - 24px);
+  display:flex;flex-direction:column;gap:1px;padding:5px;
+  background:#12151d;border:1px solid var(--line2);border-radius:6px;
+  box-shadow:0 20px 36px -16px #000;
+}
+.ic-menu button{
+  text-align:left;background:none;border:0;border-radius:4px;cursor:pointer;
+  color:#b9c0cd;font-size:12px;letter-spacing:.05em;padding:8px 10px;white-space:nowrap;
+}
+.ic-menu button:hover{background:rgba(255,255,255,.06);color:#fff}
+.ic-menu button.danger{color:#cf7d88}
+.ic-menu button.danger:hover{background:rgba(200,16,46,.16);color:#ff9aa6}
+.ic-menu .sep{height:1px;background:var(--line);margin:4px 3px}
+.info-card.has-tools{display:flex;flex-direction:column;overflow:visible}
+.ic-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.ic-body::-webkit-scrollbar{width:6px}
+.ic-body::-webkit-scrollbar-thumb{background:#2c3341;border-radius:3px}
+
+#toast{
+  position:fixed;left:50%;bottom:44px;transform:translate(-50%,14px);
+  background:#1b2029;border:1px solid var(--line2);border-left:3px solid var(--red);
+  color:#e6e4e0;font-size:13px;padding:11px 18px;border-radius:6px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:80vw;
+  box-shadow:0 18px 40px -20px #000;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 房间界面（F4 版式） ---------- */
+.roomview{
+  display:grid;min-height:0;
+  grid-template-columns:minmax(0,1fr) 286px minmax(392px,.96fr);
+}
+.roomview .stage-pane{border-right:1px solid var(--line)}
+.mem-pane{
+  min-height:0;display:flex;flex-direction:column;padding:14px 13px;
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#0e1118,#0a0c11);
+}
+.pane-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 11px}
+.pane-h h3{font-size:12px;letter-spacing:.24em;color:#8d93a1;font-weight:600;margin:0}
+.pane-h h3 span{color:#4f5768;letter-spacing:.1em;margin-left:6px}
+.slot-list{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto;padding-right:2px}
+.slot-list::-webkit-scrollbar{width:6px}
+.slot-list::-webkit-scrollbar-thumb{background:#2c3341;border-radius:3px}
+.mem{
+  display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:center;
+  padding:8px 9px;border:1px solid var(--line);border-radius:6px;
+  background:#12151d;min-height:44px;
+}
+.mem .no{font-size:11px;color:#4a5162;text-align:center}
+.mem .nm{font-size:12.5px;color:#e6e4e0;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .sub{font-size:10.5px;color:#6b7386;margin-top:2px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem.me{border-color:rgba(200,16,46,.75);box-shadow:inset 2px 0 0 var(--red)}
+.mem.slot{
+  display:flex;align-items:center;justify-content:center;
+  border-style:dashed;background:transparent;
+  color:#3a414f;font-size:10.5px;letter-spacing:.18em;min-height:40px;
+}
+.room-right{display:grid;grid-template-rows:auto minmax(160px,1fr) auto;min-height:0}
+.master-bar{
+  display:flex;align-items:center;gap:9px;padding:11px 14px;
+  border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12151d,#0d1016);
+}
+.master-bar .dot{width:7px;height:7px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 7px #3fbf7f;flex:none}
+.master-bar .mb-name{font-size:13.5px;font-weight:700;color:#fff;letter-spacing:.04em}
+.master-bar .mb-meta{font-size:11px;color:#6b7386;letter-spacing:.08em;margin-left:auto;white-space:nowrap}
+.map-wrap{padding:14px;min-height:0;display:flex;flex-direction:column;gap:9px}
+.map-box{
+  position:relative;flex:1;min-height:150px;border:1px solid var(--line2);border-radius:7px;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.045) 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,rgba(255,255,255,.045) 27px 28px),
+    radial-gradient(420px 300px at 50% 62%,rgba(200,16,46,.12),transparent 72%),
+    linear-gradient(180deg,#10141c,#080a0f);
+}
+.map-box .mp-tag{
+  position:absolute;left:9px;top:9px;font-size:10.5px;letter-spacing:.16em;color:#5d6576;
+  border:1px solid var(--line);border-radius:3px;padding:2px 6px;background:rgba(8,10,15,.7);
+}
+.map-box .mp-scene{
+  position:absolute;left:10px;right:10px;bottom:9px;font-size:11.5px;line-height:1.65;color:#8d93a1;
+  letter-spacing:.03em;max-height:4.6em;overflow:hidden;
+}
+.map-box .mp-scene b{color:#c9cfda;font-weight:600;display:block;margin-bottom:2px;letter-spacing:.1em;font-size:11px}
+.map-foot{font-size:10.5px;color:#4f5768;letter-spacing:.1em}
+.room-foot{
+  display:flex;align-items:center;justify-content:flex-end;gap:14px;
+  padding:12px 14px;border-top:1px solid var(--line);background:#0b0e14;
+}
+.room-foot .rf-hint{font-size:11.5px;color:#6b7386;letter-spacing:.06em;margin-right:auto}
+.room-foot .rf-hint b{color:#cfd4de}
+.room-foot .btn.lg{letter-spacing:.3em}
+
+@media (max-width:1080px){
+  .lobby{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .stage-pane{border-right:none;border-bottom:1px solid var(--line)}
+  .room-pane{max-height:52vh}
+  .info-card{max-height:calc(100% - 24px)}
+  .roomview{grid-template-columns:1fr;grid-template-rows:auto auto auto;overflow-y:auto}
+  .roomview .stage-pane{min-height:230px;border-right:none;border-bottom:1px solid var(--line)}
+  .mem-pane{border-right:none;border-bottom:1px solid var(--line);min-height:250px}
+  .room-right{align-self:start;grid-template-rows:auto 170px auto}
+  .slot-list{max-height:210px}
+  .room-foot{flex-wrap:wrap}
+  .room-foot .rf-hint{width:100%;margin-bottom:8px}
+  .room-foot .btn.lg{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   无限 · 战斗演出台   ——  F1 框架层：账号体系 + 身份分流 + 大厅骨架
+   ---------------------------------------------------------------------
+   本文件只做"壳"：注册 / 登录 / 主神·轮回者分流 / 大厅版式 / 管理台账号表。
+   角色生成、房间联机、战斗演出、场景生成 尚未接入，相关按钮会明确提示。
+   所有数据只写本机 localStorage，不联网、不上传。
+   ===================================================================== */
+
+/* ---------- 存储层 ---------- */
+const KEY = {
+  acc:    'trpg.accounts.v1',   // 账号表
+  sess:   'trpg.session.v1',    // 当前登录
+  pass:   'trpg.admin.pass.v1', // 管理台口令
+  rooms:  'trpg.rooms.v1',      // 房间档案
+  chars:  'trpg.chars.v1',      // 角色表（按账号分组）
+  draft:  'trpg.draft.v1',      // 建房场景描述草稿
+  issue:  'trpg.issue.v1'       // 已签发的账号卡名单
+};
+
+const Store = {
+  get(k, def){
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch(e){ return def; }
+  },
+  set(k, v){
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch(e){ toast('本机存储写入失败（可能是空间满）'); return false; }
+  },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+let toastTimer = null;
+const CardMenu = { open: false };   // 卡面设置菜单（⋯）开合状态
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('on'), 2600);
+}
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = () => Date.now();
+const fmt = t => { if(!t) return '—'; const d = new Date(t);
+  const p = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ---------- 账号 ---------- */
+const Acc = {
+  all(){ return Store.get(KEY.acc, []); },
+  save(list){ Store.set(KEY.acc, list); },
+  find(name){ return this.all().find(a => a.name === name) || null; },
+  register(name, pass, role){
+    const list = this.all();
+    if (list.some(a => a.name === name)) return { ok:false, msg:'这个账号名已经被占用' };
+    const acc = { id:'a' + now().toString(36), name, pass, role: role || null, createdAt: now(), lastLogin: null, loginCount: 0 };
+    list.push(acc); this.save(list);
+    return { ok:true, acc };
+  },
+  login(name, pass){
+    const acc = this.find(name);
+    if (!acc) return { ok:false, msg:'没有这个账号，先去注册一个' };
+    if (acc.pass !== pass) return { ok:false, msg:'密码不对' };
+    acc.lastLogin = now(); acc.loginCount = (acc.loginCount||0) + 1; this.save(this.all());
+    return { ok:true, acc };
+  },
+  setRole(name, role){
+    const list = this.all(); const a = list.find(x => x.name === name);
+    if (!a) return; a.role = role; this.save(list);
+  }
+};
+
+const Sess = {
+  get(){ return Store.get(KEY.sess, null); },
+  set(obj){ Store.set(KEY.sess, Object.assign({ at: now() }, obj)); },
+  patch(p){ const s = this.get(); if (!s) return; this.set(Object.assign({}, s, p)); },
+  clear(){ Store.del(KEY.sess); },
+  current(){
+    const s = this.get(); if (!s) return null;
+    const local = Acc.find(s.name);
+    return {
+      name: s.name,
+      role: s.role || (local && local.role) || null,
+      cloud: !!s.cloud,
+      local: !!local,
+      isAdmin: !!s.isAdmin
+    };
+  }
+};
+
+/* ---------- 账号卡：管理员签发，玩家凭卡建档 ---------- */
+const Card = {
+  b64e(s){
+    const b = new TextEncoder().encode(s);
+    let bin = '';
+    for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  },
+  b64d(s){
+    const t = s.replace(/-/g,'+').replace(/_/g,'/');
+    const pad = t.length % 4 ? '='.repeat(4 - t.length % 4) : '';
+    const bin = atob(t + pad);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(u8);
+  },
+  /* 校验位只用来挡“复制断了几个字符”，挡不住有意伪造 */
+  crc(s){
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  },
+  make(u, r, i){
+    const body = this.b64e(JSON.stringify({ u, r, i, t: Date.now() }));
+    return 'TK-' + body + '.' + this.crc(body);
+  },
+  parse(input){
+    const s = String(input || '').replace(/\s+/g,'');
+    if (!/^TK-?/i.test(s)) return { ok:false, msg:'这不是账号卡，应该以 TK- 开头' };
+    /* 注意：base64url 自己就带 - 和 _，这里不能按横杠切，只去掉开头的前缀 */
+    const body = s.replace(/^TK-?/i, '');
+    const dot = body.lastIndexOf('.');
+    if (dot < 1) return { ok:false, msg:'卡不完整，末尾少了校验位' };
+    const b = body.slice(0, dot), c = body.slice(dot + 1);
+    if (this.crc(b) !== c) return { ok:false, msg:'校验没通过，中间可能有字符被吃掉了，重新复制一次' };
+    let p;
+    try { p = JSON.parse(this.b64d(b)); } catch(e){ return { ok:false, msg:'卡里的内容解不开' }; }
+    if (!p || !p.u || !p.r) return { ok:false, msg:'卡里缺账号名或身份' };
+    return { ok:true, p };
+  }
+};
+
+
+/* ---------- 云端账号（腾讯云开发 · 云函数 HTTP 访问服务） ---------- */
+const CFG_KEY = 'trpg.cloud.v1';
+
+const Cloud = {
+  cfg(){ return Store.get(CFG_KEY, { endpoint: '' }); },
+  save(endpoint){ Store.set(CFG_KEY, { endpoint: (endpoint || '').trim() }); },
+  on(){ return !!this.cfg().endpoint; },
+  async call(action, payload){
+    const ep = this.cfg().endpoint;
+    if (!ep) throw new Error('没填云端地址');
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 9000);
+    let res;
+    try {
+      res = await fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ action }, payload || {})),
+        signal: ctl.signal
+      });
+    } catch(e){
+      clearTimeout(timer);
+      throw new Error(e.name === 'AbortError' ? '等太久超时了' : '网络不通');
+    }
+    clearTimeout(timer);
+    try { return await res.json(); }
+    catch(e){ throw new Error('返回的不是 JSON（HTTP ' + res.status + '）'); }
+  }
+};
+
+/* 本机缓存：云端模式下记录这台电脑登过谁，管理台只展示这一份 */
+const AccCache = {
+  all(){ return Store.get('trpg.accCache.v1', []); },
+  touch(name, role){
+    const list = this.all();
+    const i = list.findIndex(a => a.name === name);
+    if (i >= 0){ list[i].role = role || list[i].role; list[i].lastLogin = now(); list[i].count = (list[i].count || 0) + 1; }
+    else list.push({ name, role: role || null, lastLogin: now(), count: 1 });
+    Store.set('trpg.accCache.v1', list);
+  }
+};
+
+/* 拉一次身份，确认这个号是不是管理员 */
+async function refreshAdmin(token, name){
+  try {
+    const w = await Cloud.call('whoami', { name, token });
+    if (w && w.ok) Sess.patch({ isAdmin: !!w.isAdmin });
+  } catch(e){ /* 断网就沿用本机记下的值，真正做判断的是云函数 */ }
+}
+
+/* ---------- 密码哈希（浏览器原生 PBKDF2） ---------- */
+const Hash = {
+  hex(u8){ return Array.from(u8).map(b => b.toString(16).padStart(2,'0')).join(''); },
+  rand(n){ const u = new Uint8Array(n); crypto.getRandomValues(u); return this.hex(u); },
+  async derive(pass, saltHex, iter){
+    if (!(window.crypto && crypto.subtle)) throw new Error('这个浏览器没有 WebCrypto，换 Chrome / Edge 打开');
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const salt = Uint8Array.from(String(saltHex).match(/.{2}/g).map(h => parseInt(h,16)));
+    const bits = await crypto.subtle.deriveBits(
+      { name:'PBKDF2', salt, iterations: iter || 120000, hash:'SHA-256' }, key, 256);
+    return this.hex(new Uint8Array(bits));
+  }
+};
+
+/* ---------- GitHub 仓库当账号表 ---------- */
+const GH_KEY  = 'trpg.gh.v1';
+const GHC_KEY = 'trpg.ghCache.v1';
+
+const Gh = {
+  cfg(){ return Store.get(GH_KEY, { owner:'', repo:'', path:'accounts.json', branch:'main', token:'' }); },
+  save(o){
+    Store.set(GH_KEY, {
+      owner:  (o.owner  || '').trim(),
+      repo:   (o.repo   || '').trim(),
+      path:   (o.path   || 'accounts.json').trim() || 'accounts.json',
+      branch: (o.branch || 'main').trim() || 'main',
+      token:  (o.token  || '').trim()
+    });
+  },
+  clear(){ Store.del(GH_KEY); },
+  on(){ const c = this.cfg(); return !!(c.owner && c.repo); },
+  canWrite(){ return !!this.cfg().token; },
+  blank(){ return { v:1, updated:0, accounts:[] }; },
+
+  b64(s){
+    const b = new TextEncoder().encode(s);
+    let bin = '';
+    for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    return btoa(bin);
+  },
+  unb64(s){
+    const bin = atob(String(s).replace(/\s/g,''));
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  },
+  apiUrl(){
+    const c = this.cfg();
+    return `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+  },
+  rawUrl(){
+    const c = this.cfg();
+    return `https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+  },
+  /* 站点托管在同一仓库时（GitHub Pages），同源相对路径最快也最不容易被墙 */
+  sameUrl(){
+    if (!/^https?:$/.test(location.protocol)) return '';
+    return this.cfg().path.split('/').map(encodeURIComponent).join('/');
+  },
+  headers(){
+    const c = this.cfg();
+    const h = { 'Accept': 'application/vnd.github+json' };
+    if (c.token) h['Authorization'] = 'Bearer ' + c.token;
+    return h;
+  },
+  cache(table){ Store.set(GHC_KEY, { table, at: now() }); },
+
+  /* 读：有令牌走 API（顺便拿 sha），没令牌先走 raw（不限速）再退 API */
+  async read(){
+    const c = this.cfg();
+    if (!c.owner || !c.repo) throw new Error('还没填仓库');
+    const errs = [];
+
+    const trySame = async ()=>{
+      const u = this.sameUrl();
+      if (!u) throw new Error('非站点环境');
+      const res = await fetch(u + '?t=' + now(), { cache:'no-store' });
+      if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+      if (!res.ok) throw new Error('同源 ' + res.status);
+      const text = await res.text();
+      const table = text.trim() ? JSON.parse(text) : this.blank();
+      this.cache(table);
+      return { table, sha:null, from:'same' };
+    };
+    const tryRaw = async ()=>{
+      const res = await fetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' });
+      if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+      if (!res.ok) throw new Error('raw ' + res.status);
+      const text = await res.text();
+      const table = text.trim() ? JSON.parse(text) : this.blank();
+      this.cache(table);
+      return { table, sha:null };
+    };
+    const tryApi = async ()=>{
+      const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
+      if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+      if (!res.ok){
+        const j = await res.json().catch(()=>({}));
+        throw new Error('api ' + res.status + ' ' + (j.message || ''));
+      }
+      const j = await res.json();
+      const table = j.content ? JSON.parse(this.unb64(j.content)) : this.blank();
+      this.cache(table);
+      return { table, sha: j.sha };
+    };
+
+    const order = this.canWrite() ? [tryApi, trySame, tryRaw] : [trySame, tryRaw, tryApi];
+    for (const fn of order){
+      try { return await fn(); }
+      catch(e){ errs.push(e.message); }
+    }
+
+    const cached = Store.get(GHC_KEY, null);
+    if (cached && cached.table) return { table: cached.table, sha:null, stale:true, from: 'cache' };
+    throw new Error('读不到云端账号表（' + errs.join(' / ') + '）');
+  },
+
+  /* 写：必须有 sha，所以先走 API 读 */
+  async readApi(){
+    const c = this.cfg();
+    const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: this.headers(), cache:'no-store' });
+    if (res.status === 404) return { table: this.blank(), sha:null };
+    if (!res.ok){
+      const j = await res.json().catch(()=>({}));
+      throw new Error('读不到仓库里的文件（HTTP ' + res.status + (j.message ? ' · ' + j.message : '') + '）');
+    }
+    const j = await res.json();
+    return { table: j.content ? JSON.parse(this.unb64(j.content)) : this.blank(), sha: j.sha };
+  },
+
+  async write(table, sha, message){
+    const c = this.cfg();
+    if (!c.token) throw new Error('没有写入令牌，只能读');
+    const body = {
+      message: message || 'update accounts',
+      content: this.b64(JSON.stringify(table, null, 2)),
+      branch: c.branch
+    };
+    if (sha) body.sha = sha;
+
+    const res = await fetch(this.apiUrl(), {
+      method: 'PUT',
+      headers: Object.assign(this.headers(), { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok){
+      const j = await res.json().catch(()=>({}));
+      const err = new Error((res.status === 409 || res.status === 422)
+        ? 'CONFLICT'
+        : ('写入失败 HTTP ' + res.status + (j.message ? ' · ' + j.message : '')));
+      throw err;
+    }
+    this.cache(table);
+    return true;
+  },
+
+  /* 读-改-写，撞了重试（两个人同时提交时后者会拿到新 sha） */
+  async update(fn, message){
+    let last;
+    for (let i = 0; i < 3; i++){
+      try {
+        const { table, sha } = await this.readApi();
+        const next = fn(JSON.parse(JSON.stringify(table))) || table;
+        next.v = 1;
+        next.updated = now();
+        await this.write(next, sha, message);
+        return next;
+      } catch(e){
+        last = e;
+        if (e.message !== 'CONFLICT') throw e;
+        await new Promise(r => setTimeout(r, 350 * (i + 1)));
+      }
+    }
+    throw new Error('云端一直被别人改，三次都没写进去，再试一次');
+  }
+};
+
+/* 页面链接里带 ?repo=用户名/仓库名 就直接接上云端账号表（发给别人时省得他们自己填） */
+(function(){
+  try {
+    const q = new URLSearchParams(location.search || '');
+    const repo = (q.get('repo') || '').trim();
+    if (!repo || Gh.on()) return;
+    const p = repo.split('/');
+    if (p.length === 2 && p[0] && p[1]){
+      Gh.save({ owner: p[0], repo: p[1], path: q.get('path') || 'accounts.json', branch: q.get('branch') || 'main', token: '' });
+    }
+  } catch(e){}
+})();
+
+/* 站点开在 GitHub Pages 上（用户名.github.io/仓库名/）时，自己认领仓库，不用手填、不用带参数 */
+(function(){
+  try {
+    if (Gh.on()) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    const host = location.hostname || '';
+    if (!/(^|\.)github\.io$/i.test(host)) return;
+    const owner = host.split('.')[0];
+    const seg = location.pathname.split('/').filter(Boolean);
+    const repo = seg.length && !/\.html?$/i.test(seg[0]) ? seg[0] : owner + '.github.io';
+    if (!owner || !repo) return;
+    Gh.save({ owner, repo, path:'accounts.json', branch:'main', token:'' });
+  } catch(e){}
+})();
+
+/* ---------- 同一个仓库再放一张卡库（chars.json） ---------- */
+const GHCARDS_KEY = 'trpg.ghCards.v1';
+
+const GhC = {
+  /* 卡库和账号表放同一目录：accounts.json → chars.json */
+  path(){
+    const p = (Gh.cfg().path || 'accounts.json');
+    return p.indexOf('/') >= 0 ? p.replace(/[^/]*$/, 'chars.json') : 'chars.json';
+  },
+  apiUrl(){
+    const c = Gh.cfg();
+    return `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${this.path().split('/').map(encodeURIComponent).join('/')}`;
+  },
+  rawUrl(){
+    const c = Gh.cfg();
+    return `https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/${this.path()}`;
+  },
+  blank(){ return { v:1, updated:0, cards:{}, gone:{} }; },
+  norm(t){
+    t = (t && typeof t === 'object') ? t : {};
+    t.v = 1;
+    t.cards = (t.cards && typeof t.cards === 'object') ? t.cards : {};
+    t.gone  = (t.gone  && typeof t.gone  === 'object') ? t.gone  : {};
+    return t;
+  },
+
+  async readRaw(){
+    const res = await fetch(this.rawUrl() + '?t=' + now(), { cache:'no-store' });
+    if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+    if (!res.ok) throw new Error('raw ' + res.status);
+    const text = await res.text();
+    return { table: this.norm(text.trim() ? JSON.parse(text) : null), sha:null };
+  },
+  async readSame(){
+    if (!/^https?:$/.test(location.protocol)) throw new Error('非站点环境');
+    const res = await fetch(this.path() + '?t=' + now(), { cache:'no-store' });
+    if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+    if (!res.ok) throw new Error('同源 ' + res.status);
+    const text = await res.text();
+    return { table: this.norm(text.trim() ? JSON.parse(text) : null), sha:null };
+  },
+  async readApi(){
+    const c = Gh.cfg();
+    const res = await fetch(this.apiUrl() + '?ref=' + encodeURIComponent(c.branch) + '&t=' + now(), { headers: Gh.headers(), cache:'no-store' });
+    if (res.status === 404) return { table: this.blank(), sha:null, empty:true };
+    if (!res.ok){
+      const j = await res.json().catch(()=>({}));
+      throw new Error('api ' + res.status + ' ' + (j.message || ''));
+    }
+    const j = await res.json();
+    return { table: this.norm(j.content ? JSON.parse(Gh.unb64(j.content)) : null), sha: j.sha };
+  },
+  async read(){
+    const errs = [];
+    const order = Gh.canWrite() ? [this.readApi.bind(this), this.readSame.bind(this), this.readRaw.bind(this)]
+                                : [this.readSame.bind(this), this.readRaw.bind(this), this.readApi.bind(this)];
+    for (const fn of order){
+      try { return await fn(); } catch(e){ errs.push(e.message); }
+    }
+    throw new Error('读不到云端卡库（' + errs.join(' / ') + '）');
+  },
+
+  async write(table, sha, message){
+    const c = Gh.cfg();
+    if (!c.token) throw new Error('没有写入令牌，只能读');
+    const body = {
+      message: message || 'update cards',
+      content: Gh.b64(JSON.stringify(table, null, 2)),
+      branch: c.branch
+    };
+    if (sha) body.sha = sha;
+    const res = await fetch(this.apiUrl(), {
+      method: 'PUT',
+      headers: Object.assign(Gh.headers(), { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok){
+      const j = await res.json().catch(()=>({}));
+      if (res.status === 409 || res.status === 422) throw new Error('CONFLICT');
+      throw new Error('写入失败 HTTP ' + res.status + (j.message ? ' · ' + j.message : ''));
+    }
+    return true;
+  },
+
+  async update(fn, message){
+    let last;
+    for (let i = 0; i < 3; i++){
+      try {
+        const { table, sha } = await this.readApi();
+        const next = this.norm(fn(JSON.parse(JSON.stringify(this.norm(table)))) || table);
+        next.updated = now();
+        await this.write(next, sha, message);
+        return next;
+      } catch(e){
+        last = e;
+        if (e.message !== 'CONFLICT') throw e;
+        await new Promise(r => setTimeout(r, 350 * (i + 1)));
+      }
+    }
+    throw new Error('云端卡库一直有人在改，三次都没写进去，再试一次');
+  }
+};
+
+/* ---------- 账号动作分发：GitHub → 腾讯云 → 本机 ---------- */
+const Auth = {
+  mode(){ return Gh.on() ? 'gh' : (Cloud.on() ? 'cloud' : 'local'); },
+  modeName(){ return { gh:'GitHub 云端', cloud:'腾讯云', local:'本机' }[this.mode()]; },
+
+  async register(name, pass){
+    /* --- GitHub 仓库当账号表 --- */
+    if (Gh.on()){
+      if (!Gh.canWrite()) return { ok:false, msg:'云端模式下账号由主神开，玩家端不能自己注册。找主神要账号密码。' };
+      const salt = Hash.rand(16);
+      const hash = await Hash.derive(pass, salt);
+      try {
+        await Gh.update(t => {
+          t.accounts = t.accounts || [];
+          if (t.accounts.some(a => a.name === name)) throw new Error('这个账号名已经有人在用');
+          t.accounts.push({ name, role:null, salt, iter:120000, hash, createdAt: now(), lastLogin:null, loginCount:0 });
+          return t;
+        }, 'register: ' + name);
+      } catch(e){
+        return { ok:false, msg: e.message };
+      }
+      Sess.set({ name, role:null, cloud:true, gh:true });
+      AccCache.touch(name, null);
+      return { ok:true };
+    }
+
+    if (!Cloud.on()){
+      const r = Acc.register(name, pass);
+      if (!r.ok) return r;
+      Sess.set({ name, role: null, cloud: false });
+      AccCache.touch(name, null);
+      return { ok: true };
+    }
+
+    try {
+      const r = await Cloud.call('register', { name, pass });
+      if (!r.ok) return { ok: false, msg: r.msg || '注册被拒' };
+      Sess.set({ name, role: r.role || null, cloud: true, token: r.token });
+      await refreshAdmin(r.token, name);
+      AccCache.touch(name, r.role);
+      return { ok: true };
+    } catch(e){
+      return { ok: false, msg: '连不上账号服务（' + e.message + '）。云端模式下不能离线注册，否则必然重名。' };
+    }
+  },
+
+  async login(name, pass){
+    /* --- GitHub 仓库当账号表 --- */
+    if (Gh.on()){
+      let table, stale = false;
+      try {
+        const r = await Gh.read();
+        table = r.table; stale = !!r.stale;
+      } catch(e){
+        return { ok:false, msg: '连不上云端（' + e.message + '）' };
+      }
+      const a = (table.accounts || []).find(x => x.name === name);
+      if (!a) return { ok:false, msg: '云端账号表里没有「' + name + '」，找主神开号' };
+      let hash;
+      try { hash = await Hash.derive(pass, a.salt, a.iter || 120000); }
+      catch(e){ return { ok:false, msg: e.message }; }
+      if (hash !== a.hash) return { ok:false, msg: '密码不对' };
+      Sess.set({ name, role: a.role || null, cloud:true, gh:true });
+      AccCache.touch(name, a.role);
+      if (Gh.canWrite()){
+        Gh.update(t => {
+          const x = (t.accounts || []).find(y => y.name === name);
+          if (x){ x.lastLogin = now(); x.loginCount = (x.loginCount || 0) + 1; }
+          return t;
+        }, 'login: ' + name).catch(()=>{});
+      }
+      return { ok:true, role: a.role || null, stale };
+    }
+
+    if (!Cloud.on()){
+      const r = Acc.login(name, pass);
+      if (!r.ok) return r;
+      Sess.set({ name, role: r.acc.role || null, cloud: false });
+      AccCache.touch(name, r.acc.role);
+      return { ok: true, role: r.acc.role };
+    }
+
+    try {
+      const r = await Cloud.call('login', { name, pass });
+      if (!r.ok) return { ok: false, msg: r.msg || '登录失败' };
+      Sess.set({ name, role: r.role || null, cloud: true, token: r.token });
+      await refreshAdmin(r.token, name);
+      AccCache.touch(name, r.role);
+      return { ok: true, role: r.role };
+    } catch(e){
+      const s = Sess.get();
+      if (s && s.cloud && s.name === name) return { ok: true, role: s.role, offline: true };
+      return { ok: false, msg: '连不上账号服务（' + e.message + '）' };
+    }
+  },
+
+  async setRole(role){
+    const s = Sess.get(); if (!s) return;
+    Sess.patch({ role });
+    if (Gh.on()){
+      if (!Gh.canWrite()) return;
+      try {
+        await Gh.update(t => {
+          const x = (t.accounts || []).find(y => y.name === s.name);
+          if (x) x.role = role;
+          return t;
+        }, 'role: ' + s.name);
+      } catch(e){ toast('身份记在本机了，但没写回云端'); }
+      return;
+    }
+    if (!Cloud.on()){ Acc.setRole(s.name, role); return; }
+    try { await Cloud.call('setRole', { name: s.name, role, token: s.token }); }
+    catch(e){ toast('身份已记在本机，但没同步上云端'); }
+  }
+};
+
+/* ---------- 路由 ---------- */
+function go(hash){ location.hash = hash; }
+
+function route(){
+  const raw = (location.hash || '#/boot').replace(/^#\/?/, '');
+  const seg = raw.split('/');
+  const h = seg[0] || 'boot';
+  const arg = seg[1] || '';
+  const acc = Sess.current();
+  if (!acc && !['boot','auth'].includes(h)) { go('#/boot'); return; }
+  if (acc && h === 'boot') { go(acc.role ? '#/lobby' : '#/role'); return; }
+  render(h, acc, arg);
+  if (h === 'lobby' && acc) autoPullChars(acc);
+  if (h === 'room' && acc) startRoomTick(arg); else stopRoomTick();
+}
+
+/* 房间里的同机多账号：2 秒看一次本机房间表，成员变了才重渲染（不打断滚动/菜单） */
+let roomTimer = null, roomSig = '';
+function roomSigOf(r){
+  if (!r) return 'none';
+  return JSON.stringify([r.status, (r.members || []).map(m => m.name + ':' + (m.cardId || '')), r.scene]);
+}
+function startRoomTick(code){
+  stopRoomTick();
+  roomSig = roomSigOf(findRoom(code));
+  roomTimer = setInterval(() => {
+    if (!String(location.hash || '').includes('/room/')) return stopRoomTick();
+    const acc = Sess.current(); if (!acc) return stopRoomTick();
+    const r = findRoom(code);
+    const sig = roomSigOf(r);
+    if (sig === roomSig) return;
+    roomSig = sig;
+    render('room', acc, code);
+  }, 2000);
+}
+function stopRoomTick(){ if (roomTimer) clearInterval(roomTimer); roomTimer = null; }
+
+/* 进大厅时自动把云端卡库并到本机（每个账号每次打开只拉一次） */
+const pulledOnce = {};
+function autoPullChars(acc){
+  if (!Gh.on() || pulledOnce[acc.name]) return;
+  pulledOnce[acc.name] = true;
+  pullChars(acc).then(r => {
+    if (r.ok && r.changed){
+      render('lobby', Sess.current() || acc);
+      toast(`已从云端同步卡表（${r.count} 张）`);
+    } else if (!r.ok){
+      toast('云端卡库没拉到，先用本机卡：' + String(r.reason || '').slice(0, 40));
+    }
+  }).catch(()=>{});
+}
+
+/* ---------- 渲染 ---------- */
+const app = document.getElementById('app');
+
+function render(view, acc, arg){
+  if (view !== 'lobby' && view !== 'room') CardMenu.open = false;
+  app.innerHTML =
+    view === 'boot'  ? viewBoot() :
+    view === 'auth'  ? viewAuth() :
+    view === 'role'  ? viewRole() :
+    view === 'lobby' ? viewLobby(acc) :
+    view === 'room'  ? viewRoom(acc, arg) :
+    viewBoot();
+  bind(view);
+  placeCardMenu();
+}
+
+/* 窄屏时把 ⋯ 菜单推回视口内（卡很窄时它会往左出界） */
+function placeCardMenu(){
+  const m = document.querySelector('.ic-menu');
+  const t = document.querySelector('.ic-tools');
+  if (!m || !t) return;
+  const mr = m.getBoundingClientRect();
+  const tr = t.getBoundingClientRect();
+  const pad = 10;
+  m.style.left = 'auto'; m.style.right = '10px';
+  if (mr.left < pad){
+    m.style.right = 'auto';
+    m.style.left = (pad - tr.left) + 'px';
+  } else if (mr.right > innerWidth - pad){
+    m.style.left = 'auto';
+    m.style.right = (tr.right - (innerWidth - pad)) + 'px';
+  }
+}
+
+/* 启动页 */
+function viewBoot(){
+  return `<div class="boot">
+    <div class="boot-title" id="bootTitle">无限<span>·</span>战斗演出台</div>
+    <div class="boot-sub">主 神 / 轮 回 者 · 分 端 演 出</div>
+    <button class="btn primary lg" data-go="#/auth">进 入</button>
+    <div class="boot-foot">${Auth.mode() === 'local' ? '本机运行 · 断网也能开 · 账号只存这台电脑' : '本机运行 · 账号存云端 · 断网也能开'}</div>
+  </div>`;
+}
+
+/* 登录 / 注册 */
+function viewAuth(){
+  return `<div class="auth-wrap">
+    <div class="auth-card">
+      <h1>无限 · 战斗演出台</h1>
+      <div class="sub">框架 F1 · 账号体系</div>
+      <div class="tabs">
+        <button data-tab="login" class="on">登 录</button>
+        <button data-tab="reg">注 册</button>
+      </div>
+      <form id="authForm" autocomplete="off">
+        <div class="field"><label>账号</label><input name="name" maxlength="16" placeholder="3~16 位，字母数字汉字都行"></div>
+        <div class="field"><label>密码</label><input name="pass" type="password" maxlength="24" placeholder="至少 4 位"></div>
+        <div class="field" id="pass2Wrap" style="display:none"><label>再输一次</label><input name="pass2" type="password" maxlength="24"></div>
+        <div class="auth-msg" id="authMsg"></div>
+        <button class="btn primary" type="submit" id="authBtn">登 录</button>
+      </form>
+      <div style="margin-top:14px;text-align:center;font-size:12px">
+        <a id="useCard" style="color:#c9a35a;cursor:pointer">有主神发的账号卡？点这里建档</a>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5d6576">
+        <span id="cloudState">账号模式：<b style="color:${Auth.mode()==='local'?'#c9a35a':'#6fbf8b'}">${Auth.modeName()}</b></span>
+        <a id="cloudCfg" style="color:#c9a35a;cursor:pointer">账号存哪</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* 身份选择 */
+function viewRole(){
+  return `<div class="role-wrap">
+    <h2>选 择 身 份</h2>
+    <div class="role-grid">
+      <button class="role-card" data-role="主神">
+        <div class="rk">M A S T E R</div>
+        <div class="rn">主 神</div>
+        <div class="rd">制定场景、投放轮回者的那一端。<br>可以生成多个角色，创建房间并写出场景描述，<br>唯一能点「开演」的人。</div>
+      </button>
+      <button class="role-card" data-role="轮回者">
+        <div class="rk">P L A Y E R</div>
+        <div class="rn">轮 回 者</div>
+        <div class="rd">手持人物卡进场的那一端。<br>用主神给的 4 位房码加入，<br>自己写 RP、自己投点，不能自行开房。</div>
+      </button>
+    </div>
+    <div style="font-size:12px;color:#5d6576">身份建档后不可更改（要换身份就换个账号）</div>
+  </div>`;
+}
+
+/* 大厅 */
+function viewLobby(acc){
+  if (!acc.role) { go('#/role'); return ''; }
+  const isMaster = acc.role === '主神';
+  const canAdmin = Gh.on() ? Gh.canWrite() : (Cloud.on() ? !!acc.isAdmin : true);
+  const chars = getChars(acc.name);
+  const wantId = activeId(acc.name);
+  const ch = chars.find(c => c.id === wantId) || chars[0] || null;
+  const rooms = roomsAll().filter(r => r.owner === acc.name || r.members.some(m => m.name === acc.name));
+
+  const sw = chars.length
+    ? `<div class="switchbar">${chars.map((c,i)=>
+        `<button class="sw-item ${ch && c.id===ch.id?'on':''}" data-sw="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`
+    : `<div class="switchbar"><span style="font-size:12px;color:#4f5768;letter-spacing:.1em">还没有角色</span></div>`;
+
+  const record = rooms.length ? rooms.slice().reverse().map(r=>{
+      const mine = r.owner === acc.name;
+      const n = r.members.filter(m=>m.role==='轮回者').length;
+      return `
+      <div class="rec rec-link" data-room="${esc(r.code)}" title="进入房间">
+        <b>${esc(r.code)}</b> · ${mine ? '主神' : '轮回者'} · ${n}/10 人<br>
+        <span class="rec-scene">${esc((r.scene||'').slice(0,26))}${(r.scene||'').length>26?'…':''}</span>
+      </div>`;
+    }).join('') : `<div class="empty">本机还没有房间记录</div>`;
+
+  return `<div class="lobby-root">
+    <header class="topbar">
+      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge grey" style="margin-left:8px">F5 卡面 · 数据</i><i class="badge ${Gh.canWrite() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
+      ${sw}
+      <div class="topright">
+        <span class="who">账号 <b>${esc(acc.name)}</b> <i class="badge">${esc(acc.role)}</i></span>
+        <button class="btn" data-act="manage" ${canAdmin ? '' : 'style="display:none"'}>管理台</button>
+        <button class="btn primary" data-act="gen">${isMaster ? '生成角色' : '导入角色卡'}</button>
+        <button class="btn" data-act="quit">退出</button>
+      </div>
+    </header>
+
+    <main class="lobby">
+      ${stagePaneHtml(acc, ch)}
+
+      <aside class="room-pane">
+        <div class="panel">
+          <h3>房 间 <span>${rooms.length} 条本机记录</span></h3>
+          <button class="btn primary ${isMaster ? '' : 'dis'}" data-act="create"
+            ${isMaster ? '' : 'title="轮回者不能创建房间"'}>创建房间</button>
+          <div class="code-row" style="margin-bottom:8px">
+            <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="0000">
+            <button class="btn" data-act="join">加入</button>
+          </div>
+          <div class="note">房码为 4 位数字，由主神创建房间后给出。跨设备联机在 G3 接入，现在同一台电脑上的账号可以互进。</div>
+        </div>
+
+        <div class="panel">
+          <h3>本机房间记录</h3>
+          ${record}
+        </div>
+
+        <div class="panel">
+          <h3>当前阶段 <span>F4 / 10</span></h3>
+          <div class="note" style="margin:0">
+            已接通：注册 · 登录 · 身份分流 · 大厅版式 · 管理台 · 人物卡数据导入（0.7 模板）· 卡面增删 · 卡库上云 · 房间界面版式<br>
+            待接通：形象帧管线（F5-b）· 跨设备联机（G3）· 战斗演出（G1 G2）· 场景生成（G4）
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>`;
+}
+
+/* 卡面版块：大厅与房间共用同一套排版，改这里两边一起变 */
+function stagePaneHtml(acc, ch){
+  return `<section class="stage-pane">
+    ${ch ? `
+      <div class="stage-holder">
+        <div class="sil"></div>
+        <div class="hint">${esc(ch.name)}　·　立绘待接入</div>
+      </div>` : `
+      <div class="stage-holder">
+        <div class="ph"></div>
+        <div class="hint">还没有角色　·　立绘位空着</div>
+      </div>`}
+    ${infoCardHtml(ch, acc)}
+  </section>`;
+}
+
+/* ---------- 房间（F4 版式，先只做界面与本地房间表） ---------- */
+const ROOM_MAX = 10;
+
+function roomsAll(){ const l = Store.get(KEY.rooms, []); return Array.isArray(l) ? l : []; }
+function roomsSave(list){ Store.set(KEY.rooms, list); }
+function findRoom(code){ return roomsAll().find(r => String(r.code) === String(code)) || null; }
+function myRooms(name){
+  return roomsAll().filter(r => r.owner === name || (r.members || []).some(m => m.name === name));
+}
+function roomPlayers(r){ return (r.members || []).filter(m => m.role !== '主神'); }
+function newRoomCode(){
+  const used = new Set(roomsAll().map(r => String(r.code)));
+  let c = '';
+  do { c = String(1000 + Math.floor(Math.random() * 9000)); } while (used.has(c));
+  return c;
+}
+function createRoom(acc, scene){
+  const list = roomsAll();
+  const r = {
+    code: newRoomCode(), owner: acc.name, scene: String(scene || '').trim(),
+    at: now(), status: 'open', members: []
+  };
+  list.push(r); roomsSave(list);
+  return r;
+}
+function joinRoom(acc, code){
+  const list = roomsAll();
+  const r = list.find(x => String(x.code) === String(code));
+  if (!r) return { ok:false, msg:'本机没有这个房码：跨设备联机在 G3 接入' };
+  if (r.owner === acc.name) return { ok:true, room:r };
+  if (r.status === 'playing') return { ok:false, msg:'这一场已经在演绎，暂时进不去' };
+  const has = (r.members || []).some(m => m.name === acc.name);
+  if (!has && roomPlayers(r).length >= ROOM_MAX) return { ok:false, msg:`房间满员（上限 ${ROOM_MAX} 名轮回者）` };
+  if (!has){
+    r.members = r.members || [];
+    r.members.push({ name: acc.name, role: '轮回者', cardId: activeId(acc.name), at: now() });
+    r.at = now();
+    roomsSave(list);
+  }
+  return { ok:true, room:r };
+}
+function leaveRoom(acc, code){
+  const list = roomsAll();
+  const r = list.find(x => String(x.code) === String(code));
+  if (!r) return;
+  if (r.owner === acc.name){ roomsSave(list.filter(x => String(x.code) !== String(code))); return; }
+  r.members = (r.members || []).filter(m => m.name !== acc.name);
+  r.at = now();
+  roomsSave(list);
+}
+
+function viewRoom(acc, code){
+  if (!acc.role) { go('#/role'); return ''; }
+  const r = findRoom(code);
+  if (!r){ go('#/lobby'); toast('房间不存在，已经把它从记录里清掉了'); return ''; }
+  const isMaster = r.owner === acc.name;
+  const isMember = isMaster || (r.members || []).some(m => m.name === acc.name);
+  if (!isMember){ go('#/lobby'); toast('还没进这个房间，先用 4 位房码加入'); return ''; }
+  const players = roomPlayers(r);
+  const chars = getChars(acc.name);
+  const wantId = activeId(acc.name);
+  const ch = chars.find(c => c.id === wantId) || chars[0] || null;
+
+  const canStart = isMaster && players.length >= 1 && r.status !== 'playing';
+  const hint = !isMaster ? `当前 <b>${esc(r.owner)}</b> 是主神，只有主神能开启演绎`
+    : (players.length < 1 ? '还没有轮回者，至少要 <b>1 名</b>才能开启'
+    : `<b>${players.length}</b> 名轮回者已就位，可以开启`);
+
+  const memRows = players.map((m, i) => `
+    <div class="mem ${m.name === acc.name ? 'me' : ''}">
+      <div class="no">${i + 1}</div>
+      <div>
+        <div class="nm">${esc(cardNameOf(m))}</div>
+        <div class="sub">${esc(m.name)}　·　${m.role}</div>
+      </div>
+    </div>`).join('');
+
+  const emptySlots = Array.from({ length: Math.max(0, ROOM_MAX - players.length) },
+    (_, i) => `<div class="mem slot">空 位 ${players.length + i + 1}</div>`).join('');
+
+  const scene = (r.scene || '').trim();
+
+  return `<div class="lobby-root">
+    <header class="topbar">
+      <div class="logo">无限<i>·</i>战斗演出台 <i class="badge" style="margin-left:8px">房 ${esc(r.code)}</i><i class="badge ${Gh.canWrite() ? '' : 'grey'}" style="margin-left:6px">${cloudBadge()}</i></div>
+      <div class="switchbar"><span style="font-size:12px;color:#4f5768;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${isMaster ? '主 神 席' : '轮 回 者 席'}　·　${esc(scene.slice(0, 40))}${scene.length > 40 ? '…' : ''}</span></div>
+      <div class="topright">
+        <span class="who">账号 <b>${esc(acc.name)}</b> <i class="badge">${esc(acc.role)}</i></span>
+        <button class="btn" data-act="leaveroom" data-code="${esc(r.code)}">${isMaster ? '解散房间' : '离开房间'}</button>
+        <button class="btn" data-act="quit">退出</button>
+      </div>
+    </header>
+
+    <main class="roomview">
+      ${stagePaneHtml(acc, ch)}
+
+      <section class="mem-pane">
+        <div class="pane-h"><h3>轮 回 者 <span>${players.length} / ${ROOM_MAX}</span></h3></div>
+        <div class="slot-list">${memRows}${emptySlots}</div>
+      </section>
+
+      <section class="room-right">
+        <div class="master-bar">
+          <i class="dot"></i>
+          <span class="mb-name">${esc(r.owner)}</span>
+          <i class="badge">主神</i>
+          <span class="mb-meta">${r.status === 'playing' ? '演绎中' : '待开启'}　·　房码 ${esc(r.code)}</span>
+        </div>
+
+        <div class="map-wrap">
+          <div class="map-box">
+            <div class="mp-tag">地 图 预 览</div>
+            <div class="mp-scene"><b>本场场景</b>${esc(scene || '主神还没有写下场景描述')}</div>
+          </div>
+          <div class="map-foot">地形与站位由场景描述生成，G4 接入后这里出真实地图</div>
+        </div>
+
+        <div class="room-foot">
+          <span class="rf-hint">${hint}</span>
+          <button class="btn primary lg ${canStart ? '' : 'dis'}" data-act="start" data-code="${esc(r.code)}">开 始 演 绎</button>
+        </div>
+      </section>
+    </main>
+  </div>`;
+}
+function cardNameOf(m){
+  const list = getChars(m.name);
+  const id = m.cardId || activeId(m.name);
+  const c = list.find(x => x.id === id) || list[0];
+  return c ? c.name : (m.name + '（未导入角色卡）');
+}
+
+/* ---------- 角色 ---------- */
+function getChars(name){ const all = Store.get(KEY.chars, {}); return all[name] || []; }
+function setChars(name, list){ const all = Store.get(KEY.chars, {}); all[name] = list; Store.set(KEY.chars, all); }
+function activeId(name){ return Store.get('trpg.active.' + name, null); }
+function setActiveId(name, id){ Store.set('trpg.active.' + name, id); }
+
+/* ---------- 卡库云同步（chars.json） ---------- */
+/* 合并规则：同一张卡（id 相同）看 at 谁新；被删过的卡记在 gone 里，比卡新就不会被拉回来 */
+function mergeCards(name, cloudList, goneAll){
+  const byId = {};
+  (Array.isArray(cloudList) ? cloudList : []).forEach(c => { if (c && c.id) byId[c.id] = c; });
+  getChars(name).forEach(c => {
+    if (!c || !c.id) return;
+    const old = byId[c.id];
+    if (!old || (c.at || 0) >= (old.at || 0)) byId[c.id] = c;
+  });
+  const gone = (goneAll && goneAll[name]) ? goneAll[name] : {};
+  return Object.keys(byId)
+    .map(k => byId[k])
+    .filter(c => !(gone[c.id] != null && Number(gone[c.id]) >= (c.at || 0)))
+    .sort((a, b) => (a.at || 0) - (b.at || 0));
+}
+
+/* 拉：云端 → 本机（跨设备换电脑时把卡带过来） */
+async function pullChars(acc){
+  if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
+  try {
+    const { table } = await GhC.read();
+    const t = GhC.norm(table);
+    const merged = mergeCards(acc.name, t.cards[acc.name] || [], t.gone);
+    const before = JSON.stringify(getChars(acc.name));
+    const after  = JSON.stringify(merged);
+    if (before !== after) setChars(acc.name, merged);
+    Store.set(GHCARDS_KEY, { at: now(), count: merged.length, name: acc.name });
+    return { ok:true, changed: before !== after, count: merged.length };
+  } catch(e){
+    return { ok:false, reason: e.message };
+  }
+}
+
+/* 推：本机 → 云端（只有填了令牌的机器能写，也就是主神机） */
+async function pushChars(acc, action){
+  if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
+  if (!Gh.canWrite()) return { ok:false, reason:'no-token' };
+  try {
+    await GhC.update(t => { t.cards[acc.name] = getChars(acc.name); return t; }, `${action || 'cards'}: ${acc.name}`);
+    Store.set(GHCARDS_KEY, { at: now(), count: getChars(acc.name).length, name: acc.name });
+    return { ok:true };
+  } catch(e){
+    return { ok:false, reason: e.message };
+  }
+}
+
+/* 删卡时留墓碑，否则下次从云端拉取又会把它带回来 */
+async function pushCharGone(acc, id, action){
+  if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
+  if (!Gh.canWrite()) return { ok:false, reason:'no-token' };
+  try {
+    await GhC.update(t => {
+      t.cards[acc.name] = getChars(acc.name);
+      t.gone[acc.name] = t.gone[acc.name] || {};
+      t.gone[acc.name][id] = now();
+      return t;
+    }, `${action || 'del'}: ${acc.name}`);
+    return { ok:true };
+  } catch(e){
+    return { ok:false, reason: e.message };
+  }
+}
+
+function cloudBadge(){
+  if (!Gh.on()) return '本机';
+  return Gh.canWrite() ? '云端·可写' : '云端·只读';
+}
+
+/* =====================================================================
+   人物卡导入（无限人物卡 0.7 模板）
+   纯前端零依赖：自己解 zip + DecompressionStream 解压 + DOMParser 读 XML，
+   不引 SheetJS，离线也能跑。
+   ===================================================================== */
+
+const Xlsx = {
+  async inflateRaw(bytes){
+    if (typeof DecompressionStream === 'undefined') throw new Error('这个浏览器不支持解压，换 Chrome / Edge 打开');
+    const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  },
+
+  async open(file){
+    const self = this;
+    const buf = await file.arrayBuffer();
+    const dv = new DataView(buf);
+    const u8 = new Uint8Array(buf);
+    const td = new TextDecoder('utf-8');
+
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--){
+      if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('这不是 xlsx（找不到 zip 结尾）');
+
+    const total = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    const entries = {};
+    for (let i = 0; i < total; i++){
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const method = dv.getUint16(p + 10, true);
+      const csize  = dv.getUint32(p + 20, true);
+      const nl     = dv.getUint16(p + 28, true);
+      const el     = dv.getUint16(p + 30, true);
+      const cl     = dv.getUint16(p + 32, true);
+      const lho    = dv.getUint32(p + 42, true);
+      const name   = td.decode(u8.subarray(p + 46, p + 46 + nl));
+      entries[name] = { method, csize, lho };
+      p += 46 + nl + el + cl;
+    }
+
+    async function readRaw(name){
+      const e = entries[name]; if (!e) return null;
+      const lp = e.lho;
+      if (dv.getUint32(lp, true) !== 0x04034b50) throw new Error('zip 结构损坏：' + name);
+      const nl = dv.getUint16(lp + 26, true);
+      const el = dv.getUint16(lp + 28, true);
+      const start = lp + 30 + nl + el;
+      const raw = u8.subarray(start, start + e.csize);
+      if (e.method === 0) return raw;
+      if (e.method === 8) return await self.inflateRaw(raw);
+      throw new Error('不支持的压缩方式 ' + e.method);
+    }
+    async function readText(name){
+      const b = await readRaw(name);
+      return b ? td.decode(b) : null;
+    }
+
+    /* 共享字符串 */
+    let strings = [];
+    const ssText = await readText('xl/sharedStrings.xml');
+    if (ssText){
+      const doc = new DOMParser().parseFromString(ssText, 'application/xml');
+      strings = Array.from(doc.getElementsByTagName('si')).map(si => {
+        let t = '';
+        for (const n of si.getElementsByTagName('t')) t += n.textContent;
+        return t;
+      });
+    }
+
+    /* 工作表名 → 文件路径 */
+    const wbText = await readText('xl/workbook.xml');
+    if (!wbText) throw new Error('读不到 workbook.xml');
+    const wb = new DOMParser().parseFromString(wbText, 'application/xml');
+    const relsText = await readText('xl/_rels/workbook.xml.rels');
+    const ridMap = {};
+    if (relsText){
+      const rels = new DOMParser().parseFromString(relsText, 'application/xml');
+      for (const r of rels.getElementsByTagName('Relationship')){
+        ridMap[r.getAttribute('Id')] = r.getAttribute('Target');
+      }
+    }
+    const sheetPath = {};
+    for (const s of wb.getElementsByTagName('sheet')){
+      const nm = s.getAttribute('name');
+      const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+      let t = ridMap[rid] || '';
+      t = t.replace(/^\/?xl\//, '');
+      if (t) sheetPath[nm] = 'xl/' + t;
+    }
+
+    const cache = {};
+    async function grid(nm){
+      if (cache[nm]) return cache[nm];
+      const path = sheetPath[nm];
+      const map = new Map();
+      if (!path){ cache[nm] = map; return map; }
+      const text = await readText(path);
+      if (!text){ cache[nm] = map; return map; }
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      for (const row of doc.getElementsByTagName('row')){
+        const r = row.getAttribute('r');
+        for (const c of row.getElementsByTagName('c')){
+          const ref = c.getAttribute('r');
+          if (!ref) continue;
+          const col = ref.replace(/[0-9]/g, '');
+          const t = c.getAttribute('t');
+          let v = '';
+          const is = c.getElementsByTagName('is')[0];
+          const vn = c.getElementsByTagName('v')[0];
+          if (is) v = is.textContent;
+          else if (vn) v = (t === 's') ? (strings[parseInt(vn.textContent, 10)] || '') : vn.textContent;
+          if (v !== '') map.set(col + r, v);
+        }
+      }
+      cache[nm] = map;
+      return map;
+    }
+
+    return { sheetNames: Object.keys(sheetPath), files: Object.keys(entries), grid };
+  }
+};
+
+/* 模板里的固定位置（无限人物卡 0.7 版） */
+const CARD_DIMS = [
+  { key:'int',   name:'智力',     col:'B', vcol:'C' },
+  { key:'spi',   name:'精神力',   col:'D', vcol:'E' },
+  { key:'cell',  name:'细胞活性', col:'F', vcol:'G' },
+  { key:'nerve', name:'神经反应', col:'H', vcol:'I' },
+  { key:'mus',   name:'肌肉强度', col:'J', vcol:'K' },
+  { key:'imm',   name:'免疫力',   col:'L', vcol:'M' }
+];
+const CARD_TALENTS = [
+  { key:'物系', col:'B' }, { key:'魔系', col:'D' }, { key:'科系', col:'F' },
+  { key:'驾驶', col:'H' }, { key:'精神力', col:'J' }
+];
+
+function num(v){
+  if (v == null) return null;
+  const n = parseFloat(String(v).replace(/[^\d.\-]/g, ''));
+  return isNaN(n) ? null : n;
+}
+/* 模板里没填的格子常是公式留下的 0，这里当空处理 */
+const nz = v => {
+  const t = (v || '').trim();
+  return /^0(\.0+)?$/.test(t) ? '' : t;
+};
+const ptn = v => { const n = num(v); return n == null ? 0 : n; };
+
+async function parseCardFile(file){
+  const book = await Xlsx.open(file);
+  if (!book.sheetNames.includes('人物卡')) {
+    throw new Error('这张表里没有「人物卡」页，确认用的是无限人物卡模板');
+  }
+
+  const g1 = await book.grid('人物卡');
+  const g2 = await book.grid('强化及道具总览');
+  const get = ref => (g1.get(ref) || '').trim();
+  const get2 = ref => (g2 && g2.get(ref) || '').trim();
+
+  const attrs = CARD_DIMS.map(d => ({
+    key: d.key,
+    name: d.name,
+    cur:   num(nz(get(d.col + 20))),
+    init:  num(nz(get(d.vcol + 21))),
+    boost: num(nz(get(d.vcol + 22))) || 0,
+    train: num(nz(get(d.vcol + 23))) || 0,
+    cap:   num(nz(get(d.vcol + 24)))
+  }));
+
+  const talents = {};
+  CARD_TALENTS.forEach(t => { talents[t.key] = nz(get(t.col + 63)); });
+
+  const skills = [], equips = [], warLog = [];
+  if (g2){
+    for (let r = 4; r <= 98; r++){
+      const s = {
+        name: nz(get2('B' + r)), lv: nz(get2('D' + r)), prof: nz(get2('E' + r)),
+        cat: nz(get2('F' + r)), src: nz(get2('G' + r)), eff: nz(get2('H' + r))
+      };
+      if (s.name) skills.push(s);
+      const e = {
+        name: nz(get2('O' + r)), lv: nz(get2('Q' + r)), qty: nz(get2('R' + r)),
+        cat: nz(get2('S' + r)), src: nz(get2('T' + r)), eff: nz(get2('U' + r))
+      };
+      if (e.name) equips.push(e);
+    }
+  }
+
+  /* 战历：71 行起。左侧收入（B 场次 / C 来源 / G 奖励点 / I-K-L-M 支线）
+     右侧支出（O 场次 / P 去向 / T 奖励点 / V-W-X-Y-Z 支线） */
+  const gain = { S:0, A:0, B:0, C:0, D:0 };
+  const spend = { S:0, A:0, B:0, C:0, D:0 };
+  const KEYS = ['S','A','B','C','D'];
+
+  /* 战历：71 行起，到 100 行止（103 行往下是「合计」块和填写说明，不能当成记录读） */
+  for (let r = 71; r <= 100; r++){
+    const inRow = {
+      dir: '入',
+      turn: nz(get('B' + r)),
+      src:  nz(get('C' + r)) || nz(get('D' + r)) || nz(get('E' + r)) || nz(get('F' + r)),
+      pt:   nz(get('G' + r)),
+      br: { S: get('I' + r), A: get('J' + r), B: get('K' + r), C: get('L' + r), D: get('M' + r) }
+    };
+    if (inRow.turn || inRow.src || inRow.pt){
+      KEYS.forEach(k => { gain[k] += ptn(inRow.br[k]); });
+      warLog.push(inRow);
+    }
+
+    const outRow = {
+      dir: '出',
+      turn: nz(get('O' + r)),
+      src:  nz(get('P' + r)),
+      pt:   nz(get('T' + r)),
+      br: { S: get('V' + r), A: get('W' + r), B: get('X' + r), C: get('Y' + r), D: get('Z' + r) }
+    };
+    if (outRow.turn || outRow.src || outRow.pt){
+      KEYS.forEach(k => { spend[k] += ptn(outRow.br[k]); });
+      warLog.push(outRow);
+    }
+  }
+
+  const left = {};
+  KEYS.forEach(k => { left[k] = gain[k] - spend[k]; });
+  const reg = {};
+  KEYS.forEach(k => { reg[k] = nz(get(({ S:'I', A:'J', B:'K', C:'L', D:'M' })[k] + 28)); });
+
+  const data = {
+    player:     nz(get('C4')),
+    age:        nz(get('C5')),
+    body:       nz(get('E5')),
+    sex:        nz(get('C6')),
+    identity:   nz(get('E6')),
+    world:      nz(get('P3')),
+    background: nz(get('P14')),
+    attrs, talents,
+    points:     nz(get('D27')) || '0',
+    branches: { gain, spend, left, reg },
+    skills, equips, warLog,
+    hasImage: book.files.some(n => /^xl\/media\//i.test(n))
+  };
+
+  const name = nz(get('C3'));
+  const missing = [];
+  if (!name) missing.push('姓名');
+  if (!data.player) missing.push('玩家');
+  if (!attrs.some(a => a.init != null)) missing.push('六维初始值');
+  if (!Object.values(talents).some(Boolean)) missing.push('五项天赋');
+  if (!skills.length && !equips.length) missing.push('强化及道具总览');
+
+  return { name, data, missing };
+}
+
+/* 派生值：先给一套固定算法，界面上标了来源，后面可以改 */
+function deriveStats(data){
+  const cur = k => {
+    const a = (data.attrs || []).find(x => x.key === k);
+    if (!a) return null;
+    if (a.cur != null) return a.cur;
+    if (a.init != null) return (a.init || 0) + (a.boost || 0) + (a.train || 0);
+    return null;
+  };
+  const cell = cur('cell'), imm = cur('imm'), mus = cur('mus');
+  return {
+    hp:  (cell != null || imm != null) ? Math.round((cell || 0) + (imm || 0)) : null,
+    pow: mus != null ? mus : null
+  };
+}
+
+/* ---------- 信息条 ---------- */
+function infoCardHtml(ch, acc){
+  if (!ch){
+    return `<div class="info-card">
+      <div class="ic-name">还没有角色</div>
+      <div class="ic-camp">${esc(acc.role)}　·　<span class="dim">${cloudBadge()}</span></div>
+      <div class="note" style="margin:10px 0 12px">上传一张无限人物卡（.xlsx），六维、天赋、兑换、战历会读进这里。</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" data-act="gen">导入角色卡</button>
+        ${Gh.on() ? `<button class="btn" data-act="pullchars">从云端刷新卡表</button>` : ''}
+      </div>
+    </div>`;
+  }
+
+  const d = ch.data || {};
+  const attrs = (d.attrs || []).map(a => `
+    <div class="attr-row">
+      <span class="an">${esc(a.name)}</span>
+      <span class="av">${a.cur != null ? a.cur : (a.init != null ? a.init : '—')}</span>
+      <span class="ar">${a.init != null ? a.init : '—'} → ${a.cap != null ? a.cap : '—'}</span>
+    </div>`).join('');
+
+  const talents = Object.entries(d.talents || {}).filter(([, v]) => v)
+    .map(([k, v]) => `<i class="chip">${esc(k)} ${esc(v)}</i>`).join('');
+
+  const KEYS = ['S','A','B','C','D'];
+  const br = d.branches || {};
+  const left = br.left || {};
+  const gain = br.gain || {};
+
+  const chip = (k, n) => `<i class="chip">${n}${k}</i>`;
+  const leftChips = KEYS.filter(k => (left[k] || 0) > 0).map(k => chip(k, left[k])).join('');
+  const gainText = KEYS.filter(k => (gain[k] || 0) > 0).map(k => `${gain[k]}${k}`).join(' ') || '—';
+
+  const ex = [...(d.skills || []).map(s => s.name), ...(d.equips || []).map(e => e.name)];
+  const exText = ex.length
+    ? `${ex.slice(0, 5).map(esc).join('、')}${ex.length > 5 ? ` 等 ${ex.length} 项` : ''}`
+    : '<span class="dim">卡里没填</span>';
+
+  const meta = [d.player, d.sex, d.age, d.body].filter(Boolean).map(v => esc(String(v))).join('　·　');
+
+  return `<div class="info-card has-tools">
+    <div class="ic-tools">
+      <button class="dot-btn${CardMenu.open ? ' on' : ''}" data-act="cardmenu"
+        title="卡面设置" aria-label="卡面设置" aria-expanded="${CardMenu.open}">⋯</button>
+      ${CardMenu.open ? `<div class="ic-menu">
+        <button data-act="reimport">重新导入同类卡</button>
+        <button data-act="exportcard">导出卡面数据（.json）</button>
+        ${Gh.on() ? `<div class="sep"></div>
+        <button data-act="pullchars">从云端刷新卡表</button>
+        ${Gh.canWrite() ? `<button data-act="pushchars">把本机卡表传到云端</button>` : ''}` : ''}
+        <div class="sep"></div>
+        <button class="danger" data-act="delchar">删除这个角色</button>
+      </div>` : ''}
+    </div>
+    <div class="ic-body">
+    <div class="ic-name">${esc(ch.name)}</div>
+    <div class="ic-camp">${esc(ch.camp || acc.role)}　·　立绘待接入　·　<span class="dim">${cloudBadge()}</span></div>
+    ${meta ? `<div class="ic-meta">${meta}</div>` : ''}
+    ${d.identity ? `<div class="ic-meta dim">${esc(String(d.identity).slice(0, 30))}</div>` : ''}
+
+    <div class="kv">
+      <div class="k">生命</div><div class="v">${ch.hp != null ? ch.hp : '—'} <span class="dim">（细胞活性+免疫力）</span></div>
+      <div class="k">力量</div><div class="v">${ch.pow != null ? ch.pow : '—'} <span class="dim">（肌肉强度）</span></div>
+      <div class="k">奖励点</div><div class="v">${esc(d.points || '0')}</div>
+      <div class="k">支线结余</div><div class="v">${leftChips || '<span class="dim">已用完</span>'}</div>
+      <div class="k">累计支线</div><div class="v dim">${esc(gainText)} <span style="opacity:.6">（按战历汇总）</span></div>
+    </div>
+
+    <div class="sec-title">六 维（当前 / 初始 → 上限）</div>
+    <div class="attr-grid">${attrs || '<div class="dim" style="font-size:12px">卡里没填</div>'}</div>
+
+    <div class="sec-title">天 赋</div>
+    <div>${talents || '<span class="dim" style="font-size:12px">卡里没填</span>'}</div>
+
+    <div class="sec-title">兑 换（${ex.length} 项）</div>
+    <div class="sub-list">${exText}</div>
+
+    <div class="sec-title">战 历（${(d.warLog || []).length} 条）</div>
+    <div class="sub-list">${(d.warLog || []).length
+      ? d.warLog.slice(0, 6).map(w => `<div>${esc(w.dir)} · ${esc(w.turn || '—')} · ${esc((w.src || '').slice(0, 18))} ${w.pt ? '· ' + esc(w.pt) : ''}</div>`).join('')
+      : '<span class="dim">卡里没填</span>'}</div>
+
+    <div class="sec-title">形 象</div>
+    <div class="kv"><div class="k">卡内图</div><div class="v">${d.hasImage ? '有，待接入' : '无'}</div>
+      <div class="k">操作者</div><div class="v">${esc(acc.name)}</div></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- 事件绑定 ---------- */
+function bind(view){
+  // 启动页：标题连点 5 下 → 管理台
+  const bt = document.getElementById('bootTitle');
+  if (bt){
+    let n = 0, last = 0;
+    bt.addEventListener('click', ()=>{
+      const t = now();
+      n = (t - last < 700) ? n + 1 : 1; last = t;
+      if (n >= 5){ n = 0; openAdmin(); }
+    });
+  }
+
+  const form = document.getElementById('authForm');
+  if (form){
+    let tab = 'login';
+    document.querySelectorAll('.tabs button').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        tab = b.dataset.tab;
+        document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x===b));
+        document.getElementById('pass2Wrap').style.display = tab==='reg' ? '' : 'none';
+        document.getElementById('authBtn').textContent = tab==='reg' ? '注 册' : '登 录';
+        setMsg('');
+        if (tab==='reg' && Auth.mode()==='gh' && !Gh.canWrite()){
+          setMsg('云端模式下账号由主神开，玩家端只能登录。');
+        }
+        form.reset();
+      });
+    });
+    form.addEventListener('submit', async ev=>{
+      ev.preventDefault();
+      const btn = document.getElementById('authBtn');
+      const name = (form.name.value || '').trim();
+      const pass = form.pass.value || '';
+      const pass2 = form.pass2.value || '';
+      if (name.length < 3) return setMsg('账号至少 3 位');
+      if (pass.length < 4) return setMsg('密码至少 4 位');
+
+      btn.disabled = true;
+      const old = btn.textContent;
+      btn.textContent = '处 理 中…';
+      try {
+        if (tab === 'reg'){
+          if (pass !== pass2) { setMsg('两次密码不一样'); return; }
+          const r = await Auth.register(name, pass);
+          if (!r.ok) { setMsg(r.msg); return; }
+          setMsg('注册成功', true);
+          setTimeout(()=> go('#/role'), 260);
+        } else {
+          const r = await Auth.login(name, pass);
+          if (!r.ok) { setMsg(r.msg); return; }
+          go(r.role ? '#/lobby' : '#/role');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    });
+  }
+
+  const cf = document.getElementById('cloudCfg');
+  if (cf) cf.addEventListener('click', openCloudCfg);
+
+  const uc = document.getElementById('useCard');
+  if (uc) uc.addEventListener('click', openClaimCard);
+}
+
+function setMsg(t, ok){
+  const m = document.getElementById('authMsg');
+  if (!m) return;
+  m.textContent = t || '';
+  m.classList.toggle('ok', !!ok);
+}
+
+/* ---------- 全局点击代理 ---------- */
+/* 卡面设置菜单：点空白处 / 按 Esc 收起 */
+function rerenderHere(){
+  const acc = Sess.current(); if (!acc) return;
+  const h = String(location.hash || '');
+  if (h.includes('/room/')) render('room', acc, h.split('/room/')[1].split('/')[0]);
+  else if (h.includes('/lobby')) render('lobby', acc);
+}
+document.addEventListener('click', ev=>{
+  if (!CardMenu.open) return;
+  if (ev.target.closest && ev.target.closest('.ic-tools')) return;
+  CardMenu.open = false;
+  rerenderHere();
+}, true);
+document.addEventListener('keydown', ev=>{
+  if (CardMenu.open && ev.key === 'Escape' && !document.querySelector('.mask')){
+    CardMenu.open = false;
+    rerenderHere();
+  }
+});
+
+document.addEventListener('click', async ev=>{
+  const g = ev.target.closest('[data-go]');
+  if (g){ go(g.dataset.go); return; }
+
+  const rb = ev.target.closest('[data-role]');
+  if (rb){
+    const acc = Sess.current();
+    if (!acc) return go('#/boot');
+    await Auth.setRole(rb.dataset.role);
+    toast(`身份已定为「${rb.dataset.role}」`);
+    go('#/lobby');
+    return;
+  }
+
+  const swb = ev.target.closest('[data-sw]');
+  if (swb){
+    const acc2 = Sess.current();
+    if (!acc2) return;
+    setActiveId(acc2.name, swb.dataset.sw);
+    rerenderHere();
+    return;
+  }
+
+  const rlink = ev.target.closest('[data-room]');
+  if (rlink){ go('#/room/' + rlink.dataset.room); return; }
+
+  const a = ev.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.dataset.act;
+  const acc = Sess.current();
+  if (!acc) return;
+
+  if (act === 'quit'){
+    Sess.clear(); go('#/boot'); return;
+  }
+  if (act === 'manage'){ openAdmin(); return; }
+  if (act === 'gen'){ openCardImport(acc); return; }
+  if (act === 'cardmenu'){
+    CardMenu.open = !CardMenu.open;
+    rerenderHere();
+    return;
+  }
+  if (act === 'reimport'){ CardMenu.open = false; rerenderHere(); openCardImport(acc); return; }
+  if (act === 'exportcard'){ CardMenu.open = false; rerenderHere(); exportChar(acc); return; }
+  if (act === 'pullchars'){
+    CardMenu.open = false; rerenderHere();
+    toast('正在从云端拉卡表…');
+    pullChars(acc).then(r => {
+      if (r.ok){
+        rerenderHere();
+        toast(r.changed ? `云端同步完成，现在共 ${r.count} 张卡` : `云端没新东西，本机就是最新的（${r.count} 张）`);
+      } else {
+        toast('拉不到云端卡库：' + r.reason);
+      }
+    });
+    return;
+  }
+  if (act === 'pushchars'){
+    CardMenu.open = false; rerenderHere();
+    pushChars(acc, 'push').then(r => {
+      toast(r.ok ? `本机 ${getChars(acc.name).length} 张卡已传到云端` : ('传不上去：' + (r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason)));
+    });
+    return;
+  }
+  if (act === 'delchar'){
+    CardMenu.open = false;
+    rerenderHere();
+    const wantId = activeId(acc.name);
+    const ch0 = getChars(acc.name).find(c => c.id === wantId) || getChars(acc.name)[0];
+    if (ch0) openDeleteChar(acc, ch0.id);
+    return;
+  }
+  if (act === 'switch'){
+    if (!a.dataset.sw) return;
+    setActiveId(acc.name, a.dataset.sw);
+    rerenderHere();
+    return;
+  }
+  if (act === 'create'){
+    if (acc.role !== '主神'){ toast('轮回者不能创建房间，用主神给的 4 位房码加入'); return; }
+    openSceneDraft(acc);
+    return;
+  }
+  if (act === 'join'){
+    const input = document.getElementById('codeInput');
+    const code = (input && input.value || '').trim();
+    if (!/^\d{4}$/.test(code)) return toast('请填 4 位数字房码');
+    const r = joinRoom(acc, code);
+    if (!r.ok) return toast(r.msg);
+    go('#/room/' + r.room.code);
+    toast(`已进入房间 ${r.room.code}`);
+    return;
+  }
+  if (act === 'leaveroom'){
+    const code = a.dataset.code || '';
+    const room = findRoom(code);
+    const isMaster = room && room.owner === acc.name;
+    const goOut = () => {
+      leaveRoom(acc, code);
+      stopRoomTick();
+      go('#/lobby');
+      toast(isMaster ? '房间已解散' : '已离开房间');
+    };
+    if (isMaster){
+      openModal({
+        title: '解 散 房 间',
+        body: `<div class="warnbox">解散后这个 4 位房码作废，房间里的轮回者会被踢回大厅。已经导入的角色卡不受影响。</div>`,
+        footer: `<button class="btn" data-close>再想想</button><button class="btn primary" id="disbandOk">解散</button>`,
+        onMount(){ document.getElementById('disbandOk').addEventListener('click', ()=>{ closeModal(); goOut(); }); }
+      });
+      return;
+    }
+    goOut();
+    return;
+  }
+  if (act === 'start'){
+    const room = findRoom(a.dataset.code || '');
+    if (!room) return toast('房间已经不存在了');
+    if (room.owner !== acc.name) return toast('只有主神能开启演绎');
+    if (roomPlayers(room).length < 1) return toast('至少要 1 名轮回者才能开启演绎');
+    toast('加载动画与舞台在 G2 / G3 接入，这里先占住按钮位置');
+    return;
+  }
+});
+
+/* ---------- 导入角色卡 ---------- */
+let pendingCard = null;
+
+function cardPreviewHtml(res){
+  const d = res.data;
+  const st = deriveStats(d);
+  const dims = (d.attrs || []).map(a => `
+    <div class="attr-row"><span class="an">${esc(a.name)}</span>
+      <span class="av">${a.init != null ? a.init : '—'}</span>
+      <span class="ar">→ ${a.cap != null ? a.cap : '—'}</span></div>`).join('');
+  const tal = Object.entries(d.talents || {})
+    .map(([k, v]) => `<i class="chip">${esc(k)} ${esc(v || '—')}</i>`).join('');
+  const ex = [...(d.skills || []).map(s => s.name), ...(d.equips || []).map(e => e.name)];
+
+  return `
+    <div class="sec-title">读 到 的 内 容</div>
+    <div class="kv">
+      <div class="k">姓名</div><div class="v">${esc(res.name || '（空）')}</div>
+      <div class="k">玩家</div><div class="v">${esc(d.player || '—')}</div>
+      <div class="k">生命</div><div class="v">${st.hp != null ? st.hp : '—'}</div>
+      <div class="k">力量</div><div class="v">${st.pow != null ? st.pow : '—'}</div>
+      <div class="k">奖励点</div><div class="v">${esc(d.points || '0')}</div>
+      <div class="k">兑换</div><div class="v">${ex.length} 项</div>
+    </div>
+    <div class="sec-title">六 维</div>
+    <div class="attr-grid">${dims || '<span class="dim">没读到</span>'}</div>
+    <div class="sec-title">天 赋</div>
+    <div>${tal}</div>
+    ${res.missing.length ? `<div class="warnbox" style="margin-top:12px">这几项没读到：${res.missing.map(esc).join('、')}。可以照旧导入，之后在卡里补。</div>` : ''}
+    <div style="margin-top:14px"><button class="btn primary" data-card-ok>确认导入</button></div>`;
+}
+
+function commitCard(acc, res){
+  const d = res.data;
+  const st = deriveStats(d);
+  const name = res.name || ('未命名 ' + new Date().toLocaleString('zh-CN'));
+  const list = getChars(acc.name).slice();
+  const idx = list.findIndex(c => c.name === name);
+  const obj = {
+    id: idx >= 0 ? list[idx].id : 'c' + now().toString(36),
+    name,
+    camp: acc.role,
+    hp: st.hp,
+    pow: st.pow,
+    tags: Object.entries(d.talents || {}).filter(([, v]) => v).map(([k, v]) => k + v),
+    ex: [...(d.skills || []).map(s => s.name), ...(d.equips || []).map(e => e.name)],
+    data: d,
+    src: 'xlsx',
+    at: now()
+  };
+  if (idx >= 0) list[idx] = obj; else list.push(obj);
+  setChars(acc.name, list);
+  setActiveId(acc.name, obj.id);
+  return obj;
+}
+
+function exportChar(acc){
+  const wantId = activeId(acc.name);
+  const list = getChars(acc.name);
+  const ch = list.find(c => c.id === wantId) || list[0];
+  if (!ch) return toast('这台电脑上还没有角色卡');
+  const payload = { app: 'trpg-stage', type: 'char', ver: 1, exportedAt: new Date().toISOString(), char: ch };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${ch.name || '角色卡'}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 4000);
+  toast(`已导出「${ch.name}」的卡面数据`);
+}
+
+function openDeleteChar(acc, id){
+  const list = getChars(acc.name);
+  const ch = list.find(c => c.id === id);
+  if (!ch) return toast('这张卡已经不在了');
+
+  const d = ch.data || {};
+  const nEx = (d.skills || []).length + (d.equips || []).length;
+  const nLog = (d.warLog || []).length;
+  const nAttr = (d.attrs || []).length;
+
+  openModal({
+    title: '删 除 角 色 卡',
+    body: `
+      <div class="warnbox">
+        删掉「<b>${esc(ch.name)}</b>」这张卡？这台电脑上会一起清掉：
+        六维 ${nAttr} 项 · 天赋 · 兑换 ${nEx} 项 · 战历 ${nLog} 条 · 奖励点 ${esc(d.points || '0')}。<br>
+        删完只剩你原来那份 xlsx，想回来得重新导入一次。
+      </div>
+      <div class="kv">
+        <div class="k">角色</div><div class="v">${esc(ch.name)}</div>
+        <div class="k">操作者</div><div class="v">${esc(acc.name)}</div>
+        <div class="k">卡表剩余</div><div class="v">${list.length} 张 → ${Math.max(0, list.length - 1)} 张</div>
+        <div class="k">导入时间</div><div class="v">${fmt(ch.at)}</div>
+      </div>
+      <div class="note">${Gh.on()
+        ? '只删这台电脑上的这张卡；云端卡库里会记一条「已删」，别的电脑下次同步也不会把它拉回来。GitHub 上的账号表、你的原始 xlsx 都不动。'
+        : '只删这台电脑上的这张卡，GitHub 上的账号表、你的原始 xlsx 都不动。'}</div>`,
+    footer: `<button class="btn" data-close>取 消</button>
+             <button class="btn" id="okDel" style="background:#8e1a2c;border-color:#8e1a2c;color:#fff">删 除</button>`,
+    onMount(){
+      document.getElementById('okDel').addEventListener('click', ()=>{
+        const rest = list.filter(c => c.id !== id);
+        setChars(acc.name, rest);
+        if (activeId(acc.name) === id) setActiveId(acc.name, rest[0] ? rest[0].id : null);
+        closeModal();
+        render('lobby', acc);
+        toast('已删除「' + ch.name + '」');
+        if (Gh.on()){
+          pushCharGone(acc, id, 'del').then(r => {
+            toast(r.ok
+              ? `已删除「${ch.name}」· 云端也已标记删除`
+              : `已删除「${ch.name}」· 云端没同步（${r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason}）`);
+          });
+        }
+      });
+    }
+  });
+}
+
+function openCardImport(acc){
+  pendingCard = null;
+  openModal({
+    title: '导 入 角 色 卡',
+    body: `
+      <div class="note" style="margin:0 0 12px">
+        用《无限人物卡 0.7 版》模板填好再传。这里只读数据（六维 / 天赋 / 兑换 / 奖励点 / 战历），立绘后面单独接。
+      </div>
+      <div class="warnbox">「人物卡」和「强化及道具总览」两页必须保留，页名别改。</div>
+      <div class="field" style="margin-top:12px"><label>选择 .xlsx 文件</label>
+        <input type="file" id="cardFile" accept=".xlsx">
+      </div>
+      <div id="cardMsg" class="note" style="margin:10px 0 0"></div>
+      <div id="cardPrev"></div>`,
+    footer: `<button class="btn" data-close>取消</button>`,
+    onMount(mask){
+      const inp = mask.querySelector('#cardFile');
+      const msg = mask.querySelector('#cardMsg');
+      inp.addEventListener('change', async ()=>{
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        msg.className = 'note';
+        msg.textContent = '正在解表…';
+        mask.querySelector('#cardPrev').innerHTML = '';
+        try {
+          pendingCard = await parseCardFile(f);
+          msg.className = 'note ok';
+          msg.textContent = '读完了，核对一下再导入。';
+          mask.querySelector('#cardPrev').innerHTML = cardPreviewHtml(pendingCard);
+        } catch (e){
+          pendingCard = null;
+          msg.className = 'note bad';
+          msg.textContent = '读不了：' + e.message;
+        }
+      });
+      mask.addEventListener('click', ev=>{
+        if (!ev.target.closest('[data-card-ok]')) return;
+        if (!pendingCard) return;
+        const obj = commitCard(acc, pendingCard);
+        pendingCard = null;
+        closeModal();
+        render('lobby', acc);
+        toast(`已导入「${obj.name}」`);
+        if (Gh.on()){
+          pushChars(acc, 'import').then(r => {
+            toast(r.ok
+              ? `已导入「${obj.name}」· 已同步云端`
+              : `已导入「${obj.name}」· 云端没同步（${r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason}）`);
+          });
+        }
+      });
+    }
+  });
+}
+
+/* ---------- 建房：场景描述闸门 ---------- */
+function openSceneDraft(acc){
+  const draft = Store.get(KEY.draft, {})[acc.name] || '';
+  openModal({
+    title: '创 建 房 间 · 第 一 步',
+    body: `
+      <div class="warnbox">这一步不能跳过：房间开起来之前，主神必须先写下这一场的场景描述。</div>
+      <div class="field"><label>场景描述（写地貌、天气、光线，越具体越好）</label>
+        <textarea id="sceneText" placeholder="例：废弃医院的走廊，瓷砖剥落，尽头的灯管一闪一闪，地面有积水反光。">${esc(draft)}</textarea>
+      </div>
+      <div class="note">写完后系统会据此生成场景，并让主神角色落在战场右侧。场景生成在 G4 接入。</div>`,
+    footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="sceneOk">写好了</button>`,
+    onMount(root){
+      document.getElementById('sceneOk').addEventListener('click', ()=>{
+        const txt = (document.getElementById('sceneText').value || '').trim();
+        if (!txt){ toast('场景描述不能为空'); return; }
+        const all = Store.get(KEY.draft, {}); all[acc.name] = txt; Store.set(KEY.draft, all);
+        const r = createRoom(acc, txt);
+        closeModal();
+        go('#/room/' + r.code);
+        toast(`房间已开，房码 ${r.code}`);
+      });
+    }
+  });
+}
+
+/* ---------- 弹层骨架 ---------- */
+let modalHandlers = null;
+function openModal({ title, body, footer, onMount }){
+  closeModal();
+  const mask = document.createElement('div');
+  mask.className = 'mask';
+  mask.innerHTML = `
+    <div class="modal">
+      <div class="modal-h"><h2>${title}</h2><button class="x" data-close aria-label="关闭">×</button></div>
+      <div class="modal-b">${body}</div>
+      ${footer ? `<div class="modal-f">${footer}</div>` : ''}
+    </div>`;
+  document.body.appendChild(mask);
+  mask.addEventListener('click', ev=>{
+    if (ev.target === mask || ev.target.closest('[data-close]')) closeModal();
+  });
+  document.addEventListener('keydown', escClose);
+  if (onMount) onMount(mask);
+}
+function escClose(ev){ if (ev.key === 'Escape') closeModal(); }
+function closeModal(){
+  const m = document.querySelector('.mask');
+  if (m) m.remove();
+  document.removeEventListener('keydown', escClose);
+}
+
+/* ---------- 云端账号配置 ---------- */
+function openCloudCfg(){
+  const g = Gh.cfg();
+  const cloudEp = Cloud.cfg().endpoint || '';
+  const cur = Auth.mode();
+  openModal({
+    title: '账 号 存 哪',
+    body: `
+      <div class="mtabs" id="pvTabs">
+        <button data-pv="local" class="${cur==='local'?'on':''}">本机</button>
+        <button data-pv="gh" class="${cur==='gh'?'on':''}">GitHub 仓库</button>
+        <button data-pv="cloud" class="${cur==='cloud'?'on':''}">腾讯云</button>
+      </div>
+
+      <div id="pvLocal" class="pv" style="display:${cur==='local'?'':'none'}">
+        <div class="note" style="margin:0">账号只存在这台电脑的浏览器里（localStorage）。重名只在本机拦得住，页面发给别人后各存各的。</div>
+      </div>
+
+      <div id="pvGh" class="pv" style="display:${cur==='gh'?'':'none'}">
+        <div class="note" style="margin:0 0 12px">
+          在 GitHub 建一个仓库，把账号表当仓库里的一个 <code>.json</code> 文件。所有电脑读同一份，重名一次就拦住。
+        </div>
+        <div class="field"><label>仓库（用户名/仓库名）</label>
+          <input id="gRepo" placeholder="用户名/仓库名　例：3315928979/trpg-accounts" value="${esc(g.owner ? g.owner + '/' + g.repo : '')}">
+        </div>
+        <div class="field"><label>文件</label>
+          <input id="gPath" value="${esc(g.path)}" placeholder="accounts.json">
+        </div>
+        <div class="field"><label>分支</label>
+          <input id="gBranch" value="${esc(g.branch)}" placeholder="main">
+        </div>
+        <div class="field"><label>写入令牌（只有主神填）</label>
+          <input id="gToken" type="password" placeholder="github_pat_… 留空＝只读" value="${esc(g.token)}">
+        </div>
+        <div class="warnbox">令牌只留在你这台电脑的浏览器里，不写进仓库、不发给别人。玩家不留令牌＝只能读表，改不了任何东西。</div>
+        <div id="ghMsg" class="note"></div>
+      </div>
+
+      <div id="pvCloud" class="pv" style="display:${cur==='cloud'?'':'none'}">
+        <div class="note" style="margin:0 0 12px">腾讯云开发云函数的访问地址，形如 <code>https://xxx.service.tcloudbase.com/account</code>。</div>
+        <div class="field"><label>访问地址</label>
+          <input id="ep" placeholder="https://xxxx.service.tcloudbase.com/account" value="${esc(cloudEp)}">
+        </div>
+      </div>`,
+    footer: `<button class="btn" data-close>取消</button>
+             <button class="btn" id="pvTest">测 试 连 接</button>
+             <button class="btn primary" id="pvSave">保 存</button>`,
+    onMount(){
+      let pv = cur;
+      const mask = document.querySelector('.mask');
+      mask.querySelectorAll('#pvTabs button').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          pv = b.dataset.pv;
+          mask.querySelectorAll('#pvTabs button').forEach(x=>x.classList.toggle('on', x===b));
+          ['local','gh','cloud'].forEach(k=>{
+            mask.querySelector('#pv' + k[0].toUpperCase() + k.slice(1)).style.display = (k===pv) ? '' : 'none';
+          });
+        });
+      });
+
+      mask.querySelector('#pvTest').addEventListener('click', async ()=>{
+        const msg = mask.querySelector('#ghMsg');
+        if (pv !== 'gh') return toast('先切到 GitHub 仓库再测');
+        const parts = mask.querySelector('#gRepo').value.trim().split('/');
+        if (parts.length !== 2 || !parts[0] || !parts[1]) return toast('仓库要写成 用户名/仓库名');
+        Gh.save({
+          owner: parts[0], repo: parts[1],
+          path: mask.querySelector('#gPath').value,
+          branch: mask.querySelector('#gBranch').value,
+          token: mask.querySelector('#gToken').value
+        });
+        msg.className = 'note';
+        msg.textContent = '正在连…';
+        try {
+          const r = await Gh.read();
+          const n = (r.table.accounts || []).length;
+          msg.className = 'note ok';
+          msg.textContent = r.empty
+            ? '连上了，仓库里还没有这个文件，保存时会自动建。'
+            : `连上了，表里 ${n} 个账号。${Gh.canWrite() ? '写入令牌可用。' : '当前只读。'}`;
+        } catch(e){
+          msg.className = 'note bad';
+          msg.textContent = '连不上：' + e.message;
+        }
+      });
+
+      mask.querySelector('#pvSave').addEventListener('click', ()=>{
+        if (pv === 'local'){
+          Gh.clear(); Cloud.save('');
+          closeModal(); render('auth', null);
+          toast('已改成本机账号');
+          return;
+        }
+        if (pv === 'gh'){
+          const parts = mask.querySelector('#gRepo').value.trim().split('/');
+          if (parts.length !== 2 || !parts[0] || !parts[1]) return toast('仓库要写成 用户名/仓库名');
+          Gh.save({
+            owner: parts[0], repo: parts[1],
+            path: mask.querySelector('#gPath').value,
+            branch: mask.querySelector('#gBranch').value,
+            token: mask.querySelector('#gToken').value
+          });
+          Cloud.save('');
+          closeModal(); render('auth', null);
+          toast('已切到 GitHub 云端账号');
+          return;
+        }
+        const v = mask.querySelector('#ep').value.trim();
+        if (v && !/^https:\/\//.test(v)) return toast('地址要以 https:// 开头');
+        Gh.clear();
+        Cloud.save(v);
+        closeModal(); render('auth', null);
+        toast('已切到腾讯云账号');
+      });
+    }
+  });
+}
+
+/* ---------- 管理台 ---------- */
+/* ---------- 账号卡：玩家端建档 ---------- */
+function openClaimCard(){
+  openModal({
+    title: '用 账 号 卡 建 档',
+    body: `
+      <div class="note" style="margin:0 0 12px">
+        把主神发给你的一整段 <code>TK-…</code> 粘进来。卡里已经写死了账号名和身份，粘进来不用再选。
+      </div>
+      <div class="field"><label>账号卡</label>
+        <textarea id="cardIn" class="mono" rows="3" placeholder="TK-xxxx-xxxx-xxxx-…" spellcheck="false"></textarea>
+      </div>
+      <div id="cardInfo" class="note"></div>
+      <div id="cardPass" style="display:none">
+        <div class="field" style="margin-top:14px"><label>给这个账号设个密码</label><input id="cp1" type="password" maxlength="24" placeholder="至少 4 位"></div>
+        <div class="field"><label>再输一次</label><input id="cp2" type="password" maxlength="24"></div>
+      </div>`,
+    footer: `<button class="btn" data-close>取 消</button>
+             <button class="btn primary" id="cardOk" disabled>建 档 并 进 入</button>`,
+    onMount(mask){
+      const ta = mask.querySelector('#cardIn');
+      const info = mask.querySelector('#cardInfo');
+      const okBtn = mask.querySelector('#cardOk');
+      const passBox = mask.querySelector('#cardPass');
+      let parsed = null;
+
+      const check = ()=>{
+        parsed = Card.parse(ta.value);
+        if (!parsed.ok){
+          info.className = ta.value.trim() ? 'note bad' : 'note';
+          info.textContent = ta.value.trim() ? parsed.msg : '';
+          passBox.style.display = 'none';
+          okBtn.disabled = true;
+          return;
+        }
+        const p = parsed.p;
+        const exists = Acc.find(p.u);
+        info.className = 'note ok';
+        info.innerHTML = `账号 <b>${esc(p.u)}</b>　身份 <b>${esc(p.r)}</b>`
+          + (exists ? `<br><span style="color:#e08396">这台电脑上已经有「${esc(p.u)}」了，直接用密码登录就行，卡不用再粘。</span>` : '');
+        passBox.style.display = exists ? 'none' : '';
+        okBtn.disabled = !!exists;
+      };
+
+      ta.addEventListener('input', check);
+      ta.addEventListener('paste', ()=> setTimeout(check, 30));
+
+      okBtn.addEventListener('click', ()=>{
+        if (!parsed || !parsed.ok) return;
+        const p1 = mask.querySelector('#cp1').value;
+        const p2 = mask.querySelector('#cp2').value;
+        if (p1.length < 4) return toast('密码至少 4 位');
+        if (p1 !== p2) return toast('两次密码不一样');
+        const r = Acc.register(parsed.p.u, p1, parsed.p.r);
+        if (!r.ok) return toast(r.msg);
+        Sess.set({ name: parsed.p.u, role: parsed.p.r, cloud: false, card: parsed.p.i || null });
+        AccCache.touch(parsed.p.u, parsed.p.r);
+        closeModal();
+        toast(`建档完成：${parsed.p.u}`);
+        setTimeout(()=> go('#/lobby'), 200);
+      });
+    }
+  });
+}
+
+/* ---------- 账号卡：管理员端签发 ---------- */
+function renderIssueList(){
+  const box = document.getElementById('issueList');
+  if (!box) return;
+  const list = Store.get(KEY.issue, []).slice().reverse();
+  box.innerHTML = list.length ? `<table>
+      <thead><tr><th>#</th><th>账号</th><th>身份</th><th>签发时间</th></tr></thead>
+      <tbody>${list.map(x=>`<tr><td>${x.i}</td><td>${esc(x.u)}</td><td>${esc(x.r)}</td><td>${fmt(x.t)}</td></tr>`).join('')}</tbody>
+    </table>` : `<div class="empty">还没签发过账号卡</div>`;
+}
+
+function makeCard(){
+  const uEl = document.getElementById('iu');
+  const rEl = document.getElementById('ir');
+  if (!uEl || !rEl) return;
+  const u = uEl.value.trim();
+  const r = rEl.value;
+  if (u.length < 3) return toast('账号名至少 3 位');
+  if (u.length > 16) return toast('账号名最多 16 位');
+
+  const list = Store.get(KEY.issue, []);
+  if (list.some(x => x.u === u)) return toast(`已经给「${u}」签过了，往下看名单`);
+  if (Acc.find(u)) return toast('本机已经有这个账号，不用再签');
+
+  const i = list.reduce((m, x) => Math.max(m, x.i || 0), 0) + 1;
+  const card = Card.make(u, r, i);
+  list.push({ i, u, r, t: now() });
+  Store.set(KEY.issue, list);
+
+  const out = document.getElementById('cardOut');
+  out.innerHTML = `
+    <div class="note ok" style="margin:10px 0 8px">第 ${i} 号卡已生成。把下面整段发给「${esc(u)}」，少一个字符就验不过。</div>
+    <textarea id="cardText" class="mono" rows="3" readonly>${esc(card)}</textarea>
+    <button class="btn" id="copyCard" style="margin-top:8px">复 制 这 段</button>`;
+  document.getElementById('copyCard').addEventListener('click', ()=>{
+    const t = document.getElementById('cardText');
+    t.focus(); t.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch(e){}
+    if (!done && navigator.clipboard) navigator.clipboard.writeText(t.value).then(()=> toast('已复制')).catch(()=> toast('复制失败，手动全选'));
+    else toast(done ? '已复制' : '复制失败，手动全选');
+  });
+
+  uEl.value = '';
+  renderIssueList();
+}
+
+function mountIssue(){
+  const btn = document.getElementById('mkCard');
+  if (btn) btn.addEventListener('click', makeCard);
+  renderIssueList();
+}
+
+function openAdmin(){
+  if (Gh.on()) return adminGhPanel();
+
+  if (Cloud.on()){
+    const s = Sess.get();
+    if (!s) return toast('先登录一个账号');
+    if (!s.isAdmin) return claimAdminModal();
+    return adminCloudPanel();
+  }
+
+  const pass = Store.get(KEY.pass, null);
+
+  if (!pass){
+    openModal({
+      title: '管 理 台 · 首 次 设 置 口 令',
+      body: `
+        <div class="warnbox">管理台能看到本机所有账号的明文密码，第一次进来先给这里设一道口令。</div>
+        <div class="field"><label>设置口令</label><input id="p1" type="password" maxlength="24"></div>
+        <div class="field"><label>再输一次</label><input id="p2" type="password" maxlength="24"></div>
+        <div class="note">口令只存这台电脑。忘了可以走「忘记口令」重置。</div>`,
+      footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="setPass">设 置</button>`,
+      onMount(){
+        document.getElementById('setPass').addEventListener('click', ()=>{
+          const a = document.getElementById('p1').value, b = document.getElementById('p2').value;
+          if (a.length < 4) return toast('口令至少 4 位');
+          if (a !== b) return toast('两次输入不一致');
+          Store.set(KEY.pass, a);
+          toast('口令已设置');
+          adminPanel();
+        });
+      }
+    });
+    return;
+  }
+
+  openModal({
+    title: '管 理 台 · 验 证',
+    body: `
+      <div class="field"><label>口令</label><input id="pIn" type="password" maxlength="24"></div>
+      <div class="note"><a href="javascript:void 0" id="forgot" style="color:#c9a35a">忘记口令？</a></div>`,
+    footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="verify">进 入</button>`,
+    onMount(){
+      const inp = document.getElementById('pIn');
+      inp.focus();
+      inp.addEventListener('keydown', e=>{ if (e.key === 'Enter') document.getElementById('verify').click(); });
+      document.getElementById('verify').addEventListener('click', ()=>{
+        if (inp.value !== pass) return toast('口令不对');
+        adminPanel();
+      });
+      document.getElementById('forgot').addEventListener('click', forgotPass);
+    }
+  });
+}
+
+function forgotPass(){
+  const list = Acc.all();
+  openModal({
+    title: '重 置 口 令',
+    body: list.length
+      ? `<div class="warnbox">重置需要证明你本机有账号：填任意一个已注册账号的账号名和密码。</div>
+         <div class="field"><label>账号</label><input id="fa"></div>
+         <div class="field"><label>密码</label><input id="fp" type="password"></div>`
+      : `<div class="warnbox">本机还没有任何账号，没有可验证的凭据。先注册一个账号再来重置。</div>`,
+    footer: `<button class="btn" data-close>取消</button>${list.length ? '<button class="btn primary" id="doReset">重 置</button>' : ''}`,
+    onMount(){
+      const btn = document.getElementById('doReset');
+      if (!btn) return;
+      btn.addEventListener('click', ()=>{
+        const n = document.getElementById('fa').value.trim();
+        const p = document.getElementById('fp').value;
+        const acc = Acc.find(n);
+        if (!acc || acc.pass !== p) return toast('账号或密码不对');
+        Store.del(KEY.pass);
+        toast('口令已清除，请重新设置');
+        openAdmin();
+      });
+    }
+  });
+}
+
+/* ---------- 云端管理员：认领 / 读表 ---------- */
+function claimAdminModal(){
+  const s = Sess.get();
+  openModal({
+    title: '管 理 台 · 认 领 管 理 员',
+    body: `
+      <div class="warnbox">云端模式下管理员是绑在账号上的，一个环境里只能有一个。
+      先把你在云函数里设的环境变量 <code>ADMIN_KEY</code> 填进来认领。</div>
+      <div class="field"><label>管理员口令</label><input id="ak" type="password" maxlength="64" placeholder="云函数环境变量 ADMIN_KEY 的值"></div>
+      <div class="note">口令只存在云函数里，页面不保存，认领完就用不到了。</div>`,
+    footer: `<button class="btn" data-close>关 闭</button><button class="btn primary" id="akOk">认 领</button>`,
+    onMount(){
+      document.getElementById('akOk').addEventListener('click', async ()=>{
+        const key = document.getElementById('ak').value;
+        if (!key) return toast('先填口令');
+        try {
+          const r = await Cloud.call('claimAdmin', { name: s.name, token: s.token, key });
+          if (!r.ok) return toast(r.msg || '认领失败');
+          Sess.patch({ isAdmin: true });
+          closeModal();
+          toast('已认领管理员');
+          adminCloudPanel();
+        } catch(e){ toast('连不上云端：' + e.message); }
+      });
+    }
+  });
+}
+
+async function adminCloudPanel(){
+  openModal({
+    title: '管 理 台',
+    body: `<div class="empty">正在读取云端账号…</div>`,
+    footer: `<button class="btn" data-close>关 闭</button>`
+  });
+  const s = Sess.get();
+  let r;
+  try { r = await Cloud.call('adminList', { name: s.name, token: s.token }); }
+  catch(e){ closeModal(); return toast('连不上云端：' + e.message); }
+  if (!r.ok){ closeModal(); return toast(r.msg || '读取失败'); }
+
+  const mask = document.querySelector('.mask'); if (!mask) return;
+  const body = mask.querySelector('.modal-b');
+  const list = r.list || [];
+
+  body.innerHTML = `
+    <div class="warnbox">这个管理台只对管理员账号开放。别人拿到的页面里按钮是隐藏的，就算改前端脚本，云端也会拒绝。</div>
+    <table>
+      <thead><tr><th>账号</th><th>身份</th><th>管理员</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+      <tbody>${list.length ? list.map(u=>`<tr>
+        <td>${esc(u.name)}</td>
+        <td>${esc(u.role || '未选')}</td>
+        <td>${u.isAdmin ? '是' : ''}</td>
+        <td>${fmt(u.createdAt)}</td>
+        <td>${fmt(u.lastLogin)}</td>
+        <td>${u.loginCount || 0}</td>
+      </tr>`).join('') : `<tr><td colspan="6" style="text-align:center;color:#4f5768">还没有账号</td></tr>`}</tbody>
+    </table>
+    <div class="note">密码在云端是 scrypt 哈希，任何人（包括你）都取不回明文，本机也不再保存。</div>`;
+}
+
+/* ---------- GitHub 云端管理台 ---------- */
+async function adminGhPanel(){
+  const can = Gh.canWrite();
+  openModal({
+    title: '管 理 台 · 云 端 账 号 表',
+    body: `<div class="empty">正在读仓库…</div>`,
+    footer: `<button class="btn" data-close>关 闭</button>`
+  });
+  let r;
+  try { r = await Gh.read(); }
+  catch(e){ closeModal(); return toast('读不到仓库：' + e.message); }
+  if (!r.table.accounts) r.table.accounts = [];
+
+  const mask = document.querySelector('.mask'); if (!mask) return;
+  const body = mask.querySelector('.modal-b');
+  const list = r.table.accounts.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  const c = Gh.cfg();
+
+  const rows = list.length ? list.map(u=>`<tr>
+      <td>${esc(u.name)}</td>
+      <td>${esc(u.role || '未选')}</td>
+      <td>${fmt(u.createdAt)}</td>
+      <td>${fmt(u.lastLogin)}</td>
+      <td>${u.loginCount || 0}</td>
+      ${can ? `<td class="ops">
+        <button class="mini" data-gact="role" data-gn="${esc(u.name)}">改身份</button>
+        <button class="mini" data-gact="reset" data-gn="${esc(u.name)}">重置密码</button>
+        <button class="mini danger" data-gact="del" data-gn="${esc(u.name)}">删</button>
+      </td>` : ''}
+    </tr>`).join('')
+    : `<tr><td colspan="${can?6:5}" style="text-align:center;color:#4f5768">表里还没有账号</td></tr>`;
+
+  body.innerHTML = `
+    <div class="warnbox">${can
+      ? '这台电脑填了写入令牌，是唯一能改这张表的人。令牌别发给别人。'
+      : '这台电脑没有写入令牌，只能看不能改。'}</div>
+    <div class="ghrepo mono">${esc(c.owner)}/${esc(c.repo)} · ${esc(c.path)} · ${esc(c.branch)}${r.stale ? ' · 用的是离线缓存' : ''}</div>
+    ${can ? `
+    <div class="ghnew">
+      <input id="gn" maxlength="16" placeholder="账号名">
+      <input id="gp" maxlength="24" placeholder="初始密码">
+      <select id="gr"><option value="">未选身份</option><option>主神</option><option>轮回者</option></select>
+      <button class="btn primary" id="gadd">开 号</button>
+    </div>` : ''}
+    <table>
+      <thead><tr><th>账号</th><th>身份</th><th>建档</th><th>最近登录</th><th>次数</th>${can?'<th>操作</th>':''}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="note">密码在云端只存 PBKDF2 哈希，取不回明文；重置就是换一个新密码告诉对方。</div>`;
+
+  if (can){
+    body.querySelector('#gadd').addEventListener('click', async ()=>{
+      const n = body.querySelector('#gn').value.trim();
+      const p = body.querySelector('#gp').value;
+      const role = body.querySelector('#gr').value || null;
+      if (n.length < 3) return toast('账号至少 3 位');
+      if (p.length < 4) return toast('密码至少 4 位');
+      const salt = Hash.rand(16);
+      const hash = await Hash.derive(p, salt);
+      try {
+        await Gh.update(t => {
+          t.accounts = t.accounts || [];
+          if (t.accounts.some(a => a.name === n)) throw new Error('这个账号名已经有人在用');
+          t.accounts.push({ name:n, role, salt, iter:120000, hash, createdAt: now(), lastLogin:null, loginCount:0 });
+          return t;
+        }, 'open account: ' + n);
+        toast('已开号：' + n);
+        adminGhPanel();
+      } catch(e){ toast(e.message); }
+    });
+
+    body.querySelectorAll('[data-gact]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const name = btn.dataset.gn;
+        const act = btn.dataset.gact;
+        if (act === 'reset') return ghResetPass(name);
+        if (act === 'del'){
+          try {
+            await Gh.update(t => {
+              t.accounts = (t.accounts || []).filter(a => a.name !== name);
+              return t;
+            }, 'delete: ' + name);
+            toast('已删除 ' + name);
+            adminGhPanel();
+          } catch(e){ toast(e.message); }
+          return;
+        }
+        if (act === 'role'){
+          try {
+            await Gh.update(t => {
+              const x = (t.accounts || []).find(a => a.name === name);
+              if (!x) throw new Error('账号没了');
+              x.role = x.role === '主神' ? '轮回者' : (x.role === '轮回者' ? null : '主神');
+              return t;
+            }, 'role: ' + name);
+            adminGhPanel();
+          } catch(e){ toast(e.message); }
+        }
+      });
+    });
+  }
+}
+
+function ghResetPass(name){
+  openModal({
+    title: '重 置 密 码 · ' + name,
+    body: `
+      <div class="field"><label>新密码</label><input id="np" maxlength="24" placeholder="至少 4 位"></div>
+      <div class="note">改完把新密码口头告诉对方，他自己登录。</div>`,
+    footer: `<button class="btn" data-close>取消</button><button class="btn primary" id="npOk">确 定</button>`,
+    onMount(){
+      document.getElementById('npOk').addEventListener('click', async ()=>{
+        const p = document.getElementById('np').value;
+        if (p.length < 4) return toast('密码至少 4 位');
+        const salt = Hash.rand(16);
+        const hash = await Hash.derive(p, salt);
+        try {
+          await Gh.update(t => {
+            const x = (t.accounts || []).find(a => a.name === name);
+            if (!x) throw new Error('账号没了');
+            x.salt = salt; x.hash = hash; x.iter = 120000;
+            return t;
+          }, 'reset pass: ' + name);
+          closeModal(); toast('密码已重置'); adminGhPanel();
+        } catch(e){ toast(e.message); }
+      });
+    }
+  });
+}
+
+function accNote(){
+  return Gh.on()
+    ? '当前是 GitHub 云端模式：账号表在仓库里，密码只存哈希，这里看不到明文。'
+    : Cloud.on()
+    ? '当前是云端账号模式：密码在云端以 scrypt 哈希保存，这里看不到明文；下表只列这台电脑登录过的账号。'
+    : '当前是本机账号模式：密码按需求明文保存在这台电脑，不联网、不外发。';
+}
+
+function adminPanel(tab){
+  tab = tab || 'acc';
+  const accs = Cloud.on()
+    ? AccCache.all().map(a => ({ name:a.name, role:a.role, pass:'— 云端哈希', createdAt:null, lastLogin:a.lastLogin, loginCount:a.count }))
+    : Acc.all();
+  const rooms = Store.get(KEY.rooms, []);
+
+  const head = `
+    <div class="mtabs">
+      <button data-mtab="acc" class="${tab==='acc'?'on':''}">账 号</button>
+      <button data-mtab="issue" class="${tab==='issue'?'on':''}">签发账号卡</button>
+      <button data-mtab="room" class="${tab==='room'?'on':''}">房间档案</button>
+      <button data-mtab="story" class="${tab==='story'?'on':''}">剧 情</button>
+    </div>`;
+
+  let body = head;
+
+  if (tab === 'acc'){
+    body += accs.length ? `
+      <table>
+        <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+        <tbody>${accs.map(a=>`<tr>
+          <td>${esc(a.name)}</td>
+          <td class="mono">${esc(a.pass)}</td>
+          <td>${esc(a.role || '未选')}</td>
+          <td>${fmt(a.createdAt)}</td>
+          <td>${fmt(a.lastLogin)}</td>
+          <td>${a.loginCount || 0}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div class="note">${accNote()}</div>`
+      : `<div class="empty">本机还没有账号</div>`;
+  }
+
+  if (tab === 'issue'){
+    body += `
+      <div class="note" style="margin:0 0 14px">
+        签一张卡 ＝ 给一个人开一个账号。卡里写死了账号名和身份，只有拿到这张卡的人能在自己电脑上建出这个名字，
+        陌生人自助注册是注册不出重名号的。
+      </div>
+      <div class="field"><label>账号名（写玩家的名字）</label>
+        <input id="iu" maxlength="16" placeholder="3~16 位，签完固定死在卡里">
+      </div>
+      <div class="field"><label>身份</label>
+        <select id="ir">
+          <option value="轮回者">轮回者（拿卡进场，不能开房）</option>
+          <option value="主神">主神（能开房、能开演）</option>
+        </select>
+      </div>
+      <button class="btn primary" id="mkCard">生 成 账 号 卡</button>
+      <div id="cardOut"></div>
+      <div class="sec-title">已 签 发 名 单</div>
+      <div id="issueList"></div>`;
+  }
+
+  if (tab === 'room'){
+    body += rooms.length ? rooms.map(r=>`<div class="rec"><b>${esc(r.code)}</b> · ${esc(r.side)}　${esc(r.members)}</div>`).join('')
+      : `<div class="empty">房间系统在 G3 接入，这里会记录房码、身份、成员、时长、RP 条数</div>`;
+  }
+
+  if (tab === 'story'){
+    body += `<div class="empty">战报在 G2 接入，这里会显示总览剧情（参与者 / 回合数 / 每回合谁用什么招打谁掉多少 / 收场血量）与完整时间线</div>`;
+  }
+
+  openModal({
+    title: '管 理 台',
+    body,
+    footer: `
+      <button class="btn" id="wipe" style="margin-right:auto;border-color:rgba(200,16,46,.5);color:#e08396">清空本机记录</button>
+      <button class="btn" data-close>关 闭</button>`,
+    onMount(root){
+      root.querySelectorAll('[data-mtab]').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          b.classList.add('on');
+          adminPanelKeep(b.dataset.mtab);
+        });
+      });
+      const wipe = document.getElementById('wipe');
+      if (wipe) wipe.addEventListener('click', wipeConfirm);
+      if (tab === 'issue') mountIssue();
+    }
+  });
+}
+
+// 切管理台子页时保持同一层弹层，不叠加
+function adminPanelKeep(tab){
+  const mask = document.querySelector('.mask');
+  const bodyEl = mask && mask.querySelector('.modal-b');
+  const footer = mask && mask.querySelector('.modal-f');
+  if (!bodyEl) return adminPanel(tab);
+
+  const accs = Cloud.on()
+    ? AccCache.all().map(a => ({ name:a.name, role:a.role, pass:'— 云端哈希', createdAt:null, lastLogin:a.lastLogin, loginCount:a.count }))
+    : Acc.all();
+  const rooms = Store.get(KEY.rooms, []);
+  let html = `<div class="mtabs">
+      <button data-mtab="acc" class="${tab==='acc'?'on':''}">账 号</button>
+      <button data-mtab="issue" class="${tab==='issue'?'on':''}">签发账号卡</button>
+      <button data-mtab="room" class="${tab==='room'?'on':''}">房间档案</button>
+      <button data-mtab="story" class="${tab==='story'?'on':''}">剧 情</button>
+    </div>`;
+
+  if (tab === 'acc'){
+    html += accs.length ? `<table>
+      <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+      <tbody>${accs.map(a=>`<tr>
+        <td>${esc(a.name)}</td><td class="mono">${esc(a.pass)}</td><td>${esc(a.role||'未选')}</td>
+        <td>${fmt(a.createdAt)}</td><td>${fmt(a.lastLogin)}</td><td>${a.loginCount||0}</td>
+      </tr>`).join('')}</tbody></table>
+      <div class="note">${accNote()}</div>` : `<div class="empty">本机还没有账号</div>`;
+  }
+  if (tab === 'issue'){
+    html += `
+      <div class="note" style="margin:0 0 14px">
+        签一张卡 ＝ 给一个人开一个账号。卡里写死了账号名和身份，只有拿到这张卡的人能在自己电脑上建出这个名字，
+        陌生人自助注册是注册不出重名号的。
+      </div>
+      <div class="field"><label>账号名（写玩家的名字）</label>
+        <input id="iu" maxlength="16" placeholder="3~16 位，签完固定死在卡里">
+      </div>
+      <div class="field"><label>身份</label>
+        <select id="ir">
+          <option value="轮回者">轮回者（拿卡进场，不能开房）</option>
+          <option value="主神">主神（能开房、能开演）</option>
+        </select>
+      </div>
+      <button class="btn primary" id="mkCard">生 成 账 号 卡</button>
+      <div id="cardOut"></div>
+      <div class="sec-title">已 签 发 名 单</div>
+      <div id="issueList"></div>`;
+  }
+  if (tab === 'room'){
+    html += rooms.length ? rooms.map(r=>`<div class="rec"><b>${esc(r.code)}</b> · ${esc(r.side)}　${esc(r.members)}</div>`).join('')
+      : `<div class="empty">房间系统在 G3 接入，这里会记录房码、身份、成员、时长、RP 条数</div>`;
+  }
+  if (tab === 'story'){
+    html += `<div class="empty">战报在 G2 接入，这里会显示总览剧情与完整时间线</div>`;
+  }
+
+  bodyEl.innerHTML = html;
+  bodyEl.querySelectorAll('[data-mtab]').forEach(b=>{
+    b.addEventListener('click', ()=> adminPanelKeep(b.dataset.mtab));
+  });
+  const wipe = footer.querySelector('#wipe');
+  if (wipe) wipe.onclick = wipeConfirm;
+  if (tab === 'issue') mountIssue();
+}
+
+function wipeConfirm(){
+  openModal({
+    title: '清 空 本 机 记 录',
+    body: `<div class="warnbox">会删掉这台电脑上的全部账号、角色、房间记录、场景草稿。<br>
+      管理台口令会保留，删完回到启动页。</div>
+      <div class="note">这个操作不可撤销。</div>`,
+    footer: `<button class="btn" data-close>算了</button><button class="btn primary" id="doWipe">确 认 清 空</button>`,
+    onMount(){
+      document.getElementById('doWipe').addEventListener('click', ()=>{
+        Store.del(KEY.acc); Store.del(KEY.sess); Store.del(KEY.rooms);
+        Store.del(KEY.chars); Store.del(KEY.draft);
+        closeModal(); go('#/boot');
+        setTimeout(()=> toast('已清空本机记录'), 60);
+      });
+    }
+  });
+}
+
+/* ---------- 水印清理（宿主层注入的角标） ---------- */
+(function killWatermark(){
+  const sel = '[class*="watermark"],[class*="Watermark"],[id*="watermark"],[class*="ai-badge"],[class*="AIGenerated"],[class*="aiGenerated"]';
+  const sweep = ()=>{
+    document.querySelectorAll(sel).forEach(el => {
+      const t = (el.textContent || '').trim();
+      if (!t) { el.remove(); return; }
+      if (/AI|生成|豆包|水印/.test(t)) el.remove();
+    });
+  };
+  const mo = new MutationObserver(sweep);
+  mo.observe(document.documentElement, { childList:true, subtree:true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+  else sweep();
+})();
+
+/* ---------- 启动 ---------- */
+window.addEventListener('hashchange', route);
+if (!location.hash) location.hash = '#/boot';
+route();
+</script>
+</body>
+</html>
