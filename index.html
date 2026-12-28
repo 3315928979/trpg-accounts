@@ -174,11 +174,7 @@ input,textarea{font-family:inherit}
   width:78%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.05),transparent 70%);
   pointer-events:none;
 }
-.char-img{
-  height:88%;max-height:88%;object-fit:contain;object-position:bottom center;
-  filter:drop-shadow(0 24px 40px rgba(0,0,0,.85));
-  margin-bottom:2%;
-}
+
 .stage-holder{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   padding-left:min(340px,26vw);
@@ -1664,7 +1660,7 @@ function viewLobby(acc){
           <h3>当前阶段 <span>F4 / 10</span></h3>
           <div class="note" style="margin:0">
             已接通：注册 · 登录 · 身份分流 · 自助注册（不需要审批）· 注销 · 大厅版式 · 管理台（账号/卡库/房间总览）· 人物卡数据导入（0.7 模板）· 卡面增删 · 卡库上云 · 房间界面版式<br>
-            待接通：形象帧管线（F5-b）· 跨设备联机（G3）· 战斗演出（G1 G2）· 场景生成（G4）
+            待接通：跨设备联机（G3）· 战斗演出（G1 G2）· 场景生成（G4）
           </div>
         </div>
       </aside>
@@ -1686,7 +1682,7 @@ function stagePaneHtml(acc, ch){
   return `<section class="stage-pane">
     <div class="stage-holder">
       <div class="ph"></div>
-      <div class="hint">立绘帧待接入（F5-b）　·　先看左边的卡面</div>
+      <div class="hint">版面占位　·　卡面信息在左边</div>
     </div>
     ${infoCardHtml(ch, acc)}
   </section>`;
@@ -2144,11 +2140,6 @@ async function parseCardFile(file){
   const reg = {};
   KEYS.forEach(k => { reg[k] = nz(get(({ S:'I', A:'J', B:'K', C:'L', D:'M' })[k] + 28)); });
 
-  /* 卡面图：把 xl/media 里第一张图抽出来，缩成 dataURL 存进卡里 */
-  let img = '';
-  if (book.media && book.media.length){
-    try { img = await imgToDataUrl(await book.readRaw(book.media[0]), book.media[0]); } catch(e){ img = ''; }
-  }
 
   const data = {
     player:     nz(get('C4')),
@@ -2161,9 +2152,7 @@ async function parseCardFile(file){
     attrs, talents,
     points:     nz(get('D27')) || '0',
     branches: { gain, spend, left, reg },
-    skills, equips, warLog,
-    hasImage: !!img,
-    img
+    skills, equips, warLog
   };
 
   const name = nz(get('C3'));
@@ -2660,7 +2649,7 @@ function openCardImport(acc){
     title: '导 入 角 色 卡',
     body: `
       <div class="note" style="margin:0 0 12px">
-        用《无限人物卡 0.7 版》模板填好再传。这里只读数据（六维 / 天赋 / 兑换 / 奖励点 / 战历），立绘后面单独接。
+        用《无限人物卡 0.7 版》模板填好再传。这里只读数据（六维 / 天赋 / 兑换 / 奖励点 / 战历）。
       </div>
       <div class="warnbox">「人物卡」和「强化及道具总览」两页必须保留，页名别改。</div>
       <div class="field" style="margin-top:12px"><label>选择 .xlsx 文件</label>
@@ -3832,40 +3821,6 @@ function wipeConfirm(){
 })();
 
 
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* =====================================================================
-/* ---------- 卡面图缩略：xlsx 内嵌图 → 限宽 360 的 dataURL ---------- */
-function imgToDataUrl(bytes, name){
-  const ext = ((name || '').split('.').pop() || 'png').toLowerCase();
-  const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : 'image/' + ext;
-  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
-  return new Promise((res, rej) => {
-    const im = new Image();
-    im.onload = () => {
-      const max = 360, k = Math.min(1, max / Math.max(im.width, im.height));
-      const cv = document.createElement('canvas');
-      cv.width = Math.max(1, Math.round(im.width * k));
-      cv.height = Math.max(1, Math.round(im.height * k));
-      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-      URL.revokeObjectURL(url);
-      res(cv.toDataURL('image/jpeg', .82));
-    };
-    im.onerror = e => { URL.revokeObjectURL(url); rej(e); };
-    im.src = url;
-  });
-}
 /* ---------- 启动 ---------- */
 window.addEventListener('hashchange', route);
 if (!location.hash) location.hash = '#/boot';
