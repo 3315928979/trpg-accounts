@@ -798,10 +798,15 @@ window.PUPPET_DATA={"rig":{"views":{"左正侧面":{"bbox":[540,290,1092,1257],"
     cfg = cfg || {};
     var view = cfg.view || VIEWS[0], act = cfg.action || 'idle';
     var t0 = performance.now(), acc0 = 0, stopped = false, raf = 0, caps = cfg.caps !== false, joints = !!cfg.joints;
+    var lastDraw = 0, MIN_GAP = 1000 / 40;   /* 不追 60 帧：省 CPU，皮偶用不着那么高的帧率 */
     var ctx = canvas.getContext('2d');
 
     function frame(now) {
       if (stopped) return;
+      raf = requestAnimationFrame(frame);
+      if (document.hidden) return;                       /* 切到别的标签页就别画了 */
+      if (now - lastDraw < MIN_GAP) return;
+      lastDraw = now;
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       var cw = Math.max(1, canvas.clientWidth), chh = Math.max(1, canvas.clientHeight);
       if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(chh * dpr)) {
@@ -817,7 +822,6 @@ window.PUPPET_DATA={"rig":{"views":{"左正侧面":{"bbox":[540,290,1092,1257],"
           fit.x - fit.s * (MIRROR[view] ? -1 : 1) * ((RIG.views[view].bbox[0] + RIG.views[view].bbox[2]) / 2),
           fit.y - fit.s * (pose.squash || 1) * RIG.views[view].bbox[3]]);
       }
-      raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
 
@@ -4332,5 +4336,24 @@ if (/[?&]stat=1/.test(location.search)){
     requestAnimationFrame(tick);
   })(t0);
 }
+</script><script>
+/* __BOOT_GUARD__ 兜底：万一脚本被拦（安全软件/浏览器扩展/file:// 限制），不要再白屏 */
+setTimeout(function(){
+  try{
+    var app = document.getElementById('app');
+    if (app && app.children.length === 0){
+      app.innerHTML = '<div style="max-width:640px;margin:16vh auto;padding:22px 24px;border:1px solid #3a1220;border-left:3px solid #c8102e;border-radius:10px;background:rgba(12,15,21,.95);color:#cfd6e2;font:14px/1.9 system-ui,\'Microsoft YaHei\',sans-serif">'
+        + '<div style="font-size:17px;font-weight:700;color:#fff;margin-bottom:10px">页面没有正常启动</div>'
+        + '<div>这说明文件本身在，但里面的脚本没跑起来。按顺序试三件事：</div>'
+        + '<ol style="margin:10px 0 0 20px;padding:0">'
+        + '<li>换成 Chrome 或 Edge 打开这个 <b>index.html</b>（别的浏览器/内置预览可能拦脚本）</li>'
+        + '<li>如果这个文件是从网上下载来的：右键 → 属性 → 勾「解除锁定」→ 再打开</li>'
+        + '<li>关掉拦截脚本的扩展（广告拦截、脚本管理类），然后 Ctrl+F5 强刷</li>'
+        + '</ol>'
+        + '<div style="margin-top:10px;color:#7d8697">还能开的证据：线上版 https://3315928979.github.io/trpg-accounts/ 也是同一份文件。</div>'
+        + '</div>';
+    }
+  }catch(e){}
+}, 3000);
 </script></body>
 </html>
