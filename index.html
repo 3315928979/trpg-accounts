@@ -788,8 +788,19 @@ const EMB_PARTS = ['ghp_jvCu5mk','19bvYhQa6tGFjQWx6','cG2OAk0qUOI6'];
 const EMB_TOKEN = EMB_PARTS.join('');
 
 const Gh = {
-  /* 默认就指向这只仓库：任何新设备/新浏览器打开都直接是「云端模式」，不用先手动填账户连接端 */
-  cfg(){ return Store.get(GH_KEY, { owner:'3315928979', repo:'trpg-accounts', path:'accounts.json', branch:'main', token:'' }); },
+  /* 默认就指向这只仓库：任何新设备/新浏览器打开都直接是「云端模式」，不用先手动填账户连接端。
+     本机存过空值（早期版本点过"保存"但没填）也照样回落到默认仓库，避免整站退回"本机模式"登不上云端号。 */
+  cfg(){
+    const d = { owner:'3315928979', repo:'trpg-accounts', path:'accounts.json', branch:'main', token:'' };
+    const c = Store.get(GH_KEY, null) || {};
+    return {
+      owner:  (c.owner  || '').trim() || d.owner,
+      repo:   (c.repo   || '').trim() || d.repo,
+      path:   (c.path   || d.path).trim() || d.path,
+      branch: (c.branch || d.branch).trim() || d.branch,
+      token:  (c.token  || '').trim()
+    };
+  },
   save(o){
     Store.set(GH_KEY, {
       owner:  (o.owner  || '').trim(),
@@ -2415,7 +2426,7 @@ function bind(view){
       try {
         if (tab === 'reg'){
           if (pass !== pass2) { setMsg('两次密码不一样'); return; }
-          const r = await Auth.register(name, pass);
+          const r = await race(Auth.register(name, pass), 20000, '注册超时：云端 20 秒没回应。检查网络后重试');
           if (!r.ok) { setMsg(r.msg); return; }
           if (r.key){
             setMsg('注册成功', true);
@@ -2426,7 +2437,7 @@ function bind(view){
           setMsg('注册成功，账号已经在云端了', true);
           setTimeout(()=> go('#/role'), 260);
         } else {
-          const r = await Auth.login(name, pass);
+          const r = await race(Auth.login(name, pass), 15000, '登录超时：云端 15 秒没回应。检查网络，或点右下角「账户连接端」确认仓库与令牌');
           if (!r.ok) { setMsg(r.msg); return; }
           go(r.role ? '#/lobby' : '#/role');
         }
@@ -2447,6 +2458,13 @@ function bind(view){
   if (uk) uk.addEventListener('click', openKeyLogin);
 }
 
+/* 云端调用兜底：超过 ms 毫秒就当作失败返回，避免按钮永远停在"处理中…" */
+function race(p, ms, msg){
+  return Promise.race([
+    Promise.resolve(p).catch(e => ({ ok:false, msg: (e && e.message) ? e.message : String(e) })),
+    new Promise(res => setTimeout(() => res({ ok:false, msg }), ms))
+  ]);
+}
 function setMsg(t, ok){
   const m = document.getElementById('authMsg');
   if (!m) return;
