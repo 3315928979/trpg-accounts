@@ -3193,7 +3193,7 @@ async function adminCloudPanel(){
 
 /* ---------- GitHub 云端管理台 ---------- */
 async function adminGhPanel(){
-  const can = Gh.canWrite();
+  const can = Gh.writable();
   openModal({
     title: '管 理 台 · 云 端 账 号 表',
     body: `<div class="empty">正在读仓库…</div>`,
@@ -3259,13 +3259,11 @@ async function adminGhPanel(){
 
     <div class="secline">自 助 注 册 通 道</div>
     <div class="note" style="margin:0 0 8px">${Reg.on()
-      ? `已开通：注册簿 <code class="mono">${esc((Reg.init() || {}).gistId || '')}</code>。任何设备注册都直接写进这里，不用再把码发给你。${nSelf ? `　<b>${nSelf}</b> 个账号还没并进仓库表。` : ''}`
-      : '还没开通。点下面按钮生成一个"注册簿"，之后所有人自己注册、自己注销，不需要你审批。'}</div>
-    ${can ? (Reg.on()
+      ? `注册簿已开通 <code class="mono">${esc((Reg.init() || {}).gistId || '')}</code>，两边都认。${nSelf ? `　<b>${nSelf}</b> 个账号还没并进仓库表。` : ''}`
+      : '通道内置在页面里：任何设备打开就能自己注册、自己注销，写完立刻进仓库表，不用审批、不用发码。'}</div>
+    ${can && Reg.on()
       ? `<div class="ghnew" style="margin-bottom:8px"><button class="btn primary" id="regMerge" ${nSelf ? '' : 'disabled'}>把自助账号并进仓库表</button><span class="note" style="margin:0">并进仓库表后更稳，注册簿清空对应条目</span></div>`
-      : `<div class="note" style="margin:0 0 6px;color:#c9a35a">需要一串只勾了 <b>gist</b> 权限的令牌（不能碰仓库，公开在页面里也安全）。GitHub → Settings → Developer settings → Tokens (classic) → Generate new token → 只勾 gist。</div>
-         <div class="ghnew"><input id="regTk" type="password" placeholder="gist 专用令牌 ghp_…" style="min-width:320px"><button class="btn primary" id="regSetup">开 通 通 道</button></div>`
-      ) : '<div class="note" style="margin:0">开通与管理在管理员那台机器上做。</div>'}
+      : ''}
 
     ${can ? `
     <div class="secline">管 理 员 直 接 开 号</div>
