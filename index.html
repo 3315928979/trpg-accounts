@@ -5726,7 +5726,7 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
 
   /* 常用姿态块 */
   const RELAX  = {torso:0, head:0, shL:10, elL:14, shR:-10, elR:14, hipL:4, knL:6, hipR:-4, knR:6, propRot:186};
-  const COMBAT = {torso:-3, head:3, lean:0, shL:30, elL:34, shR:-34, elR:-64,
+  const COMBAT = {torso:-3, head:3, lean:0, shL:10, elL:16, shR:-22, elR:-50,
                   hipL:8, knL:12, hipR:-10, knR:14, propRot:96};
   const CROUCH = {y:0.14, torso:14, head:-10, shL:22, elL:30, shR:-26, elR:-40,
                   hipL:34, knL:-58, hipR:16, knR:-46, propRot:150};
@@ -5746,9 +5746,9 @@ const fg_metalC = l => fg_pick(FG_IDX.metal, l && l.propColor, 'steel');
     ]},
     stand_weapon: {n:'持械警戒', dur:2.2, loop:1, keys:[
       K(0.00, P(COMBAT)),
-      K(0.50, P(Object.assign({}, COMBAT, {y:-0.008, torso:-5, head:4, shR:-37, elR:-68, shL:32, propRot:94}))),
-      K(1.10, P(Object.assign({}, COMBAT, {y:0.003, torso:-2, head:2, shR:-32, elR:-61, propRot:98}))),
-      K(1.65, P(Object.assign({}, COMBAT, {y:-0.005, torso:-4, head:3.5, shR:-35, elR:-66, propRot:95}))),
+      K(0.50, P(Object.assign({}, COMBAT, {y:-0.008, torso:-5, head:4, shR:-26, elR:-56, shL:12, propRot:94}))),
+      K(1.10, P(Object.assign({}, COMBAT, {y:0.003, torso:-2, head:2, shR:-23, elR:-52, propRot:98}))),
+      K(1.65, P(Object.assign({}, COMBAT, {y:-0.005, torso:-4, head:3.5, shR:-25, elR:-55, propRot:95}))),
       K(2.20, P(COMBAT))
     ]},
     stand_pole: {n:'持械警戒·长柄', dur:2.3, loop:1, keys:[
