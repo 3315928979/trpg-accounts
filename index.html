@@ -341,6 +341,12 @@ td.ops{white-space:nowrap}
 .subtab td.dim{color:#8d96a6}
 .subtab td.wrapcell{white-space:normal;max-width:340px;color:#b9c0cc;line-height:1.55}
 .subtab .badge{margin-left:6px}
+/* 完整卡面预览：整页滚动，表格不自己滚 */
+.cardfull .sec-title:first-child{margin-top:0;border-top:none;padding-top:0}
+.cardfull .subtab{max-height:none;overflow:visible}
+.cardfull .subtab td.wrapcell{max-width:460px}
+.cardfull .subtab th,.cardfull .subtab td.num{white-space:nowrap}
+.cardfull .subtab td.name{white-space:normal;min-width:110px}
 /* 信息条：卡面原件行 */
 .ic-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px;font-size:11.5px;color:#8a94a6}
 .ic-file .mini{padding:3px 9px;font-size:11px}
@@ -1864,7 +1870,6 @@ function activeId(name){ return Store.get('trpg.active.' + name, null); }
 function setActiveId(name, id){ Store.set('trpg.active.' + name, id); }
 
 /* ---------- 卡面原文件（xlsx）：读取 / 下载 ---------- */
-const CARD_FILE_LIMIT = 2 * 1024 * 1024;   /* 超过 2MB 不存原件，免得把本机存储撑爆 */
 
 function fileToB64(file){
   return new Promise((ok, no) => {
@@ -1877,6 +1882,69 @@ function fileToB64(file){
     };
     fr.readAsDataURL(file);
   });
+}
+
+/* ---------- 卡面原件：存在仓库 cards/<卡id>.xlsx，按需取 ---------- */
+function bufToB64(buf){
+  const u = new Uint8Array(buf);
+  let bin = '';
+  const CH = 0x8000;
+  for (let i = 0; i < u.length; i += CH) bin += String.fromCharCode.apply(null, u.subarray(i, i + CH));
+  return btoa(bin);
+}
+function repoPathUrl(path){
+  const c = Gh.cfg();
+  return `https://raw.githubusercontent.com/${c.owner}/${c.repo}/${c.branch}/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+function repoApiUrl(path){
+  const c = Gh.cfg();
+  return `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+/* 导入后把原件传到仓库 cards/<卡id>.xlsx，并把 path 记到卡上 */
+async function uploadCardOriginal(acc, ch, file){
+  if (!file || !ch || !ch.id || !Gh.on() || !Gh.writable()) return null;
+  const path = 'cards/' + ch.id + '.xlsx';
+  try {
+    const b64 = await fileToB64(file);
+    let sha = null;
+    try {
+      const g = await cloudFetch(repoApiUrl(path) + '?ref=' + encodeURIComponent(Gh.cfg().branch),
+        { headers: Gh.headers(), cache: 'no-store' }, 15000);
+      if (g.ok){ const j = await g.json().catch(()=>({})); sha = j.sha || null; }
+    } catch(e){ /* 没取到就按新建处理 */ }
+    const body = { message: `cards: ${acc.name} 存卡面原件 ${ch.id}`, content: b64, branch: Gh.cfg().branch };
+    if (sha) body.sha = sha;
+    const res = await cloudFetch(repoApiUrl(path), {
+      method: 'PUT',
+      headers: Object.assign(Gh.headers(), { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body)
+    }, 60000);
+    if (!res.ok) throw new Error('put ' + res.status);
+    const list = getChars(acc.name).slice();
+    const i = list.findIndex(x => x.id === ch.id);
+    if (i >= 0){
+      list[i] = Object.assign({}, list[i], { file: { n: file.name || '人物卡.xlsx', size: file.size, path } });
+      setChars(acc.name, list);
+      ch.file = list[i].file;
+    }
+    return path;
+  } catch(e){ return null; }
+}
+/* 从仓库把原件取回来（返回 base64）：先走站点同源（最快），再退 raw */
+async function fetchRepoFile(path){
+  if (!path) return null;
+  const rel = path.split('/').map(encodeURIComponent).join('/');
+  const routes = [];
+  if (/^https?:$/.test(location.protocol)) routes.push({ url: rel + '?t=' + now(), ms: 30000 });
+  routes.push({ url: repoPathUrl(path), ms: 60000 });
+  for (let i = 0; i < routes.length; i++){
+    try {
+      const res = await cloudFetch(routes[i].url, { cache: 'no-store' }, routes[i].ms);
+      if (!res.ok) continue;
+      return bufToB64(await res.arrayBuffer());
+    } catch(e){ /* 这条路不通就换下一条 */ }
+  }
+  return null;
 }
 
 function b64Download(b64, name){
@@ -2324,9 +2392,10 @@ function infoCardHtml(ch, acc){
     ${d.identity ? `<div class="ic-meta dim">${esc(String(d.identity).slice(0, 30))}</div>` : ''}
     <div class="ic-file">
       <span class="dim">卡面原件</span>
-      ${(ch.file && ch.file.b64)
-        ? `<span class="mono-s">${esc(ch.file.n || '人物卡.xlsx')} · ${fmtKB(ch.file.size)}</span>`
-        : `<span class="dim">本机没存，去云端找</span>`}
+      ${(ch.file && ch.file.n)
+        ? `<span class="mono-s">${esc(ch.file.n)} · ${fmtKB(ch.file.size)}</span>`
+        : `<span class="dim">这份卡没存原件</span>`}
+      <button class="mini" data-act="fullcard" title="看这张卡读到的全部内容">完整卡面</button>
       <button class="mini" data-act="dlcard" title="下载当初上传的 .xlsx 原件">下载原件</button>
     </div>
 
@@ -2526,6 +2595,13 @@ document.addEventListener('click', async ev=>{
   if (act === 'reimport'){ CardMenu.open = false; rerenderHere(); openCardImport(acc); return; }
   if (act === 'exportcard'){ CardMenu.open = false; rerenderHere(); exportChar(acc); return; }
   if (act === 'dlcard'){ CardMenu.open = false; rerenderHere(); downloadCardFile(acc); return; }
+  if (act === 'fullcard'){
+    CardMenu.open = false;
+    const L = getChars(acc.name);
+    const ch = L.find(c => c.id === activeId(acc.name)) || L[0];
+    openCardFull(acc.name, ch);
+    return;
+  }
   if (act === 'pullchars'){
     CardMenu.open = false; rerenderHere();
     toast('正在从云端拉卡表…');
@@ -2657,8 +2733,8 @@ function commitCard(acc, res){
     data: d,
     src: 'xlsx',
     at: now(),
-    file: (res.file && res.file.b64)
-      ? { n: res.file.n || '人物卡.xlsx', size: res.file.size || 0, b64: res.file.b64 }
+    file: (res.file && res.file.n)
+      ? { n: res.file.n, size: res.file.size || 0, path: res.file.path || null }
       : null
   };
   if (idx >= 0) list[idx] = obj; else list.push(obj);
@@ -2672,25 +2748,127 @@ async function downloadCardFile(acc){
   const list = getChars(acc.name);
   const ch = list.find(c => c.id === activeId(acc.name)) || list[0];
   if (!ch) return toast('还没有角色卡');
-  const pick = f => (f && f.b64) ? f : null;
-  let f = pick(ch.file);
-  if (!f && Gh.on() && ch.id){
-    try {
-      toast('本机没存原件，正在去云端卡库找…');
-      const r = await GhC.read();
-      const t = GhC.norm(r.table);
-      const c2 = (t.cards[acc.name] || []).find(c => c.id === ch.id);
-      if (c2 && pick(c2.file)){
-        f = pick(c2.file);
-        const l2 = getChars(acc.name).slice();
-        const i2 = l2.findIndex(c => c.id === ch.id);
-        if (i2 >= 0){ l2[i2] = Object.assign({}, l2[i2], { file: f }); setChars(acc.name, l2); }
-      }
-    } catch(e){ /* 云端没读到就按没原件处理 */ }
-  }
-  if (!f) return toast('这张卡没存原件：导入时没保存原文件，或是加这个功能之前导入的卡，现在只能看读出来的数据');
+  if (ch.file && ch.file.b64) return b64Download(ch.file.b64, ch.file.n || '人物卡.xlsx'), toast('已开始下载「' + (ch.file.n || '人物卡.xlsx') + '」');
+  toast('正在取卡面原件…');
+  const f = await fetchCardFile(acc.name, ch);
+  if (!f) return toast('这张卡没存原件：导入时没保存原文件，或是加这个功能之前导入的卡，现在只能看读出来的内容');
   b64Download(f.b64, f.n || '人物卡.xlsx');
   toast('已开始下载「' + (f.n || '人物卡.xlsx') + '」');
+}
+
+/* ---------- 完整卡面预览（管理员端 / 玩家端共用） ---------- */
+function cardFullHtml(ch){
+  const d = ch.data || {};
+  const st = deriveStats(d);
+  const v = x => esc((x === undefined || x === null || x === '') ? '—' : String(x));
+  const table = (head, body, empty) => body
+    ? `<div class="subtab"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`
+    : `<div class="note" style="margin:0">${empty}</div>`;
+  const sec = (t, inner) => `<div class="sec-title">${t}</div>${inner}`;
+
+  const br = d.branches || {};
+  const L = br.left || {}, G = br.gain || {}, S = br.spend || {};
+  const KEYS = ['S','A','B','C','D'];
+  const brKv = `<div class="kv">
+      <div class="k">支线结余</div><div class="v">${KEYS.map(k => `${k} ${v(L[k] === undefined ? 0 : L[k])}`).join('　')}</div>
+      <div class="k">累计收入</div><div class="v dim">${KEYS.map(k => `${k} ${v(G[k] === undefined ? 0 : G[k])}`).join('　')}</div>
+      <div class="k">累计支出</div><div class="v dim">${KEYS.map(k => `${k} ${v(S[k] === undefined ? 0 : S[k])}`).join('　')}</div>
+    </div>`;
+
+  const attrBody = (d.attrs || []).map(a => `<tr>
+      <td class="name">${v(a.name)}</td><td class="num">${a.cur != null ? a.cur : '—'}</td>
+      <td class="num">${a.init != null ? a.init : '—'}</td><td class="num">${a.boost || 0}</td>
+      <td class="num">${a.train || 0}</td><td class="num">${a.cap != null ? a.cap : '—'}</td></tr>`).join('');
+
+  const skills = d.skills || [], equips = d.equips || [], warLog = d.warLog || [];
+  const skillBody = skills.map(s => `<tr><td class="name">${v(s.name)}</td><td class="num">${v(s.lv)}</td>
+      <td>${v(s.prof)}</td><td>${v(s.cat)}</td><td>${v(s.src)}</td><td class="wrapcell">${v(s.eff)}</td></tr>`).join('');
+  const equipBody = equips.map(e => `<tr><td class="name">${v(e.name)}</td><td class="num">${v(e.lv)}</td>
+      <td>${v(e.qty)}</td><td>${v(e.cat)}</td><td>${v(e.src)}</td><td class="wrapcell">${v(e.eff)}</td></tr>`).join('');
+  const warBody = warLog.map(w => `<tr><td>${w.dir === '入' ? '入账' : '支出'}</td><td>${v(w.turn)}</td>
+      <td>${v(w.src)}</td><td class="num">${v(w.pt)}</td>
+      ${KEYS.map(k => `<td class="num">${v((w.br || {})[k])}</td>`).join('')}</tr>`).join('');
+
+  const tal = Object.entries(d.talents || {})
+    .map(([k, val]) => `<i class="chip">${esc(k)} ${v(val)}</i>`).join('');
+  const fileRow = (ch.file && ch.file.n)
+    ? `<span class="mono-s">${esc(ch.file.n)} · ${fmtKB(ch.file.size || 0)}</span>`
+    : `<span class="dim">这份卡没存原件</span>`;
+
+  return `<div class="cardfull">
+    ${sec('基 本', `<div class="kv">
+      <div class="k">姓名</div><div class="v">${esc(ch.name || '未命名')}</div>
+      <div class="k">玩家</div><div class="v">${v(d.player)}</div>
+      <div class="k">性别</div><div class="v">${v(d.sex)}</div>
+      <div class="k">年龄</div><div class="v">${v(d.age)}</div>
+      <div class="k">体型</div><div class="v">${v(d.body)}</div>
+      <div class="k">身份</div><div class="v">${v(d.identity)}</div>
+      <div class="k">世界</div><div class="v">${v(d.world)}</div>
+      <div class="k">阵营</div><div class="v">${v(ch.camp)}</div>
+      <div class="k">导入时间</div><div class="v">${v(fmt(ch.at))}</div>
+      <div class="k">卡面原件</div><div class="v">${fileRow}</div>
+    </div>
+    ${d.background ? `<div class="note" style="margin:8px 0 0">背景：${esc(String(d.background).slice(0, 200))}</div>` : ''}`)}
+
+    ${sec('数 值', `<div class="kv">
+      <div class="k">生命</div><div class="v">${st.hp != null ? st.hp : '—'} <span class="dim">（细胞活性+免疫力）</span></div>
+      <div class="k">力量</div><div class="v">${st.pow != null ? st.pow : '—'} <span class="dim">（肌肉强度）</span></div>
+      <div class="k">奖励点</div><div class="v">${v(d.points || '0')}</div>
+    </div>${brKv}`)}
+
+    ${sec('六 维', table(['维度','当前','初始','加成','训练','上限'], attrBody, '这份卡没读到六维'))}
+
+    ${sec('天 赋', tal || '<span class="dim">这份卡没读到天赋</span>')}
+
+    ${sec(`强 化（${skills.length} 项）`, table(['名称','等级','熟练','类别','来源','效果'], skillBody, '这份卡没填强化'))}
+
+    ${sec(`道 具（${equips.length} 项）`, table(['名称','等级','数量','类别','来源','效果'], equipBody, '这份卡没填道具'))}
+
+    ${sec(`战 历（${warLog.length} 条）`,
+      warBody ? `<div class="subtab"><table><thead><tr><th>方向</th><th>场次</th><th>来源 / 去向</th><th>奖励点</th>${KEYS.map(k => `<th>${k}</th>`).join('')}</tr></thead><tbody>${warBody}</tbody></table></div>`
+              : '<div class="note" style="margin:0">这份卡没填战历</div>')}
+  </div>`;
+}
+
+/* 取原件：本机有就用本机，没有就按卡 id 去云端卡库找 */
+async function fetchCardFile(accName, ch){
+  if (!ch) return null;
+  if (ch.file && ch.file.b64) return ch.file;
+  if (Gh.on() && ch.id && accName){
+    try {
+      const t = GhC.norm((await GhC.read()).table);
+      const c2 = (t.cards[accName] || []).find(c => c.id === ch.id);
+      if (c2 && c2.file && c2.file.b64) return c2.file;
+    } catch(e){ /* 云端没读到就继续往下找 */ }
+  }
+  if (ch.file && ch.file.path){
+    const b64 = await fetchRepoFile(ch.file.path);
+    if (b64) return { n: ch.file.n, size: ch.file.size, b64 };
+  }
+  return null;
+}
+
+function openCardFull(accName, ch){
+  if (!ch) return toast('还没有角色卡');
+  openModal({
+    wide: true,
+    title: '完 整 卡 面 · ' + esc(ch.name || '未命名'),
+    body: cardFullHtml(ch),
+    footer: `<button class="btn" data-close>关 闭</button>
+             <button class="btn primary" id="okFullDl">下载原件</button>`,
+    onMount(mask){
+      const b = mask.querySelector('#okFullDl');
+      if (!b) return;
+      b.addEventListener('click', async ()=>{
+        b.disabled = true;
+        let got = null;
+        try { got = await fetchCardFile(accName, ch); } finally { b.disabled = false; }
+        if (!got) return toast('这张卡没存原件，只能看读出来的内容');
+        b64Download(got.b64, got.n || '人物卡.xlsx');
+        toast('已开始下载「' + (got.n || '人物卡.xlsx') + '」');
+      });
+    }
+  });
 }
 
 function exportChar(acc){
@@ -2786,13 +2964,12 @@ function openCardImport(acc){
         mask.querySelector('#cardPrev').innerHTML = '';
         try {
           pendingCard = await parseCardFile(f);
-          if (f.size && f.size <= CARD_FILE_LIMIT){
-            try {
-              const b64 = await fileToB64(f);
-              pendingCard = Object.assign({}, pendingCard, {
-                file: { n: f.name || '人物卡.xlsx', size: f.size, b64 }
-              });
-            } catch(e){ /* 原件没读到也不影响导入数据 */ }
+          /* 原件不塞本机存储、也不塞卡库 JSON：导入后单独传到仓库 cards/<卡id>.xlsx，下载时按需取 */
+          if (f.size){
+            pendingCard = Object.assign({}, pendingCard, {
+              file: { n: f.name || '人物卡.xlsx', size: f.size },
+              _src: f
+            });
           }
           msg.className = 'note ok';
           msg.textContent = '读完了，核对一下再导入。';
@@ -2807,17 +2984,21 @@ function openCardImport(acc){
         if (!ev.target.closest('[data-card-ok]')) return;
         if (!pendingCard) return;
         const obj = commitCard(acc, pendingCard);
+        const srcFile = pendingCard._src || null;
         pendingCard = null;
         closeModal();
         render('lobby', acc);
         toast(`已导入「${obj.name}」`);
-        if (Gh.on()){
-          pushChars(acc, 'import').then(r => {
-            toast(r.ok
-              ? `已导入「${obj.name}」· 已同步云端`
-              : `已导入「${obj.name}」· 云端没同步（${r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason}）`);
-          });
-        }
+        uploadCardOriginal(acc, obj, srcFile).then(p => {
+          if (p) render('lobby', acc);
+          if (Gh.on()){
+            pushChars(acc, 'import').then(r => {
+              toast(r.ok
+                ? `已导入「${obj.name}」· 已同步云端`
+                : `已导入「${obj.name}」· 云端没同步（${r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason}）`);
+            });
+          }
+        });
       });
     }
   });
@@ -2851,12 +3032,12 @@ function openSceneDraft(acc){
 
 /* ---------- 弹层骨架 ---------- */
 let modalHandlers = null;
-function openModal({ title, body, footer, onMount }){
+function openModal({ title, body, footer, onMount, wide }){
   closeModal();
   const mask = document.createElement('div');
   mask.className = 'mask';
   mask.innerHTML = `
-    <div class="modal">
+    <div class="modal${wide ? ' wide' : ''}">
       <div class="modal-h"><h2>${title}</h2><button class="x" data-close aria-label="关闭">×</button></div>
       <div class="modal-b">${body}</div>
       ${footer ? `<div class="modal-f">${footer}</div>` : ''}
@@ -3532,10 +3713,23 @@ async function adminGhPanel(host){
         toast('已开始下载「' + (f.n || '人物卡.xlsx') + '」');
       });
     });
+    sub.querySelectorAll('[data-fp]').forEach(b => {
+      b.addEventListener('click', async () => {
+        b.disabled = true;
+        const b64 = await fetchRepoFile(b.dataset.fp);
+        b.disabled = false;
+        if (!b64) return toast('仓库里取不到这份原件');
+        b64Download(b64, b.dataset.fpn || '人物卡.xlsx');
+        toast('已开始下载「' + (b.dataset.fpn || '人物卡.xlsx') + '」');
+      });
+    });
   }
 
   function fileCell(file, map){
-    if (!file || !file.b64) return '<span class="mono-s" style="color:#8a7280">原件未存</span>';
+    if (!file || (!file.b64 && !file.path)) return '<span class="mono-s" style="color:#8a7280">原件未存</span>';
+    if (!file.b64){
+      return `<div class="dlrow"><button class="mini" data-fp="${esc(file.path)}" data-fpn="${esc(file.n || '人物卡.xlsx')}">下载原文件</button><span class="mono-s">${esc(file.n || '人物卡.xlsx')} · ${kb(file.size)}</span></div>`;
+    }
     const k = 'f' + Object.keys(map).length;
     map[k] = file;
     return `<div class="dlrow"><button class="mini" data-dl="${k}">下载原文件</button><span class="mono-s">${esc(file.n || '人物卡.xlsx')} · ${kb(file.size)}</span></div>`;
@@ -3572,16 +3766,25 @@ async function adminGhPanel(host){
     const map = {};
     const body = rows.length
       ? `<div class="subtab"><table>
-          <thead><tr><th>账号</th><th>角色</th><th>阵营</th><th>导入时间</th><th>卡面原文件</th></tr></thead>
-          <tbody>${rows.map(({ acc, c }) => `<tr>
+          <thead><tr><th>账号</th><th>角色</th><th>阵营</th><th>导入时间</th><th>完整卡面</th><th>卡面原文件</th></tr></thead>
+          <tbody>${rows.map(({ acc, c }, i) => `<tr>
             <td class="name">${esc(acc)}</td><td>${esc(c.name || '未命名')}</td><td class="dim">${esc(c.camp || '')}</td><td class="dim">${fmt(c.at)}</td>
+            <td><button class="mini" data-view="${i}">完整卡面</button></td>
             <td>${fileCell(c.file, map)}</td>
           </tr>`).join('')}</tbody></table></div>`
       : '<div class="note" style="margin:0">云端卡库现在是空的</div>';
     subOpen('云 端 角 色 卡 · 详 情',
       `<div class="note" style="margin:0 0 10px">共 <b>${rows.length}</b> 张，分布在 <b>${Object.keys(cards).filter(x => (cards[x] || []).length).length}</b> 个账号名下。<br>
-        「下载原文件」取的是当初上传的那份 .xlsx 原件；这一版之前导入的卡当时没存文件，只能看到数据。</div>` + body,
-      sub => bindDl(sub, map));
+        「完整卡面」能看这张卡读到的全部内容（六维 / 天赋 / 强化 / 道具 / 战历一整张），「下载原文件」取的是当初上传的那份 .xlsx 原件。</div>` + body,
+      sub => {
+        bindDl(sub, map);
+        sub.querySelectorAll('[data-view]').forEach(b => {
+          b.addEventListener('click', () => {
+            const r = rows[Number(b.dataset.view)];
+            if (r) openCardFull(r.acc, r.c);
+          });
+        });
+      });
   }
 
   function openTombDetail(){
