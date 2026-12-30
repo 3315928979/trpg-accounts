@@ -1,5 +1,5 @@
 {
-  "updated": 1798600138869,
+  "updated": 1798600148301,
   "v": 1,
   "accounts": [
     {
@@ -27,7 +27,7 @@
     },
     {
       "name": "详情测试",
-      "role": null,
+      "role": "轮回者",
       "salt": "7fd1c7b8ea07b9dc57d1f9f9ca8f02b7",
       "iter": 120000,
       "hash": "8d03741f0a109d36bf8d8a7edb74c6807293387ef46ca6a504026c65bb83c3a2",
