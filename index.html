@@ -55,7 +55,7 @@ input,textarea{font-family:inherit}
 .btn.dis{opacity:.4;cursor:not-allowed}
 .btn.dis:hover{background:#171b24;border-color:var(--line2);color:#cfd4de}
 .badge{
-  font-style:normal;font-size:11px;padding:2px 7px;border-radius:3px;
+  font-style:normal;font-size:11px;padding:2px 7px;border-radius:3px;white-space:nowrap;
   border:1px solid rgba(201,163,90,.45);color:var(--gold);background:rgba(201,163,90,.08);
   letter-spacing:1px;vertical-align:middle;
 }
@@ -312,6 +312,42 @@ td.ops{white-space:nowrap}
 }
 .stat b{font-size:19px;color:#e8e4dc;font-weight:600;line-height:1.2}
 .stat span{font-size:11px;color:#6b7383;letter-spacing:.06em}
+.stat.clickable{cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.stat.clickable:hover{border-color:#5a6376;background:#0e121a}
+.stat.clickable:active{transform:translateY(1px)}
+.stat.clickable span::after{content:' \203A';color:#48505f}
+.stat.clickable:focus-visible{outline:1px solid var(--red);outline-offset:2px}
+.mask.sub{z-index:96}
+.subtab{max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.subtab table{margin:0}
+.mono-s{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#9aa3b2}
+.dlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.modal.wide{width:min(1000px,94vw)}
+.subtab{
+  max-height:56vh;overflow:auto;border:1px solid var(--line);border-radius:8px;
+  background:#0c1017;
+}
+.subtab table{table-layout:auto;width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.subtab th,.subtab td{white-space:nowrap;vertical-align:middle;padding:10px 14px;border-bottom:1px solid var(--line)}
+.subtab th{
+  position:sticky;top:0;z-index:1;background:#12161f;color:#7d8595;
+  font-size:11px;letter-spacing:.12em;border-bottom:1px solid var(--line2);
+}
+.subtab tbody tr:hover td{background:#0f141c}
+.subtab tbody tr:last-child td{border-bottom:none}
+.subtab td.name{color:#e8e4dc;font-weight:500}
+.subtab td.num,.subtab th.num{text-align:right;font-variant-numeric:tabular-nums}
+.subtab td.num{color:#dfe4ee}
+.subtab td.dim{color:#8d96a6}
+.subtab td.wrapcell{white-space:normal;max-width:340px;color:#b9c0cc;line-height:1.55}
+.subtab .badge{margin-left:6px}
+/* 信息条：卡面原件行 */
+.ic-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px;font-size:11.5px;color:#8a94a6}
+.ic-file .mini{padding:3px 9px;font-size:11px}
+
+.subtab thead th:first-child{border-top-left-radius:8px}
+.subtab thead th:last-child{border-top-right-radius:8px}
+.subtab td:first-child{color:#e8e4dc}
 .secline{
   font-size:12px;color:#8d96a6;letter-spacing:.22em;margin:18px 0 10px;
   padding-bottom:6px;border-bottom:1px solid var(--line);
@@ -1827,6 +1863,41 @@ function setChars(name, list){ const all = Store.get(KEY.chars, {}); all[name] =
 function activeId(name){ return Store.get('trpg.active.' + name, null); }
 function setActiveId(name, id){ Store.set('trpg.active.' + name, id); }
 
+/* ---------- 卡面原文件（xlsx）：读取 / 下载 ---------- */
+const CARD_FILE_LIMIT = 2 * 1024 * 1024;   /* 超过 2MB 不存原件，免得把本机存储撑爆 */
+
+function fileToB64(file){
+  return new Promise((ok, no) => {
+    const fr = new FileReader();
+    fr.onerror = () => no(new Error('文件没读出来'));
+    fr.onload = () => {
+      const s = String(fr.result || '');
+      const i = s.indexOf(',');
+      ok(i >= 0 ? s.slice(i + 1) : s);
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+function b64Download(b64, name){
+  const bin = atob(String(b64 || ''));
+  const n = bin.length;
+  const buf = new Uint8Array(n);
+  for (let i = 0; i < n; i++) buf[i] = bin.charCodeAt(i);
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name || '人物卡.xlsx';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 6000);
+}
+
+function fmtKB(n){
+  n = Number(n) || 0;
+  if (!n) return '大小未知';
+  return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+}
+
 /* ---------- 卡库云同步（chars.json） ---------- */
 /* 合并规则：同一张卡（id 相同）看 at 谁新；被删过的卡记在 gone 里，比卡新就不会被拉回来 */
 function mergeCards(name, cloudList, goneAll){
@@ -1875,7 +1946,7 @@ async function pushChars(acc, action){
 }
 
 /* 删卡时留墓碑，否则下次从云端拉取又会把它带回来 */
-async function pushCharGone(acc, id, action){
+async function pushCharGone(acc, id, action, ch){
   if (!acc || !Gh.on()) return { ok:false, reason:'no-cloud' };
   if (!Gh.writable()) return { ok:false, reason:'no-token' };
   try {
@@ -1883,6 +1954,14 @@ async function pushCharGone(acc, id, action){
       t.cards[acc.name] = getChars(acc.name);
       t.gone[acc.name] = t.gone[acc.name] || {};
       t.gone[acc.name][id] = now();
+      if (ch){
+        t.trash = (t.trash && typeof t.trash === 'object') ? t.trash : {};
+        t.trash[acc.name] = (t.trash[acc.name] && typeof t.trash[acc.name] === 'object') ? t.trash[acc.name] : {};
+        t.trash[acc.name][id] = {
+          at: now(), name: ch.name || '', src: ch.src || '',
+          file: (ch.file && ch.file.b64) ? ch.file : null
+        };
+      }
       return t;
     }, `${action || 'del'}: ${acc.name}`);
     return { ok:true };
@@ -2243,6 +2322,13 @@ function infoCardHtml(ch, acc){
     <div class="ic-camp">${esc(ch.camp || acc.role)}　·　<span class="dim">${cloudBadge()}</span></div>
     ${meta ? `<div class="ic-meta">${meta}</div>` : ''}
     ${d.identity ? `<div class="ic-meta dim">${esc(String(d.identity).slice(0, 30))}</div>` : ''}
+    <div class="ic-file">
+      <span class="dim">卡面原件</span>
+      ${(ch.file && ch.file.b64)
+        ? `<span class="mono-s">${esc(ch.file.n || '人物卡.xlsx')} · ${fmtKB(ch.file.size)}</span>`
+        : `<span class="dim">本机没存，去云端找</span>`}
+      <button class="mini" data-act="dlcard" title="下载当初上传的 .xlsx 原件">下载原件</button>
+    </div>
 
     <div class="kv">
       <div class="k">生命</div><div class="v">${ch.hp != null ? ch.hp : '—'} <span class="dim">（细胞活性+免疫力）</span></div>
@@ -2439,6 +2525,7 @@ document.addEventListener('click', async ev=>{
   }
   if (act === 'reimport'){ CardMenu.open = false; rerenderHere(); openCardImport(acc); return; }
   if (act === 'exportcard'){ CardMenu.open = false; rerenderHere(); exportChar(acc); return; }
+  if (act === 'dlcard'){ CardMenu.open = false; rerenderHere(); downloadCardFile(acc); return; }
   if (act === 'pullchars'){
     CardMenu.open = false; rerenderHere();
     toast('正在从云端拉卡表…');
@@ -2569,12 +2656,41 @@ function commitCard(acc, res){
     ex: [...(d.skills || []).map(s => s.name), ...(d.equips || []).map(e => e.name)],
     data: d,
     src: 'xlsx',
-    at: now()
+    at: now(),
+    file: (res.file && res.file.b64)
+      ? { n: res.file.n || '人物卡.xlsx', size: res.file.size || 0, b64: res.file.b64 }
+      : null
   };
   if (idx >= 0) list[idx] = obj; else list.push(obj);
   setChars(acc.name, list);
   setActiveId(acc.name, obj.id);
   return obj;
+}
+
+/* 玩家端：下载这张卡的卡面原文件（.xlsx）。本机没存就去云端卡库里找同一张卡的 */
+async function downloadCardFile(acc){
+  const list = getChars(acc.name);
+  const ch = list.find(c => c.id === activeId(acc.name)) || list[0];
+  if (!ch) return toast('还没有角色卡');
+  const pick = f => (f && f.b64) ? f : null;
+  let f = pick(ch.file);
+  if (!f && Gh.on() && ch.id){
+    try {
+      toast('本机没存原件，正在去云端卡库找…');
+      const r = await GhC.read();
+      const t = GhC.norm(r.table);
+      const c2 = (t.cards[acc.name] || []).find(c => c.id === ch.id);
+      if (c2 && pick(c2.file)){
+        f = pick(c2.file);
+        const l2 = getChars(acc.name).slice();
+        const i2 = l2.findIndex(c => c.id === ch.id);
+        if (i2 >= 0){ l2[i2] = Object.assign({}, l2[i2], { file: f }); setChars(acc.name, l2); }
+      }
+    } catch(e){ /* 云端没读到就按没原件处理 */ }
+  }
+  if (!f) return toast('这张卡没存原件：导入时没保存原文件，或是加这个功能之前导入的卡，现在只能看读出来的数据');
+  b64Download(f.b64, f.n || '人物卡.xlsx');
+  toast('已开始下载「' + (f.n || '人物卡.xlsx') + '」');
 }
 
 function exportChar(acc){
@@ -2633,7 +2749,7 @@ function openDeleteChar(acc, id){
         render('lobby', acc);
         toast('已删除「' + ch.name + '」');
         if (Gh.on()){
-          pushCharGone(acc, id, 'del').then(r => {
+          pushCharGone(acc, id, 'del', ch).then(r => {
             toast(r.ok
               ? `已删除「${ch.name}」· 云端也已标记删除`
               : `已删除「${ch.name}」· 云端没同步（${r.reason === 'no-token' ? '这台机器没有写入令牌' : r.reason}）`);
@@ -2670,6 +2786,14 @@ function openCardImport(acc){
         mask.querySelector('#cardPrev').innerHTML = '';
         try {
           pendingCard = await parseCardFile(f);
+          if (f.size && f.size <= CARD_FILE_LIMIT){
+            try {
+              const b64 = await fileToB64(f);
+              pendingCard = Object.assign({}, pendingCard, {
+                file: { n: f.name || '人物卡.xlsx', size: f.size, b64 }
+              });
+            } catch(e){ /* 原件没读到也不影响导入数据 */ }
+          }
           msg.className = 'note ok';
           msg.textContent = '读完了，核对一下再导入。';
           mask.querySelector('#cardPrev').innerHTML = cardPreviewHtml(pendingCard);
@@ -2744,7 +2868,12 @@ function openModal({ title, body, footer, onMount }){
   document.addEventListener('keydown', escClose);
   if (onMount) onMount(mask);
 }
-function escClose(ev){ if (ev.key === 'Escape') closeModal(); }
+function escClose(ev){
+  if (ev.key !== 'Escape') return;
+  const sub = document.querySelector('.mask.sub');
+  if (sub){ sub.remove(); return; }
+  closeModal();
+}
 function closeModal(){
   const m = document.querySelector('.mask');
   if (m) m.remove();
@@ -3319,7 +3448,7 @@ async function adminCloudPanel(){
   body.innerHTML = `
     <div class="warnbox">这个管理台只对管理员账号开放。别人拿到的页面里按钮是隐藏的，就算改前端脚本，云端也会拒绝。</div>
     <table>
-      <thead><tr><th>账号</th><th>身份</th><th>管理员</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+      <thead><tr><th>账号</th><th>身份</th><th>管理员</th><th>建档</th><th>最近登录</th><th class="num">次数</th></tr></thead>
       <tbody>${list.length ? list.map(u=>`<tr>
         <td>${esc(u.name)}</td>
         <td>${esc(u.role || '未选')}</td>
@@ -3376,6 +3505,158 @@ async function adminGhPanel(host){
   const nSelf = list.filter(a=>a.from === 'reg').length;
   const goneN = regTable && regTable.gone ? Object.keys(regTable.gone).length : 0;
 
+  /* ---------- 顶部统计块：点开看更详细的信息 ---------- */
+  const kb = n => { n = Number(n) || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; };
+
+  function subOpen(title, html, onMount){
+    const sub = document.createElement('div');
+    sub.className = 'mask sub';
+    sub.innerHTML = `
+      <div class="modal wide">
+        <div class="modal-h"><h2>${title}</h2><button class="x" data-subclose aria-label="关闭">×</button></div>
+        <div class="modal-b">${html}</div>
+        <div class="modal-f"><button class="btn" data-subclose>关 闭</button></div>
+      </div>`;
+    document.body.appendChild(sub);
+    sub.addEventListener('click', ev => { if (ev.target === sub || ev.target.closest('[data-subclose]')) sub.remove(); });
+    if (onMount) onMount(sub);
+    return sub;
+  }
+
+  function bindDl(sub, map){
+    sub.querySelectorAll('[data-dl]').forEach(b => {
+      b.addEventListener('click', () => {
+        const f = map[b.dataset.dl];
+        if (!f || !f.b64) return toast('这张卡没存原件');
+        b64Download(f.b64, f.n || '人物卡.xlsx');
+        toast('已开始下载「' + (f.n || '人物卡.xlsx') + '」');
+      });
+    });
+  }
+
+  function fileCell(file, map){
+    if (!file || !file.b64) return '<span class="mono-s" style="color:#8a7280">原件未存</span>';
+    const k = 'f' + Object.keys(map).length;
+    map[k] = file;
+    return `<div class="dlrow"><button class="mini" data-dl="${k}">下载原文件</button><span class="mono-s">${esc(file.n || '人物卡.xlsx')} · ${kb(file.size)}</span></div>`;
+  }
+
+  function accTable(arr){
+    if (!arr.length) return '<div class="note" style="margin:0">这一类现在是空的</div>';
+    return `<div class="subtab"><table>
+      <thead><tr><th>账号</th><th>身份</th><th>来源</th><th>云端卡</th><th>建档</th><th>最近登录</th><th class="num">次数</th></tr></thead>
+      <tbody>${arr.map(u => `<tr>
+        <td class="name">${esc(u.name)}${u.admin ? ' <i class="badge">管理员</i>' : ''}</td>
+        <td>${u.admin ? '管理员（不挂玩家身份）' : esc(u.role || '未选')}</td>
+        <td class="dim">${u.from === 'reg' ? '自助·未入库' : (u.src === 'self' ? '自助·已入库' : '管理员开号')}</td>
+        <td>${cardCount(u.name)}</td>
+        <td class="dim">${fmt(u.createdAt)}</td><td class="dim">${fmt(u.lastLogin)}</td><td class="num">${u.loginCount || 0}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function openAccDetail(kind){
+    const arr = kind === 'master' ? list.filter(a => a.role === '主神')
+      : kind === 'player' ? list.filter(a => a.role === '轮回者')
+      : kind === 'none' ? list.filter(a => a.role !== '主神' && a.role !== '轮回者')
+      : kind === 'selfreg' ? list.filter(a => a.from === 'reg')
+      : list;
+    const title = { accounts: '注 册 账 号', master: '主 神（玩 家）', player: '轮 回 者（玩 家）', none: '未 选 身 份', selfreg: '自 助 · 未 入 库' }[kind] || '注 册 账 号';
+    subOpen(title + ' · 详 情',
+      `<div class="note" style="margin:0 0 10px">这一类共 <b>${arr.length}</b> 个账号。「云端卡」是该账号名下的角色卡张数。</div>` + accTable(arr));
+  }
+
+  function openCardsDetail(){
+    const rows = [];
+    Object.keys(cards).forEach(acc => (cards[acc] || []).forEach(c => rows.push({ acc, c })));
+    rows.sort((a, b) => (b.c.at || 0) - (a.c.at || 0));
+    const map = {};
+    const body = rows.length
+      ? `<div class="subtab"><table>
+          <thead><tr><th>账号</th><th>角色</th><th>阵营</th><th>导入时间</th><th>卡面原文件</th></tr></thead>
+          <tbody>${rows.map(({ acc, c }) => `<tr>
+            <td class="name">${esc(acc)}</td><td>${esc(c.name || '未命名')}</td><td class="dim">${esc(c.camp || '')}</td><td class="dim">${fmt(c.at)}</td>
+            <td>${fileCell(c.file, map)}</td>
+          </tr>`).join('')}</tbody></table></div>`
+      : '<div class="note" style="margin:0">云端卡库现在是空的</div>';
+    subOpen('云 端 角 色 卡 · 详 情',
+      `<div class="note" style="margin:0 0 10px">共 <b>${rows.length}</b> 张，分布在 <b>${Object.keys(cards).filter(x => (cards[x] || []).length).length}</b> 个账号名下。<br>
+        「下载原文件」取的是当初上传的那份 .xlsx 原件；这一版之前导入的卡当时没存文件，只能看到数据。</div>` + body,
+      sub => bindDl(sub, map));
+  }
+
+  function openTombDetail(){
+    const goneMap = (chTable && chTable.gone) ? chTable.gone : {};
+    const trash = (chTable && chTable.trash) ? chTable.trash : {};
+    const rows = [];
+    Object.keys(goneMap).forEach(acc => {
+      const g = goneMap[acc] || {};
+      Object.keys(g).forEach(id => {
+        const t = (trash[acc] && trash[acc][id]) || null;
+        rows.push({ acc, id, at: Number(g[id]) || 0, t });
+      });
+    });
+    rows.sort((a, b) => b.at - a.at);
+    const map = {};
+    const body = rows.length
+      ? `<div class="subtab"><table>
+          <thead><tr><th>账号</th><th>卡</th><th>卡 ID</th><th>删除时间</th><th>卡面原文件</th></tr></thead>
+          <tbody>${rows.map(r => `<tr>
+            <td class="name">${esc(r.acc)}</td>
+            <td>${r.t && r.t.name ? esc(r.t.name) : '<span class="mono-s" style="color:#8a7280">不明</span>'}</td>
+            <td><span class="mono-s">${esc(r.id)}</span></td>
+            <td class="dim">${fmt(r.at)}</td>
+            <td>${r.t ? fileCell(r.t.file, map) : '<span class="mono-s" style="color:#8a7280">原件未存</span>'}</td>
+          </tr>`).join('')}</tbody></table></div>`
+      : '<div class="note" style="margin:0">还没有删过卡</div>';
+    subOpen('已 删 卡 墓 碑 · 详 情',
+      `<div class="note" style="margin:0 0 10px">墓碑的作用：删掉的卡不会被云端同步又拉回来。这里共 <b>${rows.length}</b> 条。<br>
+        删除时如果这张卡存了原件，可以在这里下载；早先删的卡当年没存文件。</div>` + body,
+      sub => bindDl(sub, map));
+  }
+
+  function openGoneDetail(){
+    const g = (regTable && regTable.gone) ? regTable.gone : {};
+    const names = Object.keys(g).sort((a, b) => ((g[b] || {}).at || 0) - ((g[a] || {}).at || 0));
+    const body = names.length
+      ? `<div class="subtab"><table>
+          <thead><tr><th>账号</th><th>注销时间</th><th>经手</th><th>注册簿残留</th><th>云端卡</th></tr></thead>
+          <tbody>${names.map(n => {
+            const it = g[n] || {};
+            const inReg = !!(regTable && regTable.accounts && regTable.accounts[n]);
+            return `<tr><td>${esc(n)}</td><td>${fmt(it.at)}</td>
+              <td>${it.by === 'admin' ? '管理员删号' : '本人注销'}</td>
+              <td>${inReg ? '还留着' : '已清'}</td>
+              <td>${cardCount(n)}</td></tr>`;
+          }).join('')}</tbody></table></div>`
+      : '<div class="note" style="margin:0">还没有账号注销过</div>';
+    subOpen('已 注 销 · 详 情',
+      `<div class="note" style="margin:0 0 10px">注销只关账号，卡库里的角色卡不跟着删。共 <b>${names.length}</b> 个。</div>` + body);
+  }
+
+  function openRoomsDetail(){
+    const body = rooms.length
+      ? `<div class="subtab"><table>
+          <thead><tr><th>房码</th><th>主神</th><th class="num">人数</th><th>状态</th><th>建档</th><th>场景</th></tr></thead>
+          <tbody>${rooms.map(x => `<tr>
+            <td><span class="mono-s">${esc(x.code)}</span></td><td class="name">${esc(x.owner || '')}</td>
+            <td class="num">${(x.members || []).length}/10</td>
+            <td>${x.status === 'playing' ? '演绎中' : '开着'}</td>
+            <td class="dim">${fmt(x.at)}</td>
+            <td class="wrapcell">${esc(String(x.scene || '').slice(0, 60)) || '<span class="mono-s">—</span>'}</td>
+          </tr>`).join('')}</tbody></table></div>`
+      : '<div class="note" style="margin:0">这台电脑还没有房间记录</div>';
+    subOpen('本 机 房 间 · 详 情',
+      `<div class="note" style="margin:0 0 10px">房间档案只存在这台电脑的浏览器里，换设备看不到。共 <b>${rooms.length}</b> 个。</div>` + body);
+  }
+
+  function openStat(kind){
+    if (kind === 'cards') return openCardsDetail();
+    if (kind === 'tomb') return openTombDetail();
+    if (kind === 'gone') return openGoneDetail();
+    if (kind === 'rooms') return openRoomsDetail();
+    return openAccDetail(kind);
+  }
+
   const rows = list.length ? list.map(u=>`<tr>
       <td>${esc(u.name)}${u.admin ? ' <i class="badge">管理员</i>' : ''}</td>
       <td>${u.admin ? '管理员（不挂玩家身份）' : esc(u.role || '未选')}</td>
@@ -3399,15 +3680,15 @@ async function adminGhPanel(host){
     <div class="ghrepo mono">${esc(c.owner)}/${esc(c.repo)} · ${esc(c.path)} · ${esc(c.branch)}${r.stale ? ' · 用的是离线缓存' : ''}</div>
 
     <div class="stats">
-      <div class="stat"><b>${list.length}</b><span>注册账号</span></div>
-      <div class="stat"><b>${nM}</b><span>主神（玩家）</span></div>
-      <div class="stat"><b>${nP}</b><span>轮回者（玩家）</span></div>
-      <div class="stat"><b>${nN}</b><span>未选身份</span></div>
-      <div class="stat"><b>${nSelf}</b><span>自助·未入库</span></div>
-      <div class="stat"><b>${totalCards}</b><span>云端角色卡</span></div>
-      <div class="stat"><b>${tomb}</b><span>已删卡墓碑</span></div>
-      <div class="stat"><b>${goneN}</b><span>已注销</span></div>
-      <div class="stat"><b>${rooms.length}</b><span>本机房间</span></div>
+      <div class="stat clickable" data-stat="accounts" role="button" tabindex="0" title="点开看每个账号"><b>${list.length}</b><span>注册账号</span></div>
+      <div class="stat clickable" data-stat="master" role="button" tabindex="0" title="点开看主神名单"><b>${nM}</b><span>主神（玩家）</span></div>
+      <div class="stat clickable" data-stat="player" role="button" tabindex="0" title="点开看轮回者名单"><b>${nP}</b><span>轮回者（玩家）</span></div>
+      <div class="stat clickable" data-stat="none" role="button" tabindex="0" title="点开看还没选身份的账号"><b>${nN}</b><span>未选身份</span></div>
+      <div class="stat clickable" data-stat="selfreg" role="button" tabindex="0" title="点开看自助注册还没并进仓库表的账号"><b>${nSelf}</b><span>自助·未入库</span></div>
+      <div class="stat clickable" data-stat="cards" role="button" tabindex="0" title="点开看每张云端角色卡，可下载卡面原文件"><b>${totalCards}</b><span>云端角色卡</span></div>
+      <div class="stat clickable" data-stat="tomb" role="button" tabindex="0" title="点开看已删卡的墓碑，可下载卡面原文件"><b>${tomb}</b><span>已删卡墓碑</span></div>
+      <div class="stat clickable" data-stat="gone" role="button" tabindex="0" title="点开看注销记录"><b>${goneN}</b><span>已注销</span></div>
+      <div class="stat clickable" data-stat="rooms" role="button" tabindex="0" title="点开看本机房间档案"><b>${rooms.length}</b><span>本机房间</span></div>
     </div>
 
     <div class="secline">自 助 注 册 通 道</div>
@@ -3445,6 +3726,13 @@ async function adminGhPanel(host){
     <div class="note" style="margin:0">${rooms.length
       ? rooms.map(x => `${esc(x.code)} · ${esc(x.owner || '')} 主神 · ${(x.members||[]).length}/10 人 · ${esc((x.scene||'').slice(0,18))}`).join('<br>')
       : '这台电脑还没有房间记录'}</div>`;
+
+  body.querySelectorAll('[data-stat]').forEach(el => {
+    el.addEventListener('click', () => openStat(el.dataset.stat));
+    el.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openStat(el.dataset.stat); }
+    });
+  });
 
   if (can){
     const rcSetup = body.querySelector('#regSetup');
@@ -3659,7 +3947,7 @@ function adminPanel(tab){
   if (tab === 'acc'){
     body += accs.length ? `
       <table>
-        <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+        <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th class="num">次数</th></tr></thead>
         <tbody>${accs.map(a=>`<tr>
           <td>${esc(a.name)}</td>
           <td class="mono">${esc(a.pass)}</td>
@@ -3743,7 +4031,7 @@ function adminPanelKeep(tab){
 
   if (tab === 'acc'){
     html += accs.length ? `<table>
-      <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th>次数</th></tr></thead>
+      <thead><tr><th>账号</th><th>密码（明文）</th><th>身份</th><th>建档</th><th>最近登录</th><th class="num">次数</th></tr></thead>
       <tbody>${accs.map(a=>`<tr>
         <td>${esc(a.name)}</td><td class="mono">${esc(a.pass)}</td><td>${esc(a.role||'未选')}</td>
         <td>${fmt(a.createdAt)}</td><td>${fmt(a.lastLogin)}</td><td>${a.loginCount||0}</td>
