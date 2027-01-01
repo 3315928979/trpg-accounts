@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798804055380,
+  "updated": 1798804109840,
   "cards": {
     "17350050032": [
       {
@@ -1216,6 +1216,181 @@
           "n": "test_card_auto.xlsx",
           "size": 3642,
           "path": "cards/cmycxhlie.xlsx"
+        },
+        "rigby": {
+          "anim": "idle",
+          "at": 1798804060953
+        },
+        "art": {
+          "base": null,
+          "lit": null,
+          "shade": null,
+          "src": "自动捏人",
+          "eyes": null,
+          "hair": null,
+          "wear": null,
+          "at": 1798804060956
+        }
+      },
+      {
+        "id": "cmycxiq0g",
+        "name": "未命名 2027/1/1 19:48:24",
+        "camp": "主神",
+        "hp": null,
+        "pow": null,
+        "tags": [],
+        "ex": [],
+        "data": {
+          "player": "",
+          "age": "",
+          "body": "",
+          "sex": "",
+          "identity": "",
+          "world": "",
+          "background": "",
+          "attrs": [
+            {
+              "key": "int",
+              "name": "智力",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            },
+            {
+              "key": "spi",
+              "name": "精神力",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            },
+            {
+              "key": "cell",
+              "name": "细胞活性",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            },
+            {
+              "key": "nerve",
+              "name": "神经反应",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            },
+            {
+              "key": "mus",
+              "name": "肌肉强度",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            },
+            {
+              "key": "imm",
+              "name": "免疫力",
+              "cur": null,
+              "init": null,
+              "boost": 0,
+              "train": 0,
+              "cap": null
+            }
+          ],
+          "talents": {
+            "物系": "",
+            "魔系": "",
+            "科系": "",
+            "驾驶": "",
+            "精神力": ""
+          },
+          "points": "0",
+          "branches": {
+            "gain": {
+              "S": 0,
+              "A": 0,
+              "B": 0,
+              "C": 0,
+              "D": 0
+            },
+            "spend": {
+              "S": 0,
+              "A": 0,
+              "B": 0,
+              "C": 0,
+              "D": 0
+            },
+            "left": {
+              "S": 0,
+              "A": 0,
+              "B": 0,
+              "C": 0,
+              "D": 0
+            },
+            "reg": {
+              "S": "",
+              "A": "",
+              "B": "",
+              "C": "",
+              "D": ""
+            }
+          },
+          "skills": [],
+          "equips": [],
+          "warLog": []
+        },
+        "src": "xlsx",
+        "at": 1798804104496,
+        "file": {
+          "n": "test_card_auto.xlsx",
+          "size": 3642,
+          "path": "cards/cmycxiq0g.xlsx"
+        },
+        "rigby": {
+          "anim": "idle",
+          "at": 1798804106956
+        },
+        "art": {
+          "base": "#dfb08a",
+          "lit": "#dfb08a",
+          "shade": "#dfb08a",
+          "src": "卡面图 xl/media/image1.png（自动识别）",
+          "eyes": {
+            "id": "e13",
+            "iris": "#3a6ea5",
+            "pupil": "#191314",
+            "brow": "#241c1a",
+            "cfg": null
+          },
+          "hair": {
+            "id": "h13",
+            "color": "#1fff20"
+          },
+          "wear": {
+            "custom": {
+              "id": "ow_cmycxiq0g_1798804106997",
+              "name": "未命名 2027/1/1 19:48:24·自动分部位服装",
+              "style": "tunic",
+              "colors": {
+                "main": "#282a34",
+                "sub": "#1d1e25",
+                "suit": "#1fff20",
+                "trim": "#08080a"
+              },
+              "lc": {},
+              "lt": {},
+              "source": "image",
+              "text": ""
+            }
+          },
+          "at": 1798804106958
         }
       }
     ]
