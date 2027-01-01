@@ -1,5 +1,5 @@
 {
-  "updated": 1798706863727,
+  "updated": 1798826742355,
   "v": 1,
   "accounts": [
     {
@@ -22,6 +22,18 @@
       "createdAt": 1798428477823,
       "lastLogin": 1798706863727,
       "loginCount": 25,
+      "admin": false,
+      "src": "self"
+    },
+    {
+      "name": "验收测试",
+      "role": null,
+      "salt": "9a47b249a6c1859f2f38eaadb3b366f8",
+      "iter": 120000,
+      "hash": "e56dbf6b10768a89dcd97a119781f1256977a3a2a5ca327c998ff1e71147dfbf",
+      "createdAt": 1798826742355,
+      "lastLogin": null,
+      "loginCount": 0,
       "admin": false,
       "src": "self"
     }
