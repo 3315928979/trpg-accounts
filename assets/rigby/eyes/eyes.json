@@ -1,0 +1,860 @@
+{
+ "version": 1,
+ "at": "2026-12-31",
+ "note": "Q版眼睛预设：线稿+巩膜遮罩+虹膜遮罩，均透明底纯黑线",
+ "head_view": "half",
+ "presets": [
+  {
+   "id": "e01",
+   "src": "s1_r0_p0",
+   "name": "圆眼·平静",
+   "view": "frontal",
+   "style": "round",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 112,
+     "h": 97,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 74,
+     "h": 91,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      112,
+      97
+     ],
+     "b": [
+      8,
+      22,
+      89,
+      67
+     ]
+    },
+    "B": {
+     "i": [
+      74,
+      91
+     ],
+     "b": [
+      8,
+      26,
+      58,
+      57
+     ]
+    }
+   }
+  },
+  {
+   "id": "e02",
+   "src": "s1_r0_p1",
+   "name": "压睑·中性",
+   "view": "frontal",
+   "style": "sharp",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 96,
+     "h": 102,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 65,
+     "h": 92,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      96,
+      102
+     ],
+     "b": [
+      8,
+      23,
+      70,
+      54
+     ]
+    },
+    "B": {
+     "i": [
+      65,
+      92
+     ],
+     "b": [
+      8,
+      22,
+      49,
+      62
+     ]
+    }
+   },
+   "no_iris": true
+  },
+  {
+   "id": "e03",
+   "src": "s1_r0_p2",
+   "name": "方眼·呆愣",
+   "view": "frontal",
+   "style": "square",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 102,
+     "h": 98,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 64,
+     "h": 85,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      102,
+      98
+     ],
+     "b": [
+      9,
+      34,
+      80,
+      56
+     ]
+    },
+    "B": {
+     "i": [
+      64,
+      85
+     ],
+     "b": [
+      8,
+      34,
+      48,
+      43
+     ]
+    }
+   }
+  },
+  {
+   "id": "e04",
+   "src": "s1_r1_p0",
+   "name": "星瞳·明亮",
+   "view": "frontal",
+   "style": "star",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 108,
+     "h": 105,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 70,
+     "h": 97,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      108,
+      105
+     ],
+     "b": [
+      8,
+      30,
+      87,
+      67
+     ]
+    },
+    "B": {
+     "i": [
+      70,
+      97
+     ],
+     "b": [
+      8,
+      32,
+      54,
+      57
+     ]
+    }
+   }
+  },
+  {
+   "id": "e05",
+   "src": "s1_r1_p1",
+   "name": "竖瞳·冷冽",
+   "view": "frontal",
+   "style": "slit",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 119,
+     "h": 105,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 73,
+     "h": 92,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      119,
+      105
+     ],
+     "b": [
+      8,
+      35,
+      103,
+      62
+     ]
+    },
+    "B": {
+     "i": [
+      73,
+      92
+     ],
+     "b": [
+      8,
+      32,
+      57,
+      52
+     ]
+    }
+   }
+  },
+  {
+   "id": "e06",
+   "src": "s1_r1_p2",
+   "name": "心瞳·萌",
+   "view": "frontal",
+   "style": "heart",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 103,
+     "h": 103,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 72,
+     "h": 100,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      103,
+      103
+     ],
+     "b": [
+      8,
+      31,
+      87,
+      64
+     ]
+    },
+    "B": {
+     "i": [
+      72,
+      100
+     ],
+     "b": [
+      8,
+      36,
+      55,
+      56
+     ]
+    }
+   }
+  },
+  {
+   "id": "e08",
+   "src": "s1_r2_p1",
+   "name": "细睑·中性",
+   "view": "frontal",
+   "style": "thin",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 108,
+     "h": 98,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 78,
+     "h": 91,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      108,
+      98
+     ],
+     "b": [
+      8,
+      29,
+      83,
+      52
+     ]
+    },
+    "B": {
+     "i": [
+      78,
+      91
+     ],
+     "b": [
+      8,
+      28,
+      62,
+      45
+     ]
+    }
+   }
+  },
+  {
+   "id": "e09",
+   "src": "s1_r2_p2",
+   "name": "十字瞳·异色",
+   "view": "frontal",
+   "style": "cross",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 105,
+     "h": 111,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 65,
+     "h": 100,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      105,
+      111
+     ],
+     "b": [
+      8,
+      26,
+      81,
+      67
+     ]
+    },
+    "B": {
+     "i": [
+      65,
+      100
+     ],
+     "b": [
+      8,
+      28,
+      49,
+      55
+     ]
+    }
+   }
+  },
+  {
+   "id": "e10",
+   "src": "s2_r0_p1",
+   "name": "平行眼·异形",
+   "view": "frontal",
+   "style": "para",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 127,
+     "h": 107,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 84,
+     "h": 91,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      127,
+      107
+     ],
+     "b": [
+      8,
+      27,
+      98,
+      72
+     ]
+    },
+    "B": {
+     "i": [
+      84,
+      91
+     ],
+     "b": [
+      8,
+      31,
+      68,
+      52
+     ]
+    }
+   }
+  },
+  {
+   "id": "e11",
+   "src": "s2_r1_p0",
+   "name": "凤眼·妖",
+   "view": "half",
+   "style": "phoenix",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 120,
+     "h": 100,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 79,
+     "h": 88,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      120,
+      100
+     ],
+     "b": [
+      8,
+      37,
+      92,
+      48
+     ]
+    },
+    "B": {
+     "i": [
+      79,
+      88
+     ],
+     "b": [
+      8,
+      33,
+      63,
+      43
+     ]
+    }
+   }
+  },
+  {
+   "id": "e12",
+   "src": "s2_r1_p1",
+   "name": "菱瞳·异色",
+   "view": "half",
+   "style": "diamond",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 127,
+     "h": 98,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 83,
+     "h": 87,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      127,
+      98
+     ],
+     "b": [
+      8,
+      32,
+      107,
+      58
+     ]
+    },
+    "B": {
+     "i": [
+      83,
+      87
+     ],
+     "b": [
+      8,
+      30,
+      67,
+      49
+     ]
+    }
+   }
+  },
+  {
+   "id": "e13",
+   "src": "s2_r2_p1",
+   "name": "竖长·平静",
+   "view": "half",
+   "style": "tall",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 127,
+     "h": 111,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 90,
+     "h": 99,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      127,
+      111
+     ],
+     "b": [
+      8,
+      27,
+      106,
+      68
+     ]
+    },
+    "B": {
+     "i": [
+      90,
+      99
+     ],
+     "b": [
+      8,
+      36,
+      74,
+      55
+     ]
+    }
+   }
+  },
+  {
+   "id": "e14",
+   "src": "s2_r2_p2",
+   "name": "挑眉·凌厉",
+   "view": "half",
+   "style": "browup",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 117,
+     "h": 109,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 78,
+     "h": 88,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      117,
+      109
+     ],
+     "b": [
+      8,
+      29,
+      96,
+      72
+     ]
+    },
+    "B": {
+     "i": [
+      78,
+      88
+     ],
+     "b": [
+      8,
+      25,
+      62,
+      55
+     ]
+    }
+   }
+  },
+  {
+   "id": "e15",
+   "src": "s2_r2_p0",
+   "name": "全黑·闭眼",
+   "view": "half",
+   "style": "closed",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 113,
+     "h": 95,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 75,
+     "h": 85,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      113,
+      95
+     ],
+     "b": [
+      8,
+      24,
+      89,
+      55
+     ]
+    },
+    "B": {
+     "i": [
+      75,
+      85
+     ],
+     "b": [
+      8,
+      33,
+      59,
+      39
+     ]
+    }
+   },
+   "no_iris": true
+  },
+  {
+   "id": "e16",
+   "src": "s2_r0_p0",
+   "name": "凤眼·冷",
+   "view": "half",
+   "style": "phoenix2",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 130,
+     "h": 101,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 83,
+     "h": 90,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      130,
+      101
+     ],
+     "b": [
+      8,
+      41,
+      100,
+      52
+     ]
+    },
+    "B": {
+     "i": [
+      83,
+      90
+     ],
+     "b": [
+      8,
+      42,
+      67,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "id": "e17",
+   "src": "s2_r0_p2",
+   "name": "大瞳·明亮",
+   "view": "half",
+   "style": "bigiris",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 128,
+     "h": 106,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 82,
+     "h": 99,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      128,
+      106
+     ],
+     "b": [
+      8,
+      31,
+      102,
+      62
+     ]
+    },
+    "B": {
+     "i": [
+      82,
+      99
+     ],
+     "b": [
+      8,
+      38,
+      66,
+      48
+     ]
+    }
+   }
+  },
+  {
+   "id": "e18",
+   "src": "s2_r1_p2",
+   "name": "怒目",
+   "view": "half",
+   "style": "angry",
+   "needs_fix": false,
+   "eyes": {
+    "near": {
+     "w": 133,
+     "h": 114,
+     "line": "A_line.png",
+     "sclera": "A_sclera.png",
+     "iris": "A_iris.png"
+    },
+    "far": {
+     "w": 85,
+     "h": 91,
+     "line": "B_line.png",
+     "sclera": "B_sclera.png",
+     "iris": "B_iris.png"
+    }
+   },
+   "body": {
+    "A": {
+     "i": [
+      133,
+      114
+     ],
+     "b": [
+      8,
+      43,
+      100,
+      63
+     ]
+    },
+    "B": {
+     "i": [
+      85,
+      91
+     ],
+     "b": [
+      8,
+      34,
+      69,
+      47
+     ]
+    }
+   }
+  }
+ ]
+}
