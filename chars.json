@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798870451425,
+  "updated": 1798872445565,
   "cards": {
     "17350050032": [
       {
@@ -1768,11 +1768,12 @@
               "id": "ow_cmydyut31_1798866815708",
               "name": "刘青山·长袖衬衫 + 长裤",
               "style": "tunic",
+              "variant": "shirt",
               "colors": {
-                "main": "#3f5a7a",
-                "sub": "#d8cfc0",
-                "suit": "#2e323b",
-                "trim": "#1c2028"
+                "main": "#9db8d2",
+                "sub": "#f0ece2",
+                "suit": "#374253",
+                "trim": "#1d2531"
               },
               "lc": {},
               "lt": {},
@@ -1799,15 +1800,33 @@
               "source": "preset",
               "text": "长袖衬衫 + 长裤",
               "shoe": "leather",
-              "shorts": "long"
+              "shorts": "long",
+              "glasses": null,
+              "pattern": {
+                "id": "plaid_blue",
+                "custom": "",
+                "target": "upper",
+                "tile": true,
+                "scale": 1,
+                "sx": 1,
+                "sy": 1,
+                "rot": 0,
+                "skewX": 0,
+                "skewY": 0,
+                "flipH": false,
+                "flipV": false,
+                "alpha": 0.95,
+                "dx": 0,
+                "dy": 0
+              }
             }
           },
-          "at": 1798867466661
+          "at": 1798872440673
         },
-        "artAt": 1798867466661,
+        "artAt": 1798872440673,
         "rigby": {
-          "anim": "run",
-          "at": 1798868423083
+          "anim": "jump",
+          "at": 1798872445467
         },
         "file": {
           "n": "无限人物卡刘青山.xlsx",
