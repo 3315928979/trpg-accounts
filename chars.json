@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798878632291,
+  "updated": 1798878638877,
   "cards": {
     "17350050032": [
       {
@@ -2401,8 +2401,8 @@
           "path": "cards/cmydcimw6.xlsx"
         },
         "rigby": {
-          "anim": "idle",
-          "at": 1798878630665
+          "anim": "jump",
+          "at": 1798878637584
         },
         "art": {
           "base": null,
