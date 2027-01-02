@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798889976020,
+  "updated": 1798890040668,
   "cards": {
     "17350050032": [
       {
@@ -2100,7 +2100,12 @@
     "sdroom1921": {
       "sid": "cdc3ac35d42a44cde93d9f267c626dfe",
       "at": 1798889976020,
-      "dev": "d0l9u4p2k|Win32 · Chrome"
+      "dev": "d0l9u4p2k|Win32 · Chrome",
+      "route": "#/role",
+      "roomCode": "",
+      "cardId": "",
+      "role": null,
+      "stateAt": 1798890040668
     }
   }
 }
