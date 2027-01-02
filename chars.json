@@ -1336,152 +1336,6 @@
           "at": 1798827743572
         }
       }
-    ],
-    "__wb_test_0102": [
-      {
-        "id": "cmydyn5sc",
-        "name": "司绅",
-        "camp": "轮回者",
-        "hp": 200,
-        "pow": 100,
-        "tags": [],
-        "ex": [],
-        "data": {
-          "player": "测试员",
-          "age": "",
-          "body": "",
-          "sex": "男",
-          "identity": "",
-          "world": "",
-          "background": "",
-          "attrs": [
-            {
-              "key": "int",
-              "name": "智力",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            },
-            {
-              "key": "spi",
-              "name": "精神力",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            },
-            {
-              "key": "cell",
-              "name": "细胞活性",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            },
-            {
-              "key": "nerve",
-              "name": "神经反应",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            },
-            {
-              "key": "mus",
-              "name": "肌肉强度",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            },
-            {
-              "key": "imm",
-              "name": "免疫力",
-              "cur": null,
-              "init": 100,
-              "boost": 0,
-              "train": 0,
-              "cap": 200
-            }
-          ],
-          "talents": {
-            "物系": "",
-            "魔系": "",
-            "科系": "",
-            "驾驶": "",
-            "精神力": ""
-          },
-          "points": "0",
-          "branches": {
-            "gain": {
-              "S": 0,
-              "A": 0,
-              "B": 0,
-              "C": 0,
-              "D": 0
-            },
-            "spend": {
-              "S": 0,
-              "A": 0,
-              "B": 0,
-              "C": 0,
-              "D": 0
-            },
-            "left": {
-              "S": 0,
-              "A": 0,
-              "B": 0,
-              "C": 0,
-              "D": 0
-            },
-            "reg": {
-              "S": "",
-              "A": "",
-              "B": "",
-              "C": "",
-              "D": ""
-            }
-          },
-          "skills": [],
-          "equips": [],
-          "warLog": []
-        },
-        "src": "xlsx",
-        "at": 1798866479304,
-        "art": {
-          "base": "#f2ccb0",
-          "lit": "#ffdcbe",
-          "shade": "#c6a790",
-          "src": "手选",
-          "eyes": {
-            "id": "e14",
-            "iris": "#3a6ea5",
-            "pupil": "#191314",
-            "brow": "#241c1a",
-            "cfg": null
-          },
-          "hair": null,
-          "mouth": null,
-          "wear": null,
-          "at": 1798866520693
-        },
-        "artAt": 1798866520693,
-        "rigby": {
-          "anim": "idle",
-          "at": 1798866466124
-        },
-        "file": {
-          "n": "无限人物卡司绅（3）.xlsx",
-          "size": 35131,
-          "path": "cards/cmydyn5sc.xlsx"
-        }
-      }
     ]
   },
   "gone": {
@@ -1493,8 +1347,7 @@
     "冥空信": {
       "cmyaecisk": 1798651087992,
       "cmycwrf3a": 1798803009569
-    },
-    "__wb_test_0102": {}
+    }
   },
   "trash": {
     "17350050032": {
@@ -1530,7 +1383,6 @@
         "src": "xlsx",
         "file": null
       }
-    },
-    "__wb_test_0102": {}
+    }
   }
 }
