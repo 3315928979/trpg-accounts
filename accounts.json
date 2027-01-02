@@ -1,5 +1,5 @@
 {
-  "updated": 1798877488953,
+  "updated": 1798888885727,
   "v": 1,
   "accounts": [
     {
@@ -22,6 +22,18 @@
       "createdAt": 1798428477823,
       "lastLogin": 1798877488953,
       "loginCount": 28,
+      "admin": false,
+      "src": "self"
+    },
+    {
+      "name": "sdtest1920",
+      "role": null,
+      "salt": "25b9ef7175bb960bf0845912ec4c84a0",
+      "iter": 120000,
+      "hash": "937686263dbac8bd0ea6011013cdfb34d5dc9def91682d57890932c2f7c9eefc",
+      "createdAt": 1798888885727,
+      "lastLogin": null,
+      "loginCount": 0,
       "admin": false,
       "src": "self"
     }
