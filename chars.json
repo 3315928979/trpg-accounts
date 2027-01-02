@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798829298918,
+  "updated": 1798866250925,
   "cards": {
     "17350050032": [
       {
@@ -1228,6 +1228,112 @@
         "rigby": {
           "anim": "idle",
           "at": 1798803017606
+        }
+      }
+    ],
+    "验收测试": [
+      {
+        "id": "c_am1",
+        "name": "自动匹配验收",
+        "camp": "轮回者",
+        "hp": "20/20",
+        "pow": "30",
+        "tags": [
+          "短兵"
+        ],
+        "ex": "",
+        "src": "",
+        "at": 1798436455483,
+        "data": {
+          "attrs": [
+            {
+              "name": "力",
+              "cur": 6,
+              "init": 6,
+              "cap": 9
+            },
+            {
+              "name": "敏",
+              "cur": 7,
+              "init": 7,
+              "cap": 9
+            }
+          ],
+          "talents": {},
+          "player": "冥空信",
+          "age": "22",
+          "body": "std",
+          "sex": "男",
+          "identity": "剑士",
+          "world": "",
+          "background": "银白高马尾少女，凤眼，神情平静，身穿黑红武士甲",
+          "points": "0",
+          "skills": [],
+          "equips": [],
+          "warLog": [],
+          "branches": [],
+          "hasImage": false,
+          "appearance": "银白高马尾，凤眼，平静，黑红甲胄"
+        },
+        "look": {
+          "v": 1,
+          "model": "youth_f",
+          "body": "std",
+          "face": "long",
+          "skin": "pale",
+          "hair": "short_mess",
+          "hairColor": "silver",
+          "eye": "cat",
+          "eyeColor": "red",
+          "brow": "sword",
+          "mouth": "line",
+          "top": "shirt",
+          "topColor": "black",
+          "topColor2": "cream",
+          "bottom": "jeans",
+          "bottomColor": "navy",
+          "shoe": "boots",
+          "shoeColor": "char",
+          "prop": "axe",
+          "propColor": "iron",
+          "idle": "idle_sway"
+        },
+        "file": {
+          "n": "无限人物卡皇甫华.xlsx",
+          "size": 2006152,
+          "path": "cards/cmy9tsjjp.xlsx"
+        },
+        "art": {
+          "base": null,
+          "lit": null,
+          "shade": null,
+          "src": "手选",
+          "eyes": {
+            "id": "e01",
+            "iris": "#3a6ea5",
+            "pupil": "#191314",
+            "brow": "#241c1a",
+            "cfg": {
+              "near": {
+                "dx": 3.5,
+                "dy": 52.3,
+                "bw": 79.4,
+                "bh": 70.4,
+                "rot": 11.5
+              },
+              "far": {
+                "dx": 109.9,
+                "dy": 76.4,
+                "bw": 61.3,
+                "bh": 44.2,
+                "rot": 11.5
+              }
+            }
+          },
+          "hair": null,
+          "mouth": null,
+          "wear": null,
+          "at": 1798827743572
         }
       }
     ]
