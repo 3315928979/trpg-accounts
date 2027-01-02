@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798868496007,
+  "updated": 1798866823355,
   "cards": {
     "17350050032": [
       {
@@ -1741,97 +1741,82 @@
         "src": "xlsx",
         "at": 1798866814141,
         "art": {
-          "base": "#f2ccb0",
-          "lit": "#ffdcbe",
-          "shade": "#c6a790",
-          "src": "手选",
+          "base": null,
+          "lit": null,
+          "shade": null,
+          "src": "自动捏人",
           "eyes": {
-            "id": "e15",
+            "id": "e13",
             "iris": "#3a6ea5",
             "pupil": "#191314",
             "brow": "#241c1a",
             "cfg": null
           },
           "hair": {
-            "id": "h02",
+            "id": "h13",
             "color": "#172436"
           },
-          "mouth": {
-            "id": "mouth3q_13",
-            "scale": 1,
-            "rot": 0,
-            "dx": 0,
-            "dy": 0
-          },
+          "mouth": null,
           "wear": {
             "custom": {
               "id": "ow_cmydyut31_1798866815708",
-              "name": "刘青山·长袖衬衫 + 长裤",
-              "style": "tunic",
+              "name": "刘青山·自动分部位服饰",
+              "style": "robe",
               "colors": {
-                "main": "#3f5a7a",
-                "sub": "#d8cfc0",
-                "suit": "#2e323b",
-                "trim": "#1c2028"
+                "main": "#fefdec",
+                "sub": "#283750",
+                "suit": "#282c39",
+                "trim": "#06090d"
               },
-              "lc": {},
+              "lc": {
+                "top": "#fefdec",
+                "waist": "#283750",
+                "ua_l": "#3e4963",
+                "ua_r": "#3e4963",
+                "sh_l": "#3e4963",
+                "sh_r": "#3e4963",
+                "low": "#283750",
+                "th_l": "#283750",
+                "th_r": "#283750",
+                "sn_l": "#283750",
+                "sn_r": "#283750",
+                "skirt": "#283750",
+                "ft_l": "#282c39",
+                "ft_r": "#282c39"
+              },
               "lt": {},
               "on": {
-                "low": 1,
+                "low": 0,
                 "top": 1,
-                "sh_l": 1,
-                "ua_l": 1,
-                "fa_l": 1,
+                "sh_l": 0,
+                "ua_l": 0,
+                "fa_l": 0,
                 "hd_l": 0,
-                "th_l": 1,
-                "sn_l": 1,
+                "th_l": 0,
+                "sn_l": 0,
                 "ft_l": 1,
                 "ft_r": 1,
-                "sn_r": 1,
-                "th_r": 1,
-                "skirt": 0,
+                "sn_r": 0,
+                "th_r": 0,
+                "skirt": 1,
                 "waist": 1,
                 "sh_r": 1,
                 "ua_r": 1,
                 "fa_r": 1,
-                "hd_r": 0
+                "hd_r": 1
               },
-              "source": "preset",
-              "text": "长袖衬衫 + 长裤",
-              "shoe": "leather",
-              "shorts": "long",
-              "glasses": {
-                "id": "round",
-                "color": "#16151a",
-                "scale": 1,
-                "dx": 0,
-                "dy": 0
-              },
-              "pattern": {
-                "id": "custom",
-                "custom": "data:image/webp;base64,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",
-                "target": "upper",
-                "tile": false,
-                "scale": 0.85,
-                "sx": 1,
-                "sy": 1,
-                "rot": 15,
-                "skewX": 0,
-                "skewY": 0,
-                "flipH": false,
-                "flipV": false,
-                "alpha": 0.85,
-                "dx": 0,
-                "dy": 0
-              }
+              "source": "image",
+              "text": "",
+              "shoe": "sneaker",
+              "shorts": "long"
             }
           },
-          "at": 1798868489227
+          "at": 1798866815708
         },
-        "artAt": 1798868489227,
+        "artAt": 1798866815708,
         "rigby": {
-          "anim": "run",
-          "at": 1798868423083
+          "anim": "idle",
+          "at": 1798866815639
         },
         "file": {
           "n": "无限人物卡刘青山.xlsx",
