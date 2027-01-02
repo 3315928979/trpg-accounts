@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": 1798873874533,
+  "updated": 1798874637814,
   "cards": {
     "17350050032": [
       {
@@ -512,33 +512,87 @@
           "shade": null,
           "src": "手选",
           "eyes": {
-            "id": "e16",
-            "iris": "#8c2f3d",
+            "id": "e01",
+            "iris": "#2f6b4f",
             "pupil": "#e6e1d2",
             "brow": "#0f0c0c",
             "cfg": {
               "near": {
-                "dx": -8.7,
-                "dy": 52.3,
+                "dx": -3,
+                "dy": 61,
                 "bw": 79.4,
                 "bh": 70.4,
-                "rot": 11.5
+                "rot": 5
               },
               "far": {
                 "dx": 109.9,
-                "dy": 76.4,
+                "dy": 75,
                 "bw": 61.3,
-                "bh": 44.2,
+                "bh": 65.5,
                 "rot": 4.5
               }
             }
           },
-          "at": 1798649370207
+          "hair": {
+            "id": "h29",
+            "color": "#1d1a1b"
+          },
+          "mouth": {
+            "id": "mouth3q_13",
+            "scale": 0.86,
+            "rot": 0,
+            "dx": 0,
+            "dy": 0
+          },
+          "wear": {
+            "custom": {
+              "id": "ow_t1_1798827521006",
+              "name": "测试角色·女仆装 / 洛丽塔裙",
+              "style": "robe",
+              "variant": "maid",
+              "colors": {
+                "main": "#2a2b34",
+                "sub": "#ece5d8",
+                "suit": "#8e3445",
+                "trim": "#15161b"
+              },
+              "lc": {},
+              "lt": {},
+              "on": {
+                "low": 0,
+                "top": 1,
+                "sh_l": 1,
+                "ua_l": 1,
+                "fa_l": 1,
+                "hd_l": 0,
+                "th_l": 0,
+                "sn_l": 0,
+                "ft_l": 1,
+                "ft_r": 1,
+                "sn_r": 0,
+                "th_r": 0,
+                "skirt": 1,
+                "waist": 1,
+                "sh_r": 1,
+                "ua_r": 1,
+                "fa_r": 1,
+                "hd_r": 0
+              },
+              "source": "preset",
+              "text": "女仆装 / 洛丽塔裙",
+              "shoe": "loafers",
+              "shorts": "short",
+              "glasses": null,
+              "pattern": null
+            }
+          },
+          "at": 1798874621913
         },
         "rigby": {
-          "anim": "idle",
-          "at": 1798644493278
-        }
+          "anim": "run",
+          "at": 1798874634914
+        },
+        "artAt": 1798874621913
       },
       {
         "id": "cmyaefgf0",
@@ -843,7 +897,7 @@
         },
         "rigby": {
           "anim": "idle",
-          "at": 1798801294354
+          "at": 1798822220299
         },
         "art": {
           "base": "#ecc7a3",
@@ -873,34 +927,56 @@
             }
           },
           "hair": {
-            "id": "h05",
-            "color": "#6d2430"
+            "id": "h44",
+            "color": "#1d1a1b"
+          },
+          "mouth": {
+            "id": "mouth3q_24",
+            "scale": 0.91,
+            "rot": 0,
+            "dx": -7,
+            "dy": 0
           },
           "wear": {
             "custom": {
               "id": "ow_cmyaefgf0_1798800093984",
-              "name": "宇智波斑·文字分部位服装",
-              "style": "robe",
+              "name": "宇智波斑·骑士板甲（全甲 + 铁靴 + 铁手）",
+              "style": "armor",
               "colors": {
-                "main": "#8f3429",
-                "sub": "#252529",
-                "suit": "#2e110d",
-                "trim": "#1d0a08"
+                "main": "#b30000",
+                "sub": "#3d304b",
+                "suit": "#22243a",
+                "trim": "#240000"
               },
-              "lc": {
-                "sh_r": "#b08a3e"
+              "lc": {},
+              "lt": {},
+              "on": {
+                "low": 1,
+                "top": 1,
+                "sh_l": 1,
+                "ua_l": 1,
+                "fa_l": 1,
+                "hd_l": 0,
+                "th_l": 1,
+                "sn_l": 1,
+                "ft_l": 1,
+                "ft_r": 1,
+                "sn_r": 1,
+                "th_r": 1,
+                "skirt": 1,
+                "waist": 1,
+                "sh_r": 1,
+                "ua_r": 1,
+                "fa_r": 1,
+                "hd_r": 0
               },
-              "lp": {
-                "skirt": {
-                  "w": 1.1,
-                  "len": 1.35
-                }
-              },
-              "source": "text",
-              "text": "黑红长袍，金色镶边，长袖及踝"
+              "source": "preset",
+              "text": "骑士板甲（全甲 + 铁靴 + 铁手）",
+              "shoe": "slippers",
+              "shorts": "short"
             }
           },
-          "at": 1798800144720
+          "at": 1798825891710
         }
       },
       {
@@ -1227,7 +1303,132 @@
         },
         "rigby": {
           "anim": "idle",
-          "at": 1798803017606
+          "at": 1798822215004
+        },
+        "art": {
+          "base": "#f6d8c4",
+          "lit": "#ffe9d4",
+          "shade": "#cab1a1",
+          "src": "手选",
+          "eyes": {
+            "id": "e01",
+            "iris": "#4b3d8c",
+            "pupil": "#191314",
+            "brow": "#241c1a",
+            "cfg": {
+              "near": {
+                "dx": -8.7,
+                "dy": 52.3,
+                "bw": 79.4,
+                "bh": 70.4,
+                "rot": 11.5
+              },
+              "far": {
+                "dx": 109.9,
+                "dy": 76.4,
+                "bw": 73,
+                "bh": 44.2,
+                "rot": 4
+              }
+            }
+          },
+          "hair": {
+            "id": "h03",
+            "color": "#cbd0d6"
+          },
+          "mouth": {
+            "id": "mouth3q_58",
+            "scale": 0.71,
+            "rot": 2,
+            "dx": -7,
+            "dy": 0
+          },
+          "wear": {
+            "custom": {
+              "id": "ow_cmycwveag_1798810901418",
+              "name": "司绅·粘贴图分部位服装",
+              "style": "tunic",
+              "colors": {
+                "main": "#f1f1f1",
+                "sub": "#24282f",
+                "suit": "#373840",
+                "trim": "#303030"
+              },
+              "lc": {
+                "top": "#f1f1f1",
+                "waist": "#24282f",
+                "ua_l": "#efefee",
+                "ua_r": "#efefee",
+                "sh_l": "#efefee",
+                "sh_r": "#efefee",
+                "low": "#24282f",
+                "th_l": "#24282f",
+                "th_r": "#24282f",
+                "sn_l": "#24282f",
+                "sn_r": "#24282f",
+                "skirt": "#24282f",
+                "ft_l": "#373840",
+                "ft_r": "#373840"
+              },
+              "lt": {
+                "th_r": [
+                  295,
+                  580,
+                  490,
+                  580,
+                  490,
+                  873.4,
+                  295,
+                  873.4
+                ],
+                "sh_l": [
+                  419.58,
+                  430.5,
+                  600.32,
+                  419.85,
+                  635,
+                  625,
+                  410,
+                  625
+                ],
+                "sh_r": [
+                  300.34,
+                  423.26,
+                  460,
+                  370,
+                  480.59,
+                  659.76,
+                  266.74,
+                  607.85
+                ]
+              },
+              "on": {
+                "low": 1,
+                "top": 1,
+                "sh_l": 1,
+                "ua_l": 0,
+                "fa_l": 0,
+                "hd_l": 0,
+                "th_l": 1,
+                "sn_l": 0,
+                "ft_l": 1,
+                "ft_r": 1,
+                "sn_r": 0,
+                "th_r": 1,
+                "skirt": 0,
+                "waist": 1,
+                "sh_r": 1,
+                "ua_r": 0,
+                "fa_r": 0,
+                "hd_r": 0
+              },
+              "source": "image",
+              "text": "",
+              "shoe": "sneaker",
+              "shorts": "short"
+            }
+          },
+          "at": 1798826230070
         }
       }
     ],
